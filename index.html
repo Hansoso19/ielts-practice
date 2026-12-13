@@ -3,46 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IELTS Practice</title>
+<title>IELTS Practice | Made by Minh Hậu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: Arial, sans-serif; background: #f4f6fa; margin: 0; padding: 16px; }
-  main { max-width: 640px; margin: auto; }
-  h1 { color: #14285a; text-align: center; }
-  h2 { background: #14285a; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 18px; }
-  a { display: block; background: #fff; color: #14285a; text-decoration: none;
-      padding: 14px; margin-bottom: 8px; border-radius: 8px; border-left: 4px solid #2f6fd6; }
+  :root { --navy:#0f2f5f; --red:#d71f30; --ink:#172238; --muted:#66738a; --line:#e5e9f0; --orange:#f5a623; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f7f8fb; color:var(--ink); font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif; line-height:1.6; }
+  .wrap { max-width:960px; margin:auto; padding:0 20px; }
+  nav { background:#fff; border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; height:60px; }
+  .brand { font-weight:800; color:var(--navy); font-size:18px; }
+  .brand span { color:var(--red); }
+  .by { font-size:13px; color:var(--muted); }
+  header { background:linear-gradient(135deg,#0f2f5f,#1b5599); color:#fff; padding:44px 0 76px; }
+  header h1 { margin:0 0 8px; font-size:clamp(26px,4.5vw,40px); line-height:1.25; font-weight:800; }
+  header h1 em { font-style:normal; color:var(--orange); }
+  header p { margin:0; opacity:.88; }
+  .guide { display:grid; grid-template-columns:repeat(3,1fr); background:#fff; border-radius:16px; margin-top:-44px; box-shadow:0 10px 30px rgba(15,47,95,.10); }
+  .step { padding:20px; border-left:1px solid var(--line); }
+  .step:first-child { border:0; }
+  .num { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#eaf1fb; color:var(--navy); font-weight:700; font-size:13px; }
+  .step h2 { margin:10px 0 4px; font-size:15px; }
+  .step p { margin:0; font-size:13.5px; color:var(--muted); }
+  .toolbar { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin-top:36px; }
+  .tabs { display:flex; background:#e9edf4; padding:4px; border-radius:12px; }
+  .tabs button { border:0; background:none; font:inherit; font-weight:600; font-size:14px; color:var(--muted); padding:8px 26px; border-radius:9px; cursor:pointer; }
+  .tabs button.active { background:#fff; color:var(--navy); box-shadow:0 1px 4px rgba(15,47,95,.16); }
+  #search { width:300px; font:inherit; font-size:14px; padding:10px 14px; border:1px solid #d5dbe6; border-radius:12px; background:#fff; }
+  #search:focus { outline:2px solid #1b5599; border-color:transparent; }
+  #count { margin:18px 0 10px; font-size:13px; color:var(--muted); }
+  #list { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; min-height:200px; }
+  .card { display:flex; flex-direction:column; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; transition:.2s; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(15,47,95,.12); }
+  .card.done { border-color:#9fd3ae; background:#f6fcf8; }
+  .code { font-size:12px; font-weight:600; color:var(--red); }
+  .topic { font-size:17px; font-weight:700; color:var(--navy); line-height:1.4; margin:6px 0 10px; }
+  .type { font-size:12px; color:var(--muted); background:#f0f2f7; padding:3px 10px; border-radius:6px; }
+  .actions { display:flex; width:100%; justify-content:space-between; align-items:center; border-top:1px solid var(--line); margin-top:auto; padding-top:14px; }
+  .type + .actions { margin-top:18px; }
+  label { font-size:13px; color:var(--muted); cursor:pointer; }
+  .go { background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:14px; padding:8px 18px; border-radius:9px; }
+  .go:hover { background:var(--red); }
+  footer { margin-top:56px; padding:22px; text-align:center; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
+  @media (max-width:640px) {
+    header { padding:32px 0 68px; }
+    .guide { grid-template-columns:1fr; }
+    .step { display:grid; grid-template-columns:28px 1fr; column-gap:12px; padding:14px 16px; border-left:0; border-top:1px solid var(--line); }
+    .step .num { grid-row:span 2; }
+    .step h2 { margin:2px 0; }
+    .tabs, #search { width:100%; }
+    .tabs button { flex:1; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>IELTS Practice</h1>
-  <h2>Listening</h2>
-  <div id="listening"></div>
-  <h2>Reading</h2>
-  <div id="reading"></div>
+<nav><div class="wrap"><div class="brand"><span>IELTS</span> Practice</div><div class="by">Made by Minh Hậu</div></div></nav>
+<header><div class="wrap">
+  <h1>Luyện <em>Listening</em> và <em>Reading</em></h1>
+  <p>Chào các em! Chọn kỹ năng và bắt đầu luyện nhé.</p>
+</div></header>
+<main class="wrap">
+  <section class="guide">
+    <div class="step"><span class="num">1</span><h2>Trước khi làm</h2><p>Học từ vựng thật kỹ và ôn lại bằng trò chơi.</p></div>
+    <div class="step"><span class="num">2</span><h2>Khi làm bài</h2><p>Làm một mạch rồi nộp bài. Với Listening, em nhớ đeo tai nghe.</p></div>
+    <div class="step"><span class="num">3</span><h2>Sau khi làm</h2><p>Xem lại câu sai. Listening: nghe lại để hiểu. Reading: đọc dịch để hiểu sâu và học thêm.</p></div>
+  </section>
+  <div class="toolbar">
+    <div class="tabs">
+      <button data-skill="Listening" class="active">Listening</button>
+      <button data-skill="Reading">Reading</button>
+    </div>
+    <input id="search" type="search" placeholder="Tìm bài, ví dụ: cam 17 test 1">
+  </div>
+  <p id="count"></p>
+  <div id="list"></div>
 </main>
+<footer>Made by Minh Hậu</footer>
 
 <script>
-// THÊM BÀI MỚI Ở ĐÂY: mỗi bài một dòng, trong dấu "", cuối dòng có dấu phẩy
-const listening = [
-  "Cam 17 - Test 1 - Listening Part 1 v1.1.html",
+/* ===== THÊM BÀI MỚI Ở ĐÂY =====
+   Copy một khối { ... }, rồi dán ngay bên dưới và sửa thông tin.
+   skill: "Listening" hoặc "Reading"
+   part : số Part (Listening) hoặc số Passage (Reading)
+   file : đúng y tên file đã tải lên (kèm tên thư mục nếu có)          */
+const lessons = [
+  {
+    skill: "Listening", cam: 17, test: 1, part: 1,
+    topic: "Buckworth Conservation Group",
+    type: "Note completion",
+    file: "Cam 17 - Test 1 - Listening Part 1 v1.1.html"
+  },
 ];
+/* ===== HẾT PHẦN CẦN SỬA ===== */
 
-const reading = [
-];
+const KEY = "ielts-done";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+let skill = "Listening";
 
-function show(id, files) {
-  const box = document.getElementById(id);
-  if (files.length === 0) box.textContent = "Chưa có bài.";
-  files.forEach(path => {
-    const a = document.createElement("a");
-    a.href = encodeURI(path);
-    a.textContent = path.split("/").pop().replace(".html", "");
-    box.appendChild(a);
+const list = document.getElementById("list");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function render() {
+  const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const all = lessons.filter(l => l.skill === skill);
+  const shown = all.filter(l => {
+    const name = skill === "Reading" ? "passage" : "part";
+    const text = ` cambridge cam ${l.cam} test ${l.test} ${name} ${l.part} ${l.topic} ${l.type} `.toLowerCase();
+    return words.every(w => text.includes(/^\d+$/.test(w) ? ` ${w} ` : w));
+  }).sort((a, b) => a.cam - b.cam || a.test - b.test || a.part - b.part);
+
+  list.textContent = "";
+  count.textContent = `Đã làm ${all.filter(l => done[l.file]).length}/${all.length} bài`;
+  if (!shown.length) list.appendChild(el("p", "", all.length ? "Không tìm thấy bài nào." : "Bài đang được cập nhật."));
+
+  shown.forEach(l => {
+    const card = el("div", "card" + (done[l.file] ? " done" : ""));
+    const part = skill === "Reading" ? "Passage" : "Part";
+    card.appendChild(el("div", "code", `Cambridge ${l.cam} · Test ${l.test} · ${part} ${l.part}`));
+    card.appendChild(el("div", "topic", l.topic));
+    card.appendChild(el("span", "type", l.type));
+
+    const actions = el("div", "actions");
+    const label = el("label");
+    const box = el("input");
+    box.type = "checkbox";
+    box.checked = !!done[l.file];
+    box.onchange = () => {
+      done[l.file] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+      render();
+    };
+    label.append(box, " Đã làm");
+    const link = el("a", "go", "Làm bài");
+    link.href = encodeURI(l.file);
+    actions.append(label, link);
+    card.appendChild(actions);
+    list.appendChild(card);
   });
 }
-show("listening", listening);
-show("reading", reading);
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  skill = b.dataset.skill;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("active", x === b));
+  render();
+});
+search.oninput = render;
+render();
 </script>
 </body>
 </html>
