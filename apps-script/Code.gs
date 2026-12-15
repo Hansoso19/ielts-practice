@@ -92,7 +92,7 @@ function record_(d) {
   // 2) Bảng học viên × bài: điểm lần làm gần nhất, ghi chú = câu sai
   var sh = ss.getSheetByName(skill), row = rowFor_(sh, name), col = colFor_(sh, lesson);
   var cell = sh.getRange(row, col);
-  cell.setValue(c + '/' + t).setHorizontalAlignment('center')
+  cell.setNumberFormat('@').setValue(c + '/' + t).setHorizontalAlignment('center')
     .setBackground(pct >= 80 ? '#c8e6c9' : pct >= 60 ? '#fff3c4' : '#f8cdd0')
     .setNote(Utilities.formatDate(when, Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm') + ' · ' + (d.mode || '') + ' · ' + pct + '%' + (wrong ? '\nCâu sai:\n' + wrong : '\nĐúng hết'));
 
@@ -130,7 +130,7 @@ function colFor_(sh, lesson) {
 function stats_(sh, name) {
   var last = sh.getLastRow(), lc = sh.getLastColumn(), key = norm_(name);
   if (last < 2 || lc < 2) return [0, ''];
-  var v = sh.getRange(2, 1, last - 1, lc).getValues();
+  var v = sh.getRange(2, 1, last - 1, lc).getDisplayValues();
   for (var i = 0; i < v.length; i++) if (norm_(v[i][0]) === key) {
     var n = 0, s = 0;
     for (var j = 1; j < lc; j++) {

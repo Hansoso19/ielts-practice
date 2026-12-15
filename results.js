@@ -2,7 +2,7 @@
    Dùng chung cho mọi trang Listening/Reading. Nạp ở cuối <body>. */
 (function () {
   'use strict';
-  var ENDPOINT = window.RESULTS_ENDPOINT || ''; // URL Web App của Google Apps Script (…/exec)
+  var ENDPOINT = window.RESULTS_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxlh0JeDB_hZPRbYxncr62jHhmUqA2DL9exKdhE8GjkCPJYq5c1loukhXuaSqIcHewc9w/exec'; // URL Web App của Google Apps Script (…/exec)
   var CLASSES = ['IELTS 1-86', 'IELTS 2-77', 'IELTS 2-70', 'IELTS 3-68'];
   var KEY = 'ielts:student', QKEY = 'ielts:queue';
 
