@@ -545,4 +545,5 @@ document.addEventListener('keydown',e=>{const t=e.target,tag=t.tagName,k=e.key,c
   if(tag!=='SELECT'&&/^[a-e]$/.test(low)&&(q.type==='mcq'||q.type==='choose-two')){const b=$('q'+(q.pair?q.pair[0]:S.cur)).querySelector(`.bub[data-l="${low.toUpperCase()}"]`);if(b&&!b.disabled){e.preventDefault();b.click()}}
   if(S.mode==='exam'&&!S.done&&q.type==='headings'&&/^[1-9]$/.test(k)){const g=T.questions[q.g];e.preventDefault();putHead(S.cur,g.choices[+k-1]);goQ(S.cur)}}});
 loadVS();render();
-</script></body></html>
+</script><script src="results.js"></script>
+</body></html>

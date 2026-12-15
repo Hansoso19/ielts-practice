@@ -400,4 +400,5 @@ ht.onclick=()=>{document.body.classList.toggle('hidebars');placeTab()};
 function placeTab(){const h=$('#hdr'),hid=document.body.classList.contains('hidebars');if(!h||h.hidden){ht.style.display='none';return}ht.style.display='';ht.textContent=hid?'▼':'▲';ht.title=hid?'Hiện thanh audio':'Ẩn thanh audio';let bt=0;document.querySelectorAll('header.top,.ctl').forEach(e=>{const q=e.getBoundingClientRect();if(q.height&&q.top<200)bt=Math.max(bt,q.bottom)});ht.style.top=bt+'px'}
 setInterval(placeTab,250);uz(0);
 go();
-</script></body></html>
+</script><script src="results.js"></script>
+</body></html>
