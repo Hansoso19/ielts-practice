@@ -8,6 +8,7 @@
 var PARENT_FOLDER_ID = '1ZWzObGpic90VoFZxZZKFwhUVd2ifQW1M';
 var CLASSES = ['IELTS 1-86', 'IELTS 2-77', 'IELTS 2-70', 'IELTS 3-68'];
 var TITLE = 'Kết quả luyện tập - ';
+var PRIVATE_FOLDER = 'Kết quả luyện tập học viên (riêng)'; // trong My Drive của thầy, không chia sẻ
 var T_DATA = 'Dữ liệu', T_L = 'Listening', T_R = 'Reading', T_SUM = 'Tổng quan';
 var DATA_HEAD = ['Thời gian', 'Học viên', 'Kỹ năng', 'Bài', 'Chế độ', 'Đúng', 'Tổng', '%', 'Thời gian làm', 'Câu sai (bạn trả lời → đáp án)', 'Trang'];
 var SUM_HEAD = ['Học viên', 'Số bài Listening', 'TB Listening %', 'Số bài Reading', 'TB Reading %', 'Lần nộp gần nhất'];
@@ -16,16 +17,14 @@ function norm_(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
 
 /* ---------- cài đặt ---------- */
 function setup() {
-  var parent = DriveApp.getFolderById(PARENT_FOLDER_ID), props = PropertiesService.getScriptProperties();
-  var subs = {}, it = parent.getFolders();
-  while (it.hasNext()) { var f = it.next(); subs[norm_(f.getName())] = f; }
+  var props = PropertiesService.getScriptProperties();
   var out = [];
   CLASSES.concat(['Khác']).forEach(function (cls) {
     var key = 'SS_' + norm_(cls), id = props.getProperty(key), ss = null;
     if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
     if (!ss) {
       ss = SpreadsheetApp.create(TITLE + cls);
-      DriveApp.getFileById(ss.getId()).moveTo(subs[norm_(cls)] || parent);
+      DriveApp.getFileById(ss.getId()).moveTo(privateFolder_());
       props.setProperty(key, ss.getId());
     }
     build_(ss);
@@ -55,6 +54,25 @@ function head_(sh, head, widths) {
   sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#1e3a8a').setFontColor('#ffffff').setVerticalAlignment('middle');
   sh.setFrozenRows(1);
   (widths || []).forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+}
+
+function privateFolder_() {
+  var it = DriveApp.getRootFolder().getFoldersByName(PRIVATE_FOLDER);
+  return it.hasNext() ? it.next() : DriveApp.getRootFolder().createFolder(PRIVATE_FOLDER);
+}
+
+/* Chuyển các file kết quả vào thư mục riêng (học viên không xem được) và báo quyền chia sẻ. */
+function moveToPrivate() {
+  var dest = privateFolder_(), props = PropertiesService.getScriptProperties().getProperties(), out = [];
+  out.push('Thư mục: ' + dest.getUrl() + ' | chia sẻ: ' + dest.getSharingAccess() + ' | người xem/sửa: ' + dest.getEditors().concat(dest.getViewers()).map(function (u) { return u.getEmail(); }).join(', '));
+  Object.keys(props).forEach(function (k) {
+    if (k.indexOf('SS_') !== 0) return;
+    var f = DriveApp.getFileById(props[k]);
+    f.moveTo(dest);
+    var who = f.getEditors().concat(f.getViewers()).map(function (u) { return u.getEmail(); });
+    out.push(f.getName() + ' | chia sẻ: ' + f.getSharingAccess() + ' | người xem/sửa: ' + (who.join(', ') || '(chỉ chủ sở hữu)'));
+  });
+  Logger.log(out.join('\n'));
 }
 
 /* ---------- nhận dữ liệu ---------- */
