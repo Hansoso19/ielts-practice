@@ -8,7 +8,7 @@
 var PARENT_FOLDER_ID = '1ZWzObGpic90VoFZxZZKFwhUVd2ifQW1M';
 var CLASSES = ['IELTS 1-86', 'IELTS 2-77', 'IELTS 2-70', 'IELTS 3-68'];
 var TITLE = 'Kết quả luyện tập - ';
-var PRIVATE_FOLDER = 'Kết quả luyện tập học viên (riêng)'; // trong My Drive của thầy, không chia sẻ
+var PRIVATE_FOLDER = 'Kết quả luyện tập học viên (riêng)'; // trong thư mục My Class (ngoài các lớp), không chia sẻ cho học viên
 var T_DATA = 'Dữ liệu', T_L = 'Listening', T_R = 'Reading', T_SUM = 'Tổng quan';
 var DATA_HEAD = ['Thời gian', 'Học viên', 'Kỹ năng', 'Bài', 'Chế độ', 'Đúng', 'Tổng', '%', 'Thời gian làm', 'Câu sai (bạn trả lời → đáp án)', 'Trang'];
 var SUM_HEAD = ['Học viên', 'Số bài Listening', 'TB Listening %', 'Số bài Reading', 'TB Reading %', 'Lần nộp gần nhất'];
@@ -57,8 +57,9 @@ function head_(sh, head, widths) {
 }
 
 function privateFolder_() {
-  var it = DriveApp.getRootFolder().getFoldersByName(PRIVATE_FOLDER);
-  return it.hasNext() ? it.next() : DriveApp.getRootFolder().createFolder(PRIVATE_FOLDER);
+  var places = [DriveApp.getFolderById(PARENT_FOLDER_ID), DriveApp.getRootFolder()];
+  for (var i = 0; i < places.length; i++) { var it = places[i].getFoldersByName(PRIVATE_FOLDER); if (it.hasNext()) return it.next(); }
+  return places[0].createFolder(PRIVATE_FOLDER);
 }
 
 /* Chuyển các file kết quả vào thư mục riêng (học viên không xem được) và báo quyền chia sẻ. */
@@ -173,4 +174,20 @@ function summary_(ss, name, when) {
 /* Thử nhanh trong trình soạn thảo: chạy testRecord() rồi mở file lớp IELTS 2-77. */
 function testRecord() {
   record_({ name: 'Học viên thử', cls: 'IELTS 2-77', skill: 'Reading', lesson: 'C17 T1 Ps1', mode: 'Practice', correct: 9, total: 13, secs: 1100, wrong: ['Q3: true → FALSE'], page: 'test' });
+}
+
+/* Xem quyền chia sẻ của thư mục My Class (không thay đổi gì). */
+function checkMyClass() {
+  var f = DriveApp.getFolderById(PARENT_FOLDER_ID);
+  var ed = f.getEditors().map(function (u) { return u.getEmail(); }), vw = f.getViewers().map(function (u) { return u.getEmail(); });
+  Logger.log('Tên: ' + f.getName() + ' | chủ: ' + f.getOwner().getEmail() + ' | link: ' + f.getSharingAccess() + '/' + f.getSharingPermission() + ' | số người sửa: ' + ed.length + ' | số người xem: ' + vw.length + '\nSửa: ' + ed.join(', ') + '\nXem: ' + vw.join(', '));
+}
+
+/* Đưa thư mục kết quả riêng vào trong My Class (không vào lớp nào). */
+function moveIntoMyClass() {
+  checkMyClass();
+  var parent = DriveApp.getFolderById(PARENT_FOLDER_ID), dest = privateFolder_();
+  dest.moveTo(parent);
+  var who = dest.getEditors().concat(dest.getViewers()).map(function (u) { return u.getEmail(); });
+  Logger.log('Đã chuyển: ' + dest.getName() + ' -> ' + parent.getName() + ' | link: ' + dest.getSharingAccess() + ' | số người xem/sửa: ' + who.length);
 }
