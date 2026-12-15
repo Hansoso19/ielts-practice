@@ -329,4 +329,5 @@ const L=m=>{const R=S[m];if(!R)return '<p class=mu>Chưa làm bài.</p>';const w
 const q=S.v.q,vt=Object.values(q).reduce((a,x)=>a+x.t,0),vc=Object.values(q).reduce((a,x)=>a+x.c,0),d=S.d||{};
 return `<h2>📊 Tổng kết</h2><p class=mu>Học viên: <b>${esc(S.u.name)}</b> · Lớp: <b>${esc(S.u.cls)}</b></p><div class=card><h3>📚 Từ vựng</h3><p>Flashcard đã nhớ: ${S.v.known.length}/${V.length} · Bài tập: ${vc}/${vt} đúng (${pc(vc,vt)}%)</p>${bar(pc(vc,vt))}</div><div class=card><h3>🎯 Luyện nghe</h3>${L('p')}</div><div class=card><h3>✍️ Chép chính tả</h3>${d.t?`<p>Đúng ${d.c}/${d.t} ô (${pc(d.c,d.t)}%) · Sai ${d.w} · Đã xem đáp án ${d.r}</p>${bar(pc(d.c,d.t))}`:'<p class=mu>Chưa làm bài.</p>'}</div><button onclick="if(confirm('Xóa toàn bộ kết quả?')){S={v:{known:[],q:{},miss:[]},p:null,e:null,d:{},u:S.u};dd={};save();go()}">Xóa dữ liệu</button>`}
 go();
-</script></body></html>
+</script><script src="results.js"></script>
+</body></html>
