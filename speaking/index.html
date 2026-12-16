@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speaking 8.0 Lab</title>
+<meta name="claude:search" content="An IELTS Speaking practice app for aiming at band 8. It has an idea generator with angle cards and answer frameworks, a bank of collocations, idioms and natural expressions across 24 topics with flashcards and type filters, a discourse-marker guide with a quiz, a sentence-upgrade quiz, timed speaking drills with target phrases, and a personal phrase notebook. Explanations are in Vietnamese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0f1b3d);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#55618a,#9aa6c7);--band:#0b1f4b;--acc:#e0115f;--accs:light-dark(#fde7ef,#3a0d22);--line:light-dark(#dfe4f0,#22305a);--ok:light-dark(#0a7a4f,#4fd39b);--blue:light-dark(#e8efff,#16285a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:8px 16px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:26px 0 0}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+header h1 b{color:#ff4f8f}
+header p{margin:8px 0 20px;color:#c9d3f0;max-width:62ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#c9d3f0;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:700}
+nav a.on{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+ <div class="wrap">
+  <h1>Speaking <b>8.0</b> Lab</h1>
+  <p>Hết bí ý, hết bí từ: luyện nghĩ ý theo góc nhìn, học collocation theo chủ đề, rồi ép mình dùng chúng khi nói có bấm giờ.</p>
+  <nav id="nav">
+   <a href="#ideas">1 · Ý tưởng</a>
+   <a href="#bank">2 · Kho từ</a>
+   <a href="#drill">3 · Nâng cấp câu</a>
+   <a href="#markers">4 · Discourse markers</a>
+   <a href="#speak">5 · Nói thử</a>
+   <a href="#exam">6 · Giám khảo ảo</a>
+   <a href="#notes">7 · Sổ tay</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+main{padding:24px 0 60px}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lbl{font-size:14px;color:var(--mute);font-weight:700}
+select,input,textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{width:100%;min-height:110px;resize:vertical}
+.q{font-family:"Red Hat Display";font-size:clamp(22px,3vw,30px);font-weight:700;margin:12px 0}
+.cue{font:400 17px/1.6 "Red Hat Text",sans-serif;background:var(--panel);border:2px solid var(--ink);border-radius:6px;padding:16px 20px;max-width:560px;white-space:normal}
+.cue b{display:block;font:700 clamp(19px,2.4vw,22px)/1.3 "Red Hat Display",sans-serif;margin-bottom:10px}
+.cue p{margin:0}.cue ul{margin:4px 0 8px;padding-left:22px}.cue li{margin:2px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--accs);color:var(--acc)}
+.angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.ang{border-radius:14px;padding:16px;background:var(--blue);border:1px solid var(--line)}
+.ang h3{font-size:18px;margin-bottom:6px}
+.ang p{margin:4px 0;font-size:15px}
+.ang i{color:var(--acc);font-style:normal;font-weight:700}
+.fw{border-left:5px solid var(--acc);background:var(--accs);border-radius:12px;padding:14px 16px;margin-top:12px}
+.fw b{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--blue);border-radius:99px;padding:6px 12px;font-size:15px}
+.muted{color:var(--mute);font-size:14px}
+</style>
+<main class="wrap">
+<style>
+#aiCfg{margin-bottom:18px}#aiCfg summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#aiCfg .card{margin-top:8px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto;padding-right:4px}
+.bub{border-radius:14px;padding:10px 14px;max-width:92%}
+.bub.ex{background:var(--blue);align-self:flex-start}.bub.me{background:var(--accs);align-self:flex-end}
+.bub small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.bub audio{display:block;width:100%;margin-top:6px;height:40px}
+.xq{font-family:"Red Hat Display";font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:10px 0}
+.timer.sm{font-size:clamp(48px,8vw,80px)}.timer.over{color:var(--acc)}
+.turn{border-top:1px solid var(--line);padding:12px 0}
+</style>
+<details id="aiCfg" hidden>
+ <summary>⚙ Cài đặt AI chấm bài (bản web)</summary>
+ <div class="card">
+  <p style="margin-top:0">Ở bản web (GitHub), trang cần <b>API key của Anthropic</b> để gợi ý ý, chấm bài và làm giám khảo ảo. Lấy key tại <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> (cần nạp tiền, tính theo lượt dùng). Key chỉ lưu trên trình duyệt này, không nằm trong code trên GitHub.</p>
+  <div class="row"><input id="cKey" type="password" placeholder="sk-ant-..." style="flex:1;min-width:220px" autocomplete="off">
+   <select id="cModel"><option value="claude-opus-5-5">Claude Opus 5.5 (chấm kỹ nhất)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (rẻ hơn)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (rẻ nhất)</option></select>
+   <button class="pri" id="cSave">Lưu</button><button id="cDel">Xoá key</button></div>
+  <p class="muted" id="cMsg">Chưa có key thì vẫn dùng được mic, ghi âm, flashcard; các nút Claude sẽ cho copy prompt để dán vào claude.ai.</p>
+ </div>
+</details>
+
+<section class="view" id="v-ideas">
+ <div class="row"><span class="lbl">Chủ đề</span><select id="iTopic"></select><span class="lbl">Part</span>
+  <select id="iPart"><option value="p3">Part 3</option><option value="p1">Part 1</option><option value="p2">Part 2</option></select>
+  <button class="pri" id="iNew">Câu hỏi mới</button><button id="iRoll">Đổi 3 góc ý</button></div>
+ <div class="card" style="margin-top:16px">
+  <span class="tag" id="iTag">Part 3</span>
+  <div class="q" id="iQ"></div>
+  <p class="muted">Đừng nghĩ “trả lời gì cho hay”. Hãy đi lần lượt qua 3 góc dưới đây, mỗi góc nghĩ ra 1 ý + 1 ví dụ thật. Chọn 2 góc mạnh nhất để nói.</p>
+  <div class="angles" id="iAngles"></div>
+  <div class="row" style="justify-content:space-between"><span class="lbl">Từ vựng chủ đề (tham khảo)</span><button id="iHint">Gợi ý cụm khớp câu hỏi</button></div>
+  <div class="chips" id="iWords" style="margin-top:8px"></div>
+  <div class="fw" id="iFw"></div>
+  <p class="lbl" style="margin-top:16px">Ghi nhanh dàn ý (chỉ từ khoá)</p>
+  <textarea id="iDraft" placeholder="vd: Opinion: yes, mostly · Reason: cheaper, flexible · Example: my cousin learned coding on YouTube · But: lack of discipline"></textarea>
+ </div>
+ <h2 style="margin:28px 0 12px;font-size:24px">Toàn bộ 12 góc nhìn</h2>
+ <div class="angles" id="iAll"></div>
+</section>
+
+<style>
+.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+@media(max-width:820px){.deck{grid-template-columns:minmax(0,1fr)}}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;border:2px solid var(--line)}
+.flash .ph{font-family:"Red Hat Display";font-size:clamp(24px,3.4vw,34px);font-weight:800}
+.flash .bk{display:none;margin-top:14px}.flash.flip .bk{display:block}
+.flash .vi{font-size:18px;font-weight:700;color:var(--acc)}
+.boxes{display:flex;gap:6px;margin:12px 0}
+.boxes div{flex:1;text-align:center;border-radius:10px;background:var(--blue);padding:8px 4px;font-size:13px}
+.boxes b{display:block;font-size:20px;font-family:"Red Hat Display"}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td.p{font-weight:700}
+.lv{font-size:12px;padding:2px 7px;border-radius:99px;background:var(--blue);white-space:nowrap}
+.ty{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ty.c{background:var(--blue);color:light-dark(#1f4fd1,#9cb8ff)}.ty.i{background:var(--accs);color:var(--acc)}.ty.e{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.seg button.on{background:var(--band);color:#fff;border-color:var(--band)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px;font-size:15px}
+.types div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+</style>
+<section class="view" id="v-bank">
+ <div class="row"><span class="lbl">Bộ thẻ</span><select id="bDeck"></select><input id="bSearch" type="search" placeholder="Tìm cụm từ…" style="flex:1;min-width:180px"></div>
+ <div class="row seg" id="bType" style="margin-top:10px"><span class="lbl">Loại</span>
+  <button data-t="all" class="on">Tất cả</button><button data-t="c">Collocation</button><button data-t="i">Idiom</button><button data-t="e">Natural expression</button></div>
+ <div class="types">
+  <div><b>Collocation</b> từ hay đi với nhau, nghĩa đen: <i>strike a balance</i>. Nền tảng của Lexical Resource — học nhiều nhất.</div>
+  <div><b>Idiom</b> nghĩa bóng, cố định: <i>a double-edged sword</i>. Dùng tiết chế, 1–2 lần mỗi câu trả lời, đúng ngữ cảnh.</div>
+  <div><b>Natural expression</b> cụm văn nói về bản thân, cảm xúc: <i>I'm not much of a … person</i>. Rất hợp Part 1–2.</div>
+ </div>
+ <div class="deck" style="margin-top:16px">
+  <div>
+   <div class="card flash" id="fc" tabindex="0" role="button" aria-label="Lật thẻ">
+    <div class="ph" id="fcP"></div>
+    <div class="muted" id="fcHint">Tự nói nghĩa + đặt 1 câu về bản thân, rồi bấm để lật</div>
+    <div class="bk"><div class="vi" id="fcV"></div><p id="fcE" style="margin:8px 0 0"></p></div>
+   </div>
+   <div class="row" style="margin-top:12px"><button id="fcNo" style="flex:1">Chưa nhớ</button><button class="pri" id="fcYes" style="flex:1">Nhớ rồi</button></div>
+   <div class="boxes" id="fcBoxes"></div>
+   <p class="muted">Thẻ “chưa nhớ” quay về hộp 1 và hiện lại sớm; thẻ “nhớ rồi” lên hộp cao hơn và ít hiện hơn. Tiến độ lưu trên trình duyệt này.</p>
+  </div>
+  <div class="card scroll"><table class="stack" id="bTable"><thead><tr><th>Cụm từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.opt.wrong{border-color:var(--acc);background:var(--accs)}
+.bar{height:8px;background:var(--blue);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+</style>
+<section class="view" id="v-drill">
+ <div class="card" style="max-width:820px">
+  <div class="row" style="justify-content:space-between"><span class="tag">Câu band 5–6 → band 8</span><span class="muted" id="dScore"></span></div>
+  <div class="bar" style="margin:12px 0"><i id="dBar"></i></div>
+  <p class="lbl" style="margin:0">Câu gốc</p>
+  <div class="q" id="dQ"></div>
+  <p class="lbl">Chọn cách nói tự nhiên, đúng collocation nhất</p>
+  <div id="dOpts"></div>
+  <div class="fw" id="dEx" hidden></div>
+  <div class="row" style="margin-top:14px"><button class="pri" id="dNext">Câu tiếp</button><button id="dReset">Làm lại từ đầu</button></div>
+ </div>
+</section>
+
+<style>
+.timer{font-family:"Red Hat Display";font-weight:800;font-size:clamp(64px,12vw,120px);line-height:1;text-align:center;margin:10px 0}
+.phase{text-align:center;font-weight:700;color:var(--acc)}
+.must{display:grid;gap:8px;margin:12px 0}
+.must label{display:flex;gap:10px;align-items:center;background:var(--blue);border-radius:10px;padding:10px 12px;font-weight:700}
+.must input,.chk input{width:22px;height:22px;min-height:0}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+</style>
+<style>
+.dmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.dmg .card h3{font-size:19px}.dmg .card p.use{margin:6px 0 10px;color:var(--mute);font-size:15px}
+.dmi{padding:8px 0;border-top:1px solid var(--line)}.dmi b{color:var(--acc)}.dmi div{font-size:15px}
+.pt{font-size:12px;font-weight:700;background:var(--blue);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.avoid{border-left:5px solid #d18b00;background:light-dark(#fff6df,#2c2208);border-radius:12px;padding:14px 16px;margin-top:16px}
+</style>
+<section class="view" id="v-markers">
+ <h2 style="font-size:clamp(24px,3vw,32px)">Discourse markers cho Speaking</h2>
+ <p style="max-width:70ch">Marker giúp câu trả lời có mạch (Fluency &amp; Coherence) và cho em vài giây suy nghĩ. Mẹo: mỗi chức năng thuộc 2 marker là đủ, dùng <b>đúng chức năng</b> quan trọng hơn dùng nhiều.</p>
+ <div class="row seg" id="mPart"><span class="lbl">Lọc theo Part</span><button data-p="all" class="on">Tất cả</button><button data-p="p1">Part 1</button><button data-p="p2">Part 2</button><button data-p="p3">Part 3</button></div>
+ <div class="dmg" id="mGrid"></div>
+ <div class="avoid"><b>Nên tránh khi nói</b><div class="scroll"><table class="stack" id="mAvoid" style="margin-top:8px"><thead><tr><th>Tránh</th><th>Thay bằng</th><th>Vì sao</th></tr></thead><tbody></tbody></table></div></div>
+ <h2 style="font-size:24px;margin:28px 0 12px">Luyện: chọn marker đúng chức năng</h2>
+ <div class="card" style="max-width:820px">
+  <div class="row" style="justify-content:space-between"><span class="tag">Điền marker</span><span class="muted" id="mScore"></span></div>
+  <div class="bar" style="margin:12px 0"><i id="mBar"></i></div>
+  <div class="q" id="mQ" style="font-size:clamp(19px,2.4vw,24px)"></div>
+  <div id="mOpts"></div>
+  <div class="fw" id="mEx" hidden></div>
+  <div class="row" style="margin-top:14px"><button class="pri" id="mNext">Câu tiếp</button><button id="mReset">Làm lại từ đầu</button></div>
+ </div>
+</section>
+
+<style>
+.idea{border-left:4px solid var(--acc);padding:4px 0 4px 12px;margin:12px 0}
+.idea>b{display:block;margin-bottom:6px}
+.must label .muted{display:block;font-weight:400}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0}
+.bands div{background:var(--blue);border-radius:12px;padding:12px}
+.bands b{font:800 34px/1 "Red Hat Display";color:var(--acc);display:block}
+.fix{padding:10px 0;border-bottom:1px solid var(--line)}
+.fix s{color:var(--mute)}.fix strong{color:var(--ok)}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-right:6px}
+.st.used_well{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.st.used_wrong{background:var(--accs);color:var(--acc)}.st.missing{background:var(--blue);color:var(--mute)}
+.mic{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-right:6px}
+.mic.on{background:var(--acc);animation:p 1s infinite}@keyframes p{50%{opacity:.3}}
+</style>
+<section class="view" id="v-speak">
+ <div class="row"><span class="lbl">Chủ đề</span><select id="sTopic"></select><span class="lbl">Part</span>
+  <select id="sPart"><option value="p1">Part 1 (30s)</option><option value="p2">Part 2 (1' chuẩn bị + 2' nói)</option><option value="p3" selected>Part 3 (60s)</option></select>
+  <button class="pri" id="sNew">Câu hỏi mới</button></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card">
+   <span class="tag" id="sTag"></span>
+   <div class="q" id="sQ"></div>
+   <div class="row" style="justify-content:space-between"><span class="lbl">Ý tưởng + cụm từ cho đúng câu này</span><button id="sHint">Gợi ý ý + cụm</button></div>
+   <div class="must" id="sMust"><p class="muted">Bấm “Gợi ý ý + cụm”: Claude đưa 3 ý, mỗi ý kèm 2 cụm diễn đạt đúng ý đó. Chọn 2 ý và cố dùng ít nhất 3 cụm.</p></div>
+   <p class="lbl" style="margin-top:14px">Discourse marker mục tiêu</p>
+   <div class="must" id="sDm"></div>
+  </div>
+  <div class="card">
+   <div class="phase" id="sPhase">Sẵn sàng</div>
+   <div class="timer" id="sTime">0:30</div>
+   <div class="row" style="justify-content:center"><button class="pri" id="sGo">Bắt đầu nói</button><button id="sStop">Dừng</button></div>
+   <p class="muted" id="sMic" style="text-align:center"><label style="display:inline-flex;gap:6px;align-items:center;margin-right:10px"><input type="checkbox" id="sRecOn" checked style="width:20px;height:20px;min-height:0"> Ghi âm</label><span class="mic micdot" id="sDot"></span><span id="sMicT">Mic sẽ tự ghi lời em thành chữ khi bấm Bắt đầu nói</span></p>
+   <textarea id="sTx" placeholder="Lời em nói sẽ hiện ở đây. Không dùng được mic? Dán bản chép từ điện thoại (voice typing) vào đây."></textarea>
+   <div id="sAudio"></div>
+   <div class="row" style="margin-top:10px"><button class="pri" id="sGrade">Chấm bài</button><button id="sClear">Xoá</button><span class="muted" id="sStats"></span></div>
+  </div>
+ </div>
+ <div class="card" id="sRes" style="margin-top:16px" hidden></div>
+</section>
+
+<section class="view" id="v-exam">
+ <h2 style="font-size:clamp(24px,3vw,32px)">Giám khảo ảo Part 3</h2>
+ <p style="max-width:72ch">Giám khảo hỏi câu đầu, em trả lời bằng giọng nói. Câu tiếp theo được hỏi <b>dựa trên chính điều em vừa nói</b>: hỏi lý do, đòi ví dụ, phản biện, so sánh, dự đoán tương lai. Hết phiên, Claude chấm cả phiên và viết lại từng câu ở mức band 8.</p>
+ <div class="row"><span class="lbl">Chủ đề</span><select id="xTopic"></select><span class="lbl">Số câu</span>
+  <select id="xN"><option>4</option><option selected>5</option><option>6</option><option>8</option></select>
+  <label class="row" style="gap:6px"><input type="checkbox" id="xTts" checked style="width:22px;height:22px;min-height:0"> Giám khảo đọc câu hỏi</label>
+  <label class="row" style="gap:6px"><input type="checkbox" id="xRec" checked style="width:22px;height:22px;min-height:0"> Ghi âm để nghe lại</label>
+  <button class="pri" id="xStart">Bắt đầu phiên mới</button></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card">
+   <span class="tag" id="xTag">Part 3 · Giám khảo ảo</span>
+   <div class="xq" id="xQ">Bấm “Bắt đầu phiên mới” để giám khảo hỏi câu đầu tiên.</div>
+   <p class="muted" id="xWhy"></p>
+   <div class="row"><button id="xSay">🔊 Đọc lại câu hỏi</button></div>
+   <div class="timer sm" id="xTime">0:00</div>
+   <p class="muted" style="text-align:center;margin-top:0">Part 3 nên nói 40–60 giây mỗi câu (O–R–E–C).</p>
+   <div class="row" style="justify-content:center"><button class="pri" id="xGo" disabled>Bắt đầu trả lời</button><button id="xStop" disabled>Dừng</button><button class="pri" id="xSend" disabled>Gửi câu trả lời</button></div>
+   <p class="muted" style="text-align:center"><span class="mic micdot"></span><span id="xMicT">Mic tự bật khi bấm Bắt đầu trả lời</span></p>
+   <textarea id="xTx" placeholder="Lời em nói hiện ở đây. Có thể sửa chữ nhận sai trước khi gửi, hoặc dán bản chép từ điện thoại."></textarea>
+   <div class="row" style="margin-top:10px;justify-content:space-between"><span class="muted" id="xProg"></span><button id="xEnd" disabled>Kết thúc &amp; chấm cả phiên</button></div>
+  </div>
+  <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Cuộc hội thoại</h3><div class="chat" id="xLog"><p class="muted">Chưa có câu nào.</p></div></div>
+ </div>
+ <div class="card" id="xRes" style="margin-top:16px" hidden></div>
+</section>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+pre{white-space:pre-wrap;background:var(--blue);border-radius:12px;padding:14px;font:14px/1.5 "Red Hat Text",sans-serif;margin:10px 0}
+</style>
+<section class="view" id="v-notes">
+ <div class="grid2">
+  <div class="card">
+   <h2 style="font-size:22px">Thêm từ của riêng em</h2>
+   <p class="muted">Từ lấy từ câu trả lời mẫu chỉ “dính” khi em tự đặt câu về bản thân. Từ thêm ở đây sẽ vào bộ thẻ “Sổ tay” trong Kho từ.</p>
+   <form id="nForm" class="form">
+    <input id="nP" placeholder="Cụm từ (vd: be at a loose end)" required>
+    <input id="nV" placeholder="Nghĩa tiếng Việt">
+    <select id="nT"></select>
+    <input id="nE" placeholder="Câu ví dụ VỀ BẢN THÂN em" style="grid-column:1/-1">
+    <button class="pri" type="submit">Thêm vào sổ</button>
+   </form>
+   <h3 style="margin-top:20px;font-size:18px">Nhập nhanh nhiều cụm</h3>
+   <p class="muted">Mỗi dòng một cụm: <b>cụm từ | nghĩa | ví dụ</b>. Dán nguyên khối ChatGPT trả về (theo prompt bên cạnh); dòng nào không có dấu | sẽ bị bỏ qua, cụm trùng không thêm lại. Chủ đề lấy theo ô chọn phía trên.</p>
+   <textarea id="nBulk" placeholder="strike a balance between work and life | cân bằng công việc và cuộc sống | I try to strike a balance by not checking emails at night.
+a double-edged sword | con dao hai lưỡi | Social media is a double-edged sword."></textarea>
+   <div class="row" style="margin-top:8px"><button class="pri" id="nImport">Nhập vào sổ</button><span class="muted" id="nMsg"></span></div>
+   <div class="row" style="margin-top:16px;justify-content:space-between"><b id="nCount"></b><button id="nCopy">Copy toàn bộ (dán vào Excel)</button></div>
+   <div class="scroll" style="margin-top:8px"><table class="stack" id="nTable"><thead><tr><th>Cụm từ</th><th>Nghĩa</th><th>Ví dụ</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card">
+   <h2 style="font-size:22px">Prompt nâng cấp cho ChatGPT / Claude</h2>
+   <p class="muted">Thay vì để AI viết câu trả lời mới từ đầu, bắt nó nâng cấp chính ý của em. Như vậy từ học được gắn với ý em thật sự nói được.</p>
+   <pre id="pText">Câu hỏi IELTS Speaking: [DÁN CÂU HỎI]
+Câu trả lời tôi đã nói (bản chép lại): [DÁN CÂU TRẢ LỜI]
+
+Hãy:
+1) Viết lại ở mức band 8, GIỮ NGUYÊN ý và ví dụ của tôi, văn nói tự nhiên, tối đa 1–2 idiom.
+2) Chọn 8 collocation/cụm từ đáng học nhất trong bản viết lại. Đặt trong MỘT khối code, mỗi dòng đúng cú pháp:
+cụm từ | nghĩa tiếng Việt | 1 câu ví dụ thuộc chủ đề KHÁC | loại (collocation / idiom / expression)
+(không đánh số, không dòng tiêu đề, không dùng dấu | ở chỗ khác).
+3) Chỉ ra 3 điểm yếu lớn nhất của bản gốc (từ vựng, ngữ pháp, độ phát triển ý).
+4) Gợi ý 2 góc ý tưởng tôi chưa khai thác, mỗi góc 1 câu.
+5) Cho 3 câu hỏi khác cùng chủ đề để tôi dùng lại các cụm vừa học.</pre>
+   <button class="pri" id="pCopy">Copy prompt</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const T=TOPICS.map(t=>({...t,w:t.w.map(s=>s.split('|'))}));
+const TY={c:'Collocation',i:'Idiom',e:'Expression'};
+
+const ANG=[
+['Ví dụ cá nhân','Bản thân em hoặc người quen đã trải qua gì liên quan?','Take my cousin, for example — …'],
+['Tiền bạc & kinh tế','Tốn hay tiết kiệm tiền? Ảnh hưởng gì tới việc làm?','From a financial point of view, …'],
+['Thời gian & tiện lợi','Nhanh hơn, chậm hơn, phiền hơn hay tiện hơn?','In terms of convenience, …'],
+['Sức khoẻ & tâm lý','Ảnh hưởng tới cơ thể, giấc ngủ, căng thẳng?','When it comes to mental health, …'],
+['Các mối quan hệ','Gia đình, bạn bè, đồng nghiệp thay đổi thế nào?','On a social level, …'],
+['Thế hệ trẻ vs lớn tuổi','Hai nhóm tuổi nhìn chuyện này khác nhau ra sao?','Younger people tend to …, whereas the older generation …'],
+['Thành thị vs nông thôn','Ở Hà Nội / Sài Gòn khác gì ở quê?','This is especially true in big cities, where …'],
+['Quá khứ – hiện tại – tương lai','Thời bố mẹ em thế nào? 10 năm nữa ra sao?','Back in my parents\' day, … whereas nowadays …'],
+['Vai trò chính phủ / tổ chức','Ai nên can thiệp, bằng cách nào?','The authorities could step in by …'],
+['Môi trường','Có tạo rác, khí thải, tiêu tốn tài nguyên không?','Environmentally speaking, …'],
+['Giáo dục & kỹ năng','Người ta học được kỹ năng gì từ đó?','It also helps people develop skills such as …'],
+['Mặt trái / nhượng bộ','Ý ngược lại mạnh nhất là gì?','Having said that, there\'s a downside: …']];
+
+const FW={
+p1:'<b>Part 1 · A–R–E</b> (15–25 giây): <b>A</b>nswer thẳng → <b>R</b>eason → <b>E</b>xample/chi tiết thêm. Đừng kể dài, đừng chỉ trả lời 1 câu.',
+p2:'<b>Part 2 · Câu chuyện</b>: dựng bối cảnh (when/where/who) → chuyện gì xảy ra → 1 chi tiết rất cụ thể (âm thanh, câu nói, con số) → cảm xúc lúc đó → vì sao còn nhớ đến giờ. Ghi chú 1 phút: 6–8 từ khoá, không viết câu.',
+p3:'<b>Part 3 · O–R–E–C</b> (40–60 giây): <b>O</b>pinion → <b>R</b>eason → <b>E</b>xample → <b>C</b>oncession (having said that…) → chốt lại 1 câu. Nói về “people/society”, không chỉ về em.'};
+
+const DR=[
+['Technology is very important in our life.',['Technology has become an integral part of our daily lives.','Technology is a big important part of life.','Technology plays a strong role in life of us.'],'“an integral part of” là collocation chuẩn; “big important” sai ngữ pháp, “life of us” không tự nhiên.'],
+['I was very tired after work.',['I was completely drained after work.','I was strongly tired after work.','I was highly tired after work.'],'“tired” không đi với strongly/highly. “drained” (cạn sức) đi với completely/totally.'],
+['This problem is very serious.',['This is a pressing issue.','This is a strong problem.','This is a big heavy problem.'],'“pressing issue/problem” = vấn đề cấp bách. Problem không đi với strong/heavy.'],
+['Many people get sick because of pollution.',['Pollution takes a heavy toll on public health.','Pollution makes a big toll for health.','Pollution does sick to many people.'],'Cụm cố định: take a (heavy) toll on sth. Không dùng make a toll.'],
+['I learn many new things when I travel.',['Travelling really broadens my horizons.','Travelling widens my mind horizons a lot.','Travelling opens my horizon wider.'],'Collocation chuẩn: broaden one\'s horizons (horizons số nhiều).'],
+['Students study a lot the night before the test.',['Students tend to cram for exams the night before.','Students tend to stuff exams the night before.','Students make study crowded the night before.'],'cram for an exam = nhồi nhét. “tend to” làm câu khái quát hoá tự nhiên hơn.'],
+['I don\'t like jazz.',['Jazz isn\'t really my cup of tea.','Jazz is not my tea cup.','Jazz isn\'t my coffee.'],'Thành ngữ phải giữ nguyên dạng: not my cup of tea. Thêm “really” nghe mềm, tự nhiên.'],
+['My house is very near the market.',['My place is just a stone\'s throw from the market.','My house is a stone throw near the market.','My house is a rock\'s throw from the market.'],'a stone\'s throw from = rất gần. Không đổi stone thành rock, không bỏ ’s.'],
+['I have too much work.',['I\'m snowed under with work at the moment.','I\'m snowed with many works.','I\'m under snow of work.'],'be snowed under (with work). “work” không đếm được, không nói “many works”.'],
+['The video became famous quickly online.',['The video went viral almost overnight.','The video became viral fastly.','The video was viral-ed quickly.'],'go viral là cụm chuẩn; “almost overnight” = gần như chỉ sau một đêm. “fastly” không tồn tại.'],
+['People don\'t do exercise much these days.',['Many people lead a sedentary lifestyle these days.','Many people make a sitting lifestyle.','Many people do a sedentary life style.'],'Động từ đi với lifestyle là lead/have, không phải make/do.'],
+['I don\'t fully believe what I read online.',['I take what I read online with a pinch of salt.','I take online news with a hand of salt.','I eat online news with salt.'],'take sth with a pinch (a grain) of salt = nghe nhưng giữ hoài nghi.'],
+['Smartphones have good and bad sides.',['Smartphones are something of a double-edged sword.','Smartphones are a two-side knife.','Smartphones have double sword edges.'],'a double-edged sword. “something of a” giúp câu bớt tuyệt đối, rất tự nhiên khi nói.'],
+['I want to make my job and life equal.',['I try to strike a balance between work and my personal life.','I try to hit a balance of work and life.','I try to make equal my work and life.'],'strike a balance between A and B là collocation chuẩn.'],
+['The government should make strong rules for factories.',['The government should impose strict regulations on factories.','The government should put strong rules to factories.','The government should do strict regulations for factories.'],'impose (strict) regulations on sb/sth. Regulations đi với impose/introduce/enforce.']
+];
+
+/* routing */
+const views=['ideas','bank','drill','markers','speak','exam','notes'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'ideas';
+ views.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v)});
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));}
+addEventListener('hashchange',route);route();
+
+const grpOpts=()=>[['p1','Chủ đề hay gặp ở Part 1'],['p3','Chủ đề hay gặp ở Part 3']].map(([g,l])=>`<optgroup label="${l}">`+T.filter(t=>t.g===g).map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join('')+'</optgroup>').join('');
+const topicOpts=(all)=>(all?'<option value="all">Ngẫu nhiên</option>':'')+grpOpts();
+const topic=id=>id==='all'?pick(T):T.find(t=>t.id===id);
+
+/* ideas */
+$('#iTopic').innerHTML=topicOpts(true);
+$('#iAll').innerHTML=ANG.map(a=>`<div class="ang"><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p><p><i>${esc(a[2])}</i></p></div>`).join('');
+let iT=T[0],iQt='';
+function cue(s){const L=s.split('\n'),m=(L[1]||'').replace(/^You should say:\s*/i,'').split('·').map(x=>x.trim()).filter(Boolean);
+ return `<div class="cue"><b>${esc(L[0])}</b><p>You should say:</p><ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${esc(L[2]||'')}</p></div>`;}
+function showQ(el,s,p){if(p==='p2')el.innerHTML=cue(s);else el.textContent=s;}
+function iNew(){iT=topic($('#iTopic').value);const p=$('#iPart').value;
+ $('#iTag').textContent=(p==='p1'?'Part 1':p==='p2'?'Part 2':'Part 3')+' · '+iT.n;
+ iQt=p==='p2'?iT.p2:pick(iT[p]);showQ($('#iQ'),iQt,p);
+ $('#iWords').innerHTML=shuffle(iT.w).slice(0,6).map(w=>`<span class="chip" title="${esc(w[1])}">${esc(w[0])}</span>`).join('');
+ $('#iFw').innerHTML=FW[p];iRoll();}
+function iRoll(){const s=shuffle(ANG.slice(0,11)).slice(0,2).concat([ANG[11]]);
+ $('#iAngles').innerHTML=s.map(a=>`<div class="ang"><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p><p><i>${esc(a[2])}</i></p></div>`).join('');}
+$('#iNew').onclick=iNew;$('#iRoll').onclick=iRoll;$('#iTopic').onchange=iNew;$('#iPart').onchange=iNew;iNew();
+
+/* notes */
+let notes=store.get('spk8-notes',[]);
+$('#nT').innerHTML=grpOpts();
+function renderNotes(){
+ $('#nCount').textContent=notes.length+' cụm từ trong sổ';
+ $('#nTable tbody').innerHTML=notes.length?notes.map((n,i)=>`<tr><td class="p">${esc(n[0])} ${TY[n[4]]?`<span class="ty ${n[4]}">${TY[n[4]]}</span>`:''}</td><td>${esc(n[1])}</td><td>${esc(n[2])}</td><td><button data-d="${i}" aria-label="Xoá">Xoá</button></td></tr>`).join(''):'<tr><td colspan="4" class="muted">Chưa có cụm nào. Thêm từ các câu trả lời mẫu em đã luyện.</td></tr>';
+ buildDecks();}
+$('#nForm').addEventListener('submit',e=>{e.preventDefault();const p=$('#nP').value.trim();if(!p)return;
+ notes.unshift([p,$('#nV').value.trim(),$('#nE').value.trim(),$('#nT').value]);store.set('spk8-notes',notes);
+ $('#nP').value=$('#nV').value=$('#nE').value='';renderNotes();});
+const typeOf=s=>{s=(s||'').toLowerCase().trim();return s.startsWith('i')?'i':s.startsWith('e')||s.startsWith('n')?'e':s.startsWith('c')?'c':''};
+$('#nImport').onclick=()=>{let add=0,skip=0;const have=new Set(notes.map(n=>n[0].toLowerCase()));const fresh=[];
+ $('#nBulk').value.split(/\r?\n/).forEach(line=>{if(!line.includes('|'))return;
+  const c=line.split('|').map(s=>s.replace(/^[\s>*\-•\d.)`]+/,'').replace(/[`*]+/g,'').trim());
+  if(c[0]===''&&c.length>1)c.shift();
+  const p=c[0];if(!p||/^-+$/.test(p)||/^(cụm từ|phrase|collocation)$/i.test(p))return;
+  if(have.has(p.toLowerCase())){skip++;return}have.add(p.toLowerCase());fresh.push([p,c[1]||'',c[2]||'',$('#nT').value,typeOf(c[3])]);add++;});
+ notes=fresh.concat(notes);store.set('spk8-notes',notes);renderNotes();
+ $('#nMsg').textContent=`Đã thêm ${add} cụm`+(skip?`, bỏ qua ${skip} cụm trùng`:'');if(add)$('#nBulk').value='';};
+$('#nTable').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;notes.splice(+b.dataset.d,1);store.set('spk8-notes',notes);renderNotes();});
+function copy(text,btn){const old=btn.textContent;navigator.clipboard.writeText(text).then(()=>{btn.textContent='Đã copy ✓';setTimeout(()=>btn.textContent=old,1500)}).catch(()=>{btn.textContent='Không copy được, hãy bôi đen để copy';});}
+$('#nCopy').onclick=e=>copy(notes.map(n=>n.slice(0,3).join('\t')).join('\n'),e.currentTarget);
+$('#pCopy').onclick=e=>copy($('#pText').textContent,e.currentTarget);
+
+/* bank + flashcards */
+let boxes=store.get('spk8-boxes',{}),deck=[],cur=null,bT='all';
+$('#bType').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;bT=b.dataset.t;document.querySelectorAll('#bType [data-t]').forEach(x=>x.classList.toggle('on',x===b));loadDeck();});
+function buildDecks(){const v=$('#bDeck').value||'all';
+ $('#bDeck').innerHTML='<option value="all">Tất cả chủ đề</option><option value="g-p1">Tất cả chủ đề Part 1</option><option value="g-p3">Tất cả chủ đề Part 3</option>'+grpOpts()+'<option value="notes">Sổ tay của em</option>';
+ $('#bDeck').value=v;loadDeck();}
+function items(){const v=$('#bDeck').value;
+ const all=v==='notes'?notes.map(n=>({p:n[0],v:n[1],e:n[2],t:n[4]||''})):T.filter(t=>v==='all'||t.id===v||v==='g-'+t.g).flatMap(t=>t.w.map(w=>({p:w[0],v:w[1],e:w[2],t:w[3]})));
+ return bT==='all'?all:all.filter(d=>d.t===bT);}
+function loadDeck(){const q=$('#bSearch').value.trim().toLowerCase();
+ deck=items();const list=q?deck.filter(d=>(d.p+' '+d.v).toLowerCase().includes(q)):deck;
+ $('#bTable tbody').innerHTML=list.map(d=>`<tr><td class="p">${esc(d.p)} ${d.t?`<span class="ty ${d.t}">${TY[d.t]}</span>`:''} <span class="lv">hộp ${boxes[d.p]||1}</span></td><td>${esc(d.v)}</td><td>${esc(d.e)}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Không có cụm nào.</td></tr>';
+ const c=[0,0,0,0,0];deck.forEach(d=>c[(boxes[d.p]||1)-1]++);
+ $('#fcBoxes').innerHTML=c.map((n,i)=>`<div><b>${n}</b>hộp ${i+1}</div>`).join('');
+ next();}
+function next(){$('#fc').classList.remove('flip');
+ if(!deck.length){$('#fcP').textContent='Bộ thẻ trống';$('#fcV').textContent='';$('#fcE').textContent='';cur=null;return}
+ const min=Math.min(...deck.map(d=>boxes[d.p]||1));
+ const pool=deck.filter(d=>(boxes[d.p]||1)<=min+(Math.random()<.25?1:0)&&d!==cur);
+ cur=pick(pool.length?pool:deck);$('#fcP').textContent=cur.p;$('#fcV').textContent=cur.v+(cur.t?' · '+TY[cur.t]:'');$('#fcE').textContent=cur.e;}
+function grade(ok){if(!cur)return;boxes[cur.p]=ok?Math.min(5,(boxes[cur.p]||1)+1):1;store.set('spk8-boxes',boxes);loadDeck();}
+$('#fc').onclick=()=>$('#fc').classList.toggle('flip');
+$('#fc').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#fc').classList.toggle('flip')}};
+$('#fcYes').onclick=()=>grade(true);$('#fcNo').onclick=()=>grade(false);
+$('#bDeck').onchange=loadDeck;$('#bSearch').oninput=loadDeck;
+renderNotes();
+
+/* drill */
+let dOrder=shuffle(DR.map((_,i)=>i)),dI=0,dRight=0,dDone=false;
+function dShow(){if(dI>=dOrder.length){$('#dQ').textContent=`Xong! Đúng ${dRight}/${DR.length}. Bấm “Làm lại” để luyện lần nữa.`;$('#dOpts').innerHTML='';$('#dEx').hidden=true;return}
+ const d=DR[dOrder[dI]];dDone=false;$('#dQ').textContent=d[0];
+ $('#dOpts').innerHTML=shuffle(d[1].map((o,k)=>[o,k])).map(o=>`<button class="opt" data-k="${o[1]}">${esc(o[0])}</button>`).join('');
+ $('#dEx').hidden=true;$('#dScore').textContent=`Câu ${dI+1}/${DR.length} · đúng ${dRight}`;$('#dBar').style.width=(dI/DR.length*100)+'%';}
+$('#dOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||dDone)return;dDone=true;
+ const d=DR[dOrder[dI]];if(b.dataset.k==='0')dRight++;
+ document.querySelectorAll('.opt').forEach(o=>{if(o.dataset.k==='0')o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+ $('#dEx').innerHTML=(b.dataset.k==='0'?'<b>Chuẩn!</b> ':'<b>Chưa đúng.</b> ')+esc(d[2]);$('#dEx').hidden=false;
+ $('#dScore').textContent=`Câu ${dI+1}/${DR.length} · đúng ${dRight}`;});
+$('#dNext').onclick=()=>{dI++;dShow()};
+$('#dReset').onclick=()=>{dOrder=shuffle(dOrder);dI=0;dRight=0;dShow()};dShow();
+
+/* Claude helpers */
+let dict=null;
+const inClaude=!!window.claude;
+const getS=async()=>{try{return inClaude?await claude.use('sample'):null}catch(e){return null}};
+/* outside Claude (GitHub Pages): call the Claude API with the user's own key, kept only in localStorage */
+let api=null,apiKey='',lastPrompt='';
+const parseJSON=t=>JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+async function apiAsk(prompt,effort){const key=store.get('spk8-key','');if(!key)throw{code:'nokey'};
+ if(!api||apiKey!==key){const m=await import('https://esm.sh/@anthropic-ai/sdk@1');api=new m.default({apiKey:key,dangerouslyAllowBrowser:true});apiKey=key}
+ const model=store.get('spk8-model','claude-opus-5-5');
+ const req={model,max_tokens:16000,output_config:{effort:effort||'medium'},messages:[{role:'user',content:prompt}]};
+ let r;try{r=model==='claude-haiku-5-5'?await api.messages.create(req):await api.beta.messages.create({...req,betas:['server-side-fallback-2026-07-01'],fallbacks:'default'})}
+ catch(e){throw{code:e&&e.status===401?'badkey':e&&e.status===429?'rate_limited':e&&e.status===402||(e&&/credit/i.test(e.message||''))?'credit':'api',msg:e&&e.message}}
+ if(r.stop_reason==='refusal')throw{code:'refusal'};
+ return parseJSON(r.content.filter(b=>b.type==='text').map(b=>b.text).join(''));}
+async function ask(prompt,effort){lastPrompt=prompt;const s=await getS();
+ if(!s)return apiAsk(prompt,effort);
+ if(s.json)return await s.json(prompt,{modelTier:'default'});
+ const r=await s(prompt,{modelTier:'default'});return parseJSON(r.text);}
+const errMsg=e=>{const c=e&&e.code;return c==='nokey'?'Chưa có API key: mở “⚙ Cài đặt AI chấm bài” ở đầu trang. Hoặc copy prompt dưới đây, dán vào claude.ai.':c==='badkey'?'API key không đúng hoặc đã bị xoá. Kiểm tra lại trong “⚙ Cài đặt AI”.':c==='credit'?'Tài khoản API hết tiền, nạp thêm tại console.anthropic.com.':c==='not_granted'?'Em chưa cho phép trang hỏi Claude.':c==='rate_limited'?'Đang bị giới hạn lượt, thử lại sau ít phút.':c==='refusal'?'Claude từ chối yêu cầu này, thử lại với câu trả lời khác.':'Có lỗi khi hỏi Claude, thử lại nhé.'+(e&&e.msg?' ('+e.msg+')':'')};
+const errHTML=e=>`<p class="muted">${esc(errMsg(e))}</p>`+(!inClaude&&lastPrompt?'<button data-copyprompt>Copy prompt</button>':'');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copyprompt]');if(b)copy(lastPrompt,b)});
+/* settings panel */
+if(!inClaude){$('#aiCfg').hidden=false;if(!store.get('spk8-key',''))$('#aiCfg').open=true;
+ $('#cKey').value=store.get('spk8-key','');$('#cModel').value=store.get('spk8-model','claude-opus-5-5');
+ $('#cSave').onclick=()=>{store.set('spk8-key',$('#cKey').value.trim());store.set('spk8-model',$('#cModel').value);$('#cMsg').textContent='Đã lưu trên trình duyệt này ✓';};
+ $('#cDel').onclick=()=>{localStorage.removeItem('spk8-key');$('#cKey').value='';$('#cMsg').textContent='Đã xoá key khỏi trình duyệt này.';};}
+/* Web Speech API fallback for dictation (Chrome, Edge, Cốc Cốc, Brave) */
+function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ let rec=null,want=false,P,F,S;
+ return{onPartial(f){P=f},onFinal(f){F=f},onState(f){S=f},
+  start(){want=true;return new Promise((res,rej)=>{let done=false;rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
+   rec.onresult=e=>{let p='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){F&&F({text:x[0].transcript.trim()})}else p+=x[0].transcript}P&&P({text:p.trim()})};
+   rec.onstart=()=>{S&&S({state:'listening'});if(!done){done=true;res()}};
+   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;if(!done){done=true;rej({code:'not_granted'})}}};
+   rec.onend=()=>{if(want){try{rec.start()}catch(_){}}else S&&S({state:'idle'})};
+   try{rec.start()}catch(_){}})},
+  stop(){want=false;try{rec&&rec.stop()}catch(_){}return Promise.resolve()}};}
+/* audio recorder for self-review of pronunciation */
+const Rec={mr:null,chunks:[],stream:null,
+ async start(){if(!navigator.mediaDevices||!window.MediaRecorder)return false;
+  try{this.stream=await navigator.mediaDevices.getUserMedia({audio:true});this.chunks=[];this.mr=new MediaRecorder(this.stream);
+   this.mr.ondataavailable=e=>{if(e.data.size)this.chunks.push(e.data)};this.mr.start();return true}catch(e){this.mr=null;return false}},
+ stop(){return new Promise(res=>{const mr=this.mr;if(!mr||mr.state==='inactive'){res(null);return}
+  mr.onstop=()=>{const b=new Blob(this.chunks,{type:mr.mimeType||'audio/webm'});this.stream.getTracks().forEach(t=>t.stop());this.mr=null;res(URL.createObjectURL(b))};mr.stop()})}};
+const audioHTML=(url,name)=>url?`<audio controls src="${url}"></audio>${inClaude?'':`<a href="${url}" download="${esc(name)}.webm" class="muted">Tải file ghi âm</a>`}`:'';
+const partName=p=>p==='p1'?'Part 1':p==='p2'?'Part 2':'Part 3';
+async function getHints(q,p){
+ return ask(`IELTS Speaking ${partName(p)} question: "${q}"
+Give a band-8 candidate 3 clearly different ideas to answer THIS question${p==='p2'?' (for Part 2: three stages/details of the story)':''}. For each idea: one short Vietnamese line describing the idea, and 2 natural collocations or phrases (B2–C1; at most ONE idiom in the whole answer, no clichés) that directly express THAT idea when answering this question. Each phrase gets a Vietnamese meaning and a short example sentence that answers this question.
+Reply ONLY with JSON: {"ideas":[{"idea":"…","phrases":[{"p":"…","vi":"…","ex":"…"}]}]}`);}
+function hintHTML(d,check){return (d.ideas||[]).map((it,i)=>`<div class="idea"><b>Ý ${i+1}: ${esc(it.idea)}</b>${(it.phrases||[]).map(ph=>check?`<label><input type="checkbox" data-p="${esc(ph.p)}"> <span>${esc(ph.p)} <span class="muted">${esc(ph.vi)} · ${esc(ph.ex)}</span></span></label>`:`<p style="margin:4px 0"><span class="chip">${esc(ph.p)}</span> <span class="muted">${esc(ph.vi)} · ${esc(ph.ex)}</span></p>`).join('')}</div>`).join('');}
+async function busy(btn,txt,fn){const o=btn.textContent;btn.disabled=true;btn.textContent=txt;try{await fn()}finally{btn.disabled=false;btn.textContent=o}}
+
+/* ideas: question-matched phrases */
+$('#iHint').onclick=e=>busy(e.currentTarget,'Đang nghĩ…',async()=>{
+ try{const d=await getHints(iQt,$('#iPart').value);$('#iWords').innerHTML=hintHTML(d,false)}
+ catch(er){$('#iWords').innerHTML=errHTML(er)}});
+
+/* discourse markers */
+let mP='all';
+function renderDM(){$('#mGrid').innerHTML=DM.filter(d=>mP==='all'||d.parts.includes(mP)).map(d=>`<div class="card"><h3>${esc(d.f)}${d.parts.map(p=>`<span class="pt">${partName(p)}</span>`).join('')}</h3><p class="use">${esc(d.use)}</p>${d.items.map(i=>`<div class="dmi"><b>${esc(i[0])}</b><div>${esc(i[1])}</div></div>`).join('')}</div>`).join('');}
+$('#mPart').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;mP=b.dataset.p;document.querySelectorAll('#mPart [data-p]').forEach(x=>x.classList.toggle('on',x===b));renderDM();});
+renderDM();
+$('#mAvoid tbody').innerHTML=DM_AVOID.map(a=>`<tr><td><s>${esc(a[0])}</s></td><td><b>${esc(a[1])}</b></td><td>${esc(a[2])}</td></tr>`).join('');
+let mOrder=shuffle(DMQ.map((_,i)=>i)),mI=0,mRight=0,mDone=false;
+function mShow(){if(mI>=mOrder.length){$('#mQ').textContent=`Xong! Đúng ${mRight}/${DMQ.length}. Bấm “Làm lại” để luyện lần nữa.`;$('#mOpts').innerHTML='';$('#mEx').hidden=true;$('#mBar').style.width='100%';return}
+ const d=DMQ[mOrder[mI]];mDone=false;$('#mQ').textContent=d[0];
+ $('#mOpts').innerHTML=shuffle(d[1].map((o,k)=>[o,k])).map(o=>`<button class="opt" data-k="${o[1]}">${esc(o[0])}</button>`).join('');
+ $('#mEx').hidden=true;$('#mScore').textContent=`Câu ${mI+1}/${DMQ.length} · đúng ${mRight}`;$('#mBar').style.width=(mI/DMQ.length*100)+'%';}
+$('#mOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||mDone)return;mDone=true;
+ const d=DMQ[mOrder[mI]];if(b.dataset.k==='0')mRight++;
+ $('#mOpts').querySelectorAll('.opt').forEach(o=>{if(o.dataset.k==='0')o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+ $('#mQ').textContent=d[0].replace('___',d[1][0]);
+ $('#mEx').innerHTML=(b.dataset.k==='0'?'<b>Chuẩn!</b> ':'<b>Chưa đúng.</b> ')+esc(d[2]);$('#mEx').hidden=false;
+ $('#mScore').textContent=`Câu ${mI+1}/${DMQ.length} · đúng ${mRight}`;});
+$('#mNext').onclick=()=>{mI++;mShow()};
+$('#mReset').onclick=()=>{mOrder=shuffle(mOrder);mI=0;mRight=0;mShow()};mShow();
+
+/* speak */
+$('#sTopic').innerHTML=topicOpts(true);
+let sT=T[0],sQ='',tm=null,left=0,phase='',talkStart=0,talkSecs=0,fin='',part='';
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const dur=()=>({p1:[0,30],p2:[60,120],p3:[0,60]})[$('#sPart').value];
+const tx=$('#sTx');
+function stats(){const w=(tx.value.match(/[A-Za-z']+/g)||[]).length;
+ $('#sStats').textContent=w?`${w} từ`+(talkSecs?` · ${talkSecs}s · ~${Math.round(w/talkSecs*60)} từ/phút`:''):'';}
+tx.addEventListener('input',()=>{fin=tx.value;stats()});
+function sNew(){stopAll();sT=topic($('#sTopic').value);const p=$('#sPart').value;
+ $('#sTag').textContent=partName(p)+' · '+sT.n;sQ=p==='p2'?sT.p2:pick(sT[p]);showQ($('#sQ'),sQ,p);
+ $('#sMust').innerHTML='<p class="muted">Bấm “Gợi ý ý + cụm”: Claude đưa 3 ý, mỗi ý kèm 2 cụm diễn đạt đúng ý đó. Chọn 2 ý và cố dùng ít nhất 3 cụm.</p>';
+ const fns=shuffle(DM.filter(d=>d.parts.includes(p))).slice(0,2);
+ $('#sDm').innerHTML=fns.map(d=>{const m=pick(d.items);return `<label><input type="checkbox" data-p="${esc(m[0])}" data-dm="1"> <span>${esc(m[0])} <span class="muted">${esc(d.f)} · ${esc(m[1])}</span></span></label>`}).join('');
+ tx.value='';fin='';talkSecs=0;stats();$('#sRes').hidden=true;phase='';
+ $('#sGo').textContent=dur()[0]?'Bắt đầu chuẩn bị':'Bắt đầu nói';
+ $('#sPhase').textContent='Sẵn sàng';$('#sTime').textContent=fmt(dur()[0]||dur()[1]);}
+$('#sHint').onclick=e=>busy(e.currentTarget,'Đang nghĩ…',async()=>{
+ try{const d=await getHints(sQ,$('#sPart').value);$('#sMust').innerHTML=hintHTML(d,true)}
+ catch(er){$('#sMust').innerHTML=errHTML(er)+shuffle(sT.w).slice(0,3).map(w=>`<label><input type="checkbox" data-p="${esc(w[0])}"> <span>${esc(w[0])} <span class="muted">${esc(w[1])}</span></span></label>`).join('')}});
+function startDict(){sink=speakSink;$('#sAudio').innerHTML='';if($('#sRecOn').checked)Rec.start();if(!dict)return;fin='';tx.value='';
+ dict.start().catch(e=>{$('#sMicT').textContent=e&&e.code==='not_granted'?'Mic chưa được cho phép — em có thể dán bản chép vào ô dưới.':'Không bật được mic lần này.'});}
+function talk(){phase='talk';left=dur()[1];talkStart=Date.now();talkSecs=0;
+ $('#sPhase').textContent='Nói! Đừng dừng lại';$('#sTime').textContent=fmt(left);$('#sGo').textContent='Nói lại từ đầu';
+ clearInterval(tm);tm=setInterval(tick,1000);}
+function tick(){left--;$('#sTime').textContent=fmt(Math.max(left,0));
+ if(left<=0){if(phase==='prep'){clearInterval(tm);phase='ready';$('#sPhase').textContent='Hết giờ chuẩn bị — bấm Bắt đầu nói';$('#sGo').textContent='Bắt đầu nói'}
+  else{endTalk('Hết giờ — bấm Chấm bài')}}}
+async function endTalk(msg){clearInterval(tm);tm=null;if(phase==='talk')talkSecs=Math.round((Date.now()-talkStart)/1000);phase='done';
+ $('#sPhase').textContent=msg;if(dict&&sink===speakSink){try{await dict.stop()}catch(e){}}stats();
+ const url=await Rec.stop();if(url)$('#sAudio').innerHTML='<p class="lbl" style="margin:10px 0 4px">Nghe lại để tự soát phát âm</p>'+audioHTML(url,'speaking');}
+function stopAll(){clearInterval(tm);tm=null;if(dict){dict.stop().catch(()=>{})}Rec.stop();}
+$('#sGo').onclick=()=>{const d=dur();
+ if(d[0]&&phase!=='ready'){clearInterval(tm);phase='prep';left=d[0];$('#sPhase').textContent='Chuẩn bị: ghi 6–8 từ khoá';$('#sTime').textContent=fmt(left);tm=setInterval(tick,1000);return}
+ startDict();talk();};
+$('#sStop').onclick=()=>endTalk('Đã dừng — bấm Chấm bài');
+$('#sClear').onclick=()=>{tx.value='';fin='';talkSecs=0;stats();$('#sRes').hidden=true};
+$('#sNew').onclick=sNew;$('#sTopic').onchange=sNew;$('#sPart').onchange=sNew;sNew();
+
+/* dictation */
+var sink=null;
+const speakSink=(()=>{let partial='';const show=()=>{tx.value=fin+(partial?(fin?' ':'')+partial:'');stats()};
+ return{partial(t){partial=t;show()},final(t){partial='';fin+=(fin?' ':'')+t;show()}}})();
+sink=speakSink;
+(async()=>{try{dict=inClaude?await claude.use('dictation'):null}catch(e){dict=null}
+ if(!dict)dict=webDict();
+ if(!dict){const m='Mic chuyển giọng nói thành chữ không chạy trên trình duyệt này (dùng Chrome/Edge/Cốc Cốc). Vẫn ghi âm được; chữ thì dán bản chép từ điện thoại vào ô.';$('#sMicT').textContent=m;$('#xMicT').textContent=m;return}
+ dict.onPartial(({text})=>sink&&sink.partial(text));
+ dict.onFinal(({text})=>sink&&sink.final(text));
+ dict.onState(({state})=>{const on=state==='listening';document.querySelectorAll('.micdot').forEach(d=>d.classList.toggle('on',on));
+  $('#sMicT').textContent=on&&sink===speakSink?'Đang nghe…':'Mic sẵn sàng — tự bật khi bấm Bắt đầu nói';
+  $('#xMicT').textContent=on&&sink!==speakSink?'Đang nghe…':'Mic sẵn sàng — tự bật khi bấm Bắt đầu trả lời';});
+ $('#sMicT').textContent='Mic sẵn sàng — tự bật khi bấm Bắt đầu nói';$('#xMicT').textContent='Mic sẵn sàng — tự bật khi bấm Bắt đầu trả lời';})();
+/* virtual examiner, Part 3 */
+$('#xTopic').innerHTML=topicOpts(true);
+let xT=null,xTurns=[],xQ='',xMove='',xTm=null,xStart=0,xSecs=0,xFin='',xBusy=false,xRun=false;
+const xtx=$('#xTx');
+const examSink=(()=>{let partial='';const show=()=>{xtx.value=xFin+(partial?(xFin?' ':'')+partial:'')};
+ return{partial(t){partial=t;show()},final(t){partial='';xFin+=(xFin?' ':'')+t;show()}}})();
+xtx.addEventListener('input',()=>{xFin=xtx.value});
+function say(q){if(!$('#xTts').checked||!window.speechSynthesis)return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(q);u.lang='en-GB';u.rate=.95;
+ const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}
+$('#xSay').onclick=()=>{if(xQ){const c=$('#xTts').checked;$('#xTts').checked=true;say(xQ);$('#xTts').checked=c}};
+const xMax=()=>+$('#xN').value;
+function xLog(){$('#xLog').innerHTML=xTurns.map((t,i)=>`<div class="bub ex"><b>Examiner:</b> ${esc(t.q)}</div><div class="bub me">${esc(t.a)}<small>Câu ${i+1} · ${t.secs}s · ${(t.a.match(/[A-Za-z']+/g)||[]).length} từ</small>${audioHTML(t.audio,'part3-cau-'+(i+1))}</div>`).join('')+(xQ?`<div class="bub ex"><b>Examiner:</b> ${esc(xQ)}</div>`:'');
+ $('#xLog').scrollTop=$('#xLog').scrollHeight;
+ $('#xProg').textContent=xT?`Câu ${Math.min(xTurns.length+1,xMax())}/${xMax()} · ${xT.n}`:'';
+ $('#xEnd').disabled=xTurns.length<2||xBusy;}
+function xBtns(){$('#xGo').disabled=!xQ||xRun||xBusy;$('#xStop').disabled=!xRun;$('#xSend').disabled=!xQ||xBusy;$('#xStart').disabled=xBusy;$('#xEnd').disabled=xTurns.length<2||xBusy;}
+function xShow(q,why){xQ=q;$('#xQ').textContent=q;$('#xWhy').textContent=why?'Giám khảo muốn kiểm tra: '+why:'';xtx.value='';xFin='';$('#xTime').textContent='0:00';$('#xTime').classList.remove('over');xLog();xBtns();say(q);}
+$('#xStart').onclick=()=>{xStopAll();xT=topic($('#xTopic').value);xTurns=[];$('#xRes').hidden=true;
+ $('#xTag').textContent='Part 3 · '+xT.n;xShow(pick(xT.p3),'');};
+async function xBegin(){if(xRun)return;if(window.speechSynthesis)speechSynthesis.cancel();
+ xRun=true;xFin=xtx.value;xStart=Date.now();xSecs=0;
+ sink=examSink;if(dict)dict.start().catch(e=>{$('#xMicT').textContent=e&&e.code==='not_granted'?'Mic chưa được cho phép — có thể gõ hoặc dán câu trả lời vào ô.':'Không bật được mic lần này.'});
+ if($('#xRec').checked)Rec.start();
+ clearInterval(xTm);xTm=setInterval(()=>{const s=Math.round((Date.now()-xStart)/1000);$('#xTime').textContent=fmt(s);$('#xTime').classList.toggle('over',s>75)},500);xBtns();}
+async function xHalt(){if(!xRun)return null;xRun=false;clearInterval(xTm);xSecs+=Math.round((Date.now()-xStart)/1000);
+ if(dict){try{await dict.stop()}catch(e){}}const url=await Rec.stop();sink=speakSink;xBtns();return url;}
+function xStopAll(){if(xRun){xHalt()}if(window.speechSynthesis)speechSynthesis.cancel();}
+let xAudio=null;
+$('#xGo').onclick=xBegin;
+$('#xStop').onclick=async()=>{const u=await xHalt();if(u)xAudio=u;};
+const histText=()=>xTurns.map((t,i)=>`Q${i+1}: ${t.q}\nA${i+1} (${t.secs}s): ${t.a}`).join('\n\n');
+$('#xSend').onclick=async()=>{const u=await xHalt();if(u)xAudio=u;
+ const a=xtx.value.trim();if((a.match(/[A-Za-z']+/g)||[]).length<3){$('#xWhy').textContent='Câu trả lời đang trống: bấm Bắt đầu trả lời và nói, hoặc gõ/dán vào ô.';return}
+ xTurns.push({q:xQ,a,secs:xSecs,audio:xAudio,move:xMove});xAudio=null;xQ='';xSecs=0;xtx.value='';xFin='';xLog();
+ if(xTurns.length>=xMax()){xGrade();return}
+ xBusy=true;xBtns();$('#xQ').textContent='Giám khảo đang nghe và nghĩ câu hỏi tiếp…';$('#xWhy').textContent='';
+ try{const r=await ask(`You are a certified IELTS Speaking examiner running Part 3 (the two-way discussion) on the broad topic "${xT.n.split('·')[0].trim()}". The candidate is Vietnamese and aiming for band 8.
+Conversation so far (answers are speech-recognition transcripts: ignore missing punctuation and obvious mis-recognised words):
+${histText()}
+
+Ask the NEXT examiner question. It must follow up on what the candidate actually said in the LAST answer: probe a specific claim, ask why, ask for a real-world example, challenge with a counter-argument, ask them to compare (past vs present, groups of people, countries), or ask them to speculate about the future. Use a different kind of move from the previous turns (moves used so far: ${xTurns.map(t=>t.move).filter(Boolean).join(', ')||'none'}). Move toward more abstract, societal discussion as in real Part 3. If the last answer was very short, vague or off-topic, ask them to expand or clarify. One question only, natural spoken examiner English, under 30 words, no feedback or praise.
+Reply ONLY with JSON: {"q":"…","move":"probe|why|example|challenge|compare|speculate|expand","why_vi":"tiếng Việt, tối đa 15 từ: giám khảo đang muốn kiểm tra kỹ năng gì"}`,'low');
+  xMove=r.move||'';xBusy=false;xShow(String(r.q||'Could you tell me a bit more about that?'),r.why_vi||'');}
+ catch(er){xBusy=false;$('#xQ').innerHTML=errHTML(er)+'<p class="muted">Có thể bấm “Kết thúc & chấm cả phiên” để chấm các câu đã trả lời.</p>';xBtns();}};
+$('#xEnd').onclick=async()=>{const u=await xHalt();const a=xtx.value.trim();
+ if(xQ&&(a.match(/[A-Za-z']+/g)||[]).length>=3){xTurns.push({q:xQ,a,secs:xSecs,audio:u,move:xMove})}xQ='';xGrade();};
+async function xGrade(){xQ='';xLog();xBusy=true;xBtns();$('#xQ').textContent='Hết phiên. Claude đang chấm…';$('#xWhy').textContent='';
+ const el=$('#xRes');el.hidden=false;el.innerHTML='<p class="muted">Claude đang chấm cả phiên…</p>';
+ try{const r=await ask(`You are a strict, experienced IELTS Speaking examiner coaching a Vietnamese candidate aiming for band 8.
+Below is a full Part 3 discussion on the topic "${xT.n.split('·')[0].trim()}". Follow-up questions were based on the candidate's own answers. Answers are speech-recognition transcripts: ignore missing punctuation, capitalisation and obvious mis-recognised words; do not penalise them. Times are speaking durations.
+${histText()}
+
+Score Fluency & Coherence, Lexical Resource and Grammatical Range & Accuracy for the whole Part 3 against the public IELTS band descriptors, in half bands, honestly — do not inflate. Pronunciation cannot be judged from text, so leave it out. Judge especially what separates band 7 from 8 in Part 3: extending answers, supporting abstract opinions with reasons and examples, handling challenges and speculation, flexible linking, less common vocabulary used precisely.
+Write all explanations in Vietnamese, keeping IELTS terms in English.
+Reply ONLY with JSON:
+{"fc":0,"lr":0,"gra":0,"summary":"2–3 câu: điểm mạnh nhất và việc cần sửa nhất","fc_note":"1–2 câu","lr_note":"1–2 câu","gra_note":"1–2 câu","turns":[{"comment":"1–2 câu: câu này trả lời đúng trọng tâm chưa, phát triển ý đủ chưa","fix":{"said":"short exact quote","better":"improved wording"},"band8":"band-8 version keeping the SAME ideas, natural spoken English, 70–110 words"}],"habits":["thói quen lặp lại cần sửa (2–4 mục)"],"learn":[{"p":"…","vi":"…","t":"c|i|e"}]}
+turns: exactly one item per answer, in order. learn: 6 useful phrases from the band-8 versions; t = c collocation, i idiom, e natural spoken expression.`,'medium');
+  xRender(r);}catch(er){el.innerHTML=errHTML(er)+'<p class="muted">Bấm lại “Kết thúc & chấm cả phiên” để thử lại.</p>';xQ='';}
+ xBusy=false;xBtns();$('#xQ').textContent='Phiên đã kết thúc. Bấm “Bắt đầu phiên mới” để luyện tiếp.';}
+function xRender(r){const n=x=>Number(x)||0,avg=Math.round((n(r.fc)+n(r.lr)+n(r.gra))/3*2)/2,el=$('#xRes');
+ el.innerHTML=`<h2 style="font-size:24px">Kết quả phiên Part 3 (ước lượng)</h2><p>${esc(r.summary)}</p>
+ <div class="bands"><div><b>${avg}</b>Trung bình 3 tiêu chí</div><div><b>${n(r.fc)}</b>Fluency & Coherence<p class="muted">${esc(r.fc_note)}</p></div><div><b>${n(r.lr)}</b>Lexical Resource<p class="muted">${esc(r.lr_note)}</p></div><div><b>${n(r.gra)}</b>Grammar<p class="muted">${esc(r.gra_note)}</p></div></div>
+ <p class="muted">Chưa tính Pronunciation. Nghe lại file ghi âm trong khung hội thoại để tự soát phát âm.</p>
+ ${(r.habits||[]).length?`<h3 style="margin-top:18px">Thói quen cần sửa</h3><ul>${r.habits.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}
+ <h3 style="margin-top:18px">Từng câu</h3>${xTurns.map((t,i)=>{const c=(r.turns||[])[i]||{};return `<div class="turn"><b>Câu ${i+1}: ${esc(t.q)}</b><p style="margin:6px 0">${esc(c.comment)}</p>${c.fix&&c.fix.said?`<div class="fix"><s>${esc(c.fix.said)}</s> → <strong>${esc(c.fix.better)}</strong></div>`:''}<details><summary style="cursor:pointer;font-weight:700;margin-top:6px">Bản band 8 giữ ý của em</summary><pre>${esc(c.band8)}</pre></details></div>`}).join('')}
+ <h3>Cụm nên học</h3><div class="chips" style="margin:8px 0">${(r.learn||[]).map(x=>`<span class="chip">${esc(x.p)} · ${esc(x.vi)}</span>`).join('')}</div>
+ <div class="row"><button class="pri" id="xSave">Lưu các cụm vào Sổ tay</button><button id="xAgain">Phiên mới cùng chủ đề</button></div>`;
+ $('#xSave').onclick=ev=>{(r.learn||[]).slice().reverse().forEach(x=>notes.unshift([String(x.p||''),String(x.vi||''),'',xT.id,typeOf(x.t)]));store.set('spk8-notes',notes);renderNotes();ev.currentTarget.textContent='Đã lưu ✓';ev.currentTarget.disabled=true};
+ $('#xAgain').onclick=()=>{$('#xTopic').value=xT.id;$('#xStart').click();scrollTo({top:0,behavior:'smooth'})};
+ el.scrollIntoView({behavior:'smooth',block:'start'});}
+addEventListener('hashchange',()=>{if(location.hash!=='#exam')xStopAll()});
+
+
+/* grading */
+const lenFor={p1:'45–70 words',p2:'230–290 words',p3:'100–140 words'};
+$('#sGrade').onclick=e=>{const t=tx.value.trim(),w=(t.match(/[A-Za-z']+/g)||[]).length;
+ if(w<15){$('#sRes').hidden=false;$('#sRes').innerHTML='<p class="muted">Bài nói còn quá ngắn để chấm (dưới 15 từ). Nói lại hoặc dán bản chép vào ô.</p>';return}
+ const p=$('#sPart').value,ph=[...document.querySelectorAll('#sMust [data-p]')].map(x=>x.dataset.p),dms=[...document.querySelectorAll('#sDm [data-p]')].map(x=>x.dataset.p);
+ busy(e.currentTarget,'Đang chấm…',async()=>{
+  $('#sRes').hidden=false;$('#sRes').innerHTML='<p class="muted">Claude đang chấm bài…</p>';
+  try{const r=await ask(`You are a strict, experienced IELTS Speaking examiner coaching a Vietnamese candidate aiming for band 8.
+${partName(p)} question: "${sQ}"
+${talkSecs?`Speaking time: ${talkSecs} seconds. `:''}Word count: ${w}.
+${ph.length?'Phrases the candidate was trying to use: '+ph.join('; '):''}
+${dms.length?'Discourse markers the candidate was trying to use: '+dms.join('; '):''}
+Transcript (made by speech recognition: ignore missing punctuation, capitalisation and obvious mis-recognised words; do not penalise them):
+"""${t}"""
+Score Fluency & Coherence, Lexical Resource and Grammatical Range & Accuracy against the public IELTS band descriptors, in half bands, honestly — do not inflate. Pronunciation cannot be judged from text, so leave it out. Judge also whether the answer is developed enough for ${partName(p)}. In fc_note, comment on discourse markers: variety, correct function, overuse, and any that sound too formal for speaking (e.g. Moreover, In conclusion).
+Write all explanations in Vietnamese, keeping IELTS terms in English.
+Reply ONLY with JSON:
+{"fc":0,"lr":0,"gra":0,"summary":"2 câu: điểm mạnh nhất và việc cần sửa nhất","fc_note":"1–2 câu","lr_note":"1–2 câu","gra_note":"1–2 câu","fixes":[{"said":"short exact quote","better":"improved wording","why":"ngắn"}],"phrases":[{"phrase":"…","status":"used_well|used_wrong|missing","comment":"ngắn"}],"band8":"band-8 version keeping the SAME ideas and examples, natural spoken English, ${lenFor[p]}","learn":[{"p":"…","vi":"…","t":"c|i|e"}]}
+fixes: 3–5 items. phrases: one per target phrase AND per target discourse marker (empty array if none). learn: 5 useful phrases taken from band8; t = c for collocation, i for idiom, e for natural spoken expression.`);
+   renderRes(r);}catch(er){$('#sRes').innerHTML=errHTML(er)}});};
+const SL={used_well:'Dùng tốt',used_wrong:'Dùng chưa đúng',missing:'Chưa dùng'};
+function renderRes(r){const n=x=>Number(x)||0,avg=Math.round((n(r.fc)+n(r.lr)+n(r.gra))/3*2)/2;
+ const el=$('#sRes');el.innerHTML=`<h2 style="font-size:24px">Kết quả (ước lượng)</h2><p>${esc(r.summary)}</p>
+ <div class="bands"><div><b>${avg}</b>Trung bình 3 tiêu chí</div><div><b>${n(r.fc)}</b>Fluency & Coherence<p class="muted">${esc(r.fc_note)}</p></div><div><b>${n(r.lr)}</b>Lexical Resource<p class="muted">${esc(r.lr_note)}</p></div><div><b>${n(r.gra)}</b>Grammar<p class="muted">${esc(r.gra_note)}</p></div></div>
+ <p class="muted">Chưa tính Pronunciation (không chấm được từ chữ). Điểm chỉ để theo dõi tiến bộ, không thay giám khảo thật.</p>
+ <h3 style="margin-top:18px">Sửa câu</h3>${(r.fixes||[]).map(f=>`<div class="fix"><s>${esc(f.said)}</s> → <strong>${esc(f.better)}</strong><div class="muted">${esc(f.why)}</div></div>`).join('')}
+ ${(r.phrases||[]).length?`<h3 style="margin-top:18px">Cụm mục tiêu</h3>${r.phrases.map(x=>`<p style="margin:6px 0"><span class="st ${esc(x.status)}">${esc(SL[x.status]||x.status)}</span><b>${esc(x.phrase)}</b> <span class="muted">${esc(x.comment)}</span></p>`).join('')}`:''}
+ <h3 style="margin-top:18px">Bản band 8 giữ nguyên ý của em</h3><pre>${esc(r.band8)}</pre>
+ <h3>5 cụm nên học</h3><div class="chips" style="margin:8px 0">${(r.learn||[]).map(x=>`<span class="chip">${esc(x.p)} · ${esc(x.vi)}</span>`).join('')}</div>
+ <div class="row"><button class="pri" id="sSave">Lưu 5 cụm vào Sổ tay</button><button id="sAgain">Nói lại câu này</button></div>`;
+ $('#sSave').onclick=ev=>{(r.learn||[]).slice().reverse().forEach(x=>notes.unshift([String(x.p||''),String(x.vi||''),'',sT.id,typeOf(x.t)]));store.set('spk8-notes',notes);renderNotes();ev.currentTarget.textContent='Đã lưu ✓';ev.currentTarget.disabled=true};
+ $('#sAgain').onclick=()=>{tx.value='';fin='';talkSecs=0;stats();phase='';$('#sGo').textContent=dur()[0]?'Bắt đầu chuẩn bị':'Bắt đầu nói';$('#sPhase').textContent='Nói lại, lần này dùng bản band 8 làm gợi ý';$('#sTime').textContent=fmt(dur()[0]||dur()[1]);scrollTo({top:0,behavior:'smooth'})};
+ el.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+</script>
+</body>
+</html>
