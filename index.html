@@ -420,7 +420,7 @@ function render() {
   let html = `<div class="panel-head"><div><h2><span class="ico">${icon(S.icon)}</span>${S.name}</h2><p>${S.intro}</p></div>`;
   if (S.tabs.length) {
     html += `<div class="seg" role="tablist" aria-label="Mục ${S.name}">` +
-      S.tabs.map(([id, label, ic, short]) => `<button role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${id === "exam" ? "" : icon(ic)}<span class="long">${label}</span><span class="short">${short || label}</span>${id === "exam" ? icon(ic) : ""}</button>`).join("") + `</div>`;
+      S.tabs.map(([id, label, ic, short]) => `<button role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${icon(ic)}<span class="long">${label}</span><span class="short">${short || label}</span></button>`).join("") + `</div>`;
   }
   html += `</div>`;
   if (state.tab === "exam") html += examHTML(S);
