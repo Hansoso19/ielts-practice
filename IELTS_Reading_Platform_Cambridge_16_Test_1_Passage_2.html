@@ -395,4 +395,5 @@ function renderSummary(){
  $('smp').onclick=()=>window.print();
  $('smc').onclick=async()=>{const t=['TỔNG KẾT KẾT QUẢ – '+TEST+' · Passage 2 ('+T.passage.title+')','Học viên: '+NAME+' · Lớp: '+CLS,'Ngày: '+when,'',...['practice','exam'].map(m=>{const r=R[m];return nm[m]+': '+(r?r.c+'/'+Qs.length+' ('+r.acc+'%) · '+fmt(r.el)+' · Sai: '+(r.w.join(', ')||'không')+' · Bỏ trống: '+(r.un.join(', ')||'không'):'chưa nộp bài')}),'','Từ vựng: đã nhớ '+k+'/'+N+' ('+p1+'%) · chưa nhớ '+hd+' · chưa ôn '+u].join('\n');try{await navigator.clipboard.writeText(t)}catch(x){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(y){}a.remove()}$('sms').textContent='Đã copy.'}}
 </script><script src="results.js"></script>
+<script src="home-button.js"></script>
 </body></html>

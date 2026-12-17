@@ -57,8 +57,9 @@
   /* ---------- Chọn kỹ năng (trên thanh trên cùng) ---------- */
   .skills { display:flex; gap:4px; padding:4px; border-radius:99px; background:#fff; border:1.5px solid var(--line); }
   .skill { --c:var(--sky); --soft:var(--sky-soft); display:flex; align-items:center; gap:7px; min-height:42px; padding:0 16px; border:0; border-radius:99px; background:none; font-weight:600; font-size:15px; color:var(--muted); transition:background .2s, color .2s; }
-  .skill[data-skill="reading"] { --c:var(--navy); --soft:#e7eef8; }
-  .skill[data-skill="speaking"] { --c:#b97300; --soft:var(--sun-soft); }
+  .skill[data-skill="listening"] { --c:#1a7fb5; --soft:var(--sky-soft); }
+  .skill[data-skill="reading"] { --c:#b86400; --soft:var(--sun-soft); }
+  .skill[data-skill="speaking"] { --c:var(--navy); --soft:#e7eef8; }
   .skill[data-skill="writing"] { --c:var(--red); --soft:var(--red-soft); }
   .skill svg.i { width:19px; height:19px; color:var(--c); transition:transform .3s var(--ease); }
   .skill:hover { background:var(--soft); color:var(--ink); }
@@ -69,14 +70,19 @@
   /* ---------- Khu nội dung ---------- */
   .panel { margin-top:28px; scroll-margin-top:96px; }
   .panel-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; }
-  .panel-head h2 { font-size:clamp(28px,3.4vw,36px); font-weight:800; color:var(--navy-deep); }
+  /* Màu riêng cho từng kỹ năng: Listening xanh trời, Reading cam */
+  body { --skill:#1a7fb5; --skill-soft:var(--sky-soft); --skill-bright:var(--sky); }
+  body[data-skill="reading"] { --skill:#b86400; --skill-soft:var(--sun-soft); --skill-bright:var(--sun); }
+  .panel-head h2 { display:flex; align-items:center; gap:12px; font-size:clamp(28px,3.4vw,36px); font-weight:800; color:var(--skill); }
+  .panel-head h2 .ico { display:grid; place-items:center; width:46px; height:46px; border-radius:14px; background:var(--skill-soft); color:var(--skill); }
+  .panel-head h2 .ico svg.i { width:26px; height:26px; }
   .panel-head p { margin:2px 0 0; color:var(--muted); }
   .seg { display:inline-flex; gap:4px; padding:5px; border-radius:99px; background:#fff; border:1.5px solid var(--line); }
   .seg button { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border:0; border-radius:99px; background:none; font-weight:600; font-size:15px; color:var(--muted); transition:background .2s, color .2s; }
   .seg button svg.i { width:18px; height:18px; }
   .seg .short { display:none; }
-  .seg button[aria-selected="true"] { background:var(--navy); color:#fff; }
-  .seg button:not([aria-selected="true"]):hover { color:var(--navy); background:var(--sky-soft); }
+  .seg button[aria-selected="true"] { background:var(--skill); color:#fff; }
+  .seg button:not([aria-selected="true"]):hover { color:var(--skill); background:var(--skill-soft); }
 
   /* Các bước làm bài: đây thực sự là một trình tự nên giữ số thứ tự */
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:20px; background:#fff; border:1.5px solid var(--line); border-radius:var(--r-md); }
@@ -96,11 +102,12 @@
   .frow > span { width:78px; font-size:14px; font-weight:600; color:var(--muted); }
   .chip { min-height:36px; padding:0 14px; border:1.5px solid var(--line); border-radius:99px; background:#fff; font-size:14px; font-weight:500; color:var(--ink); transition:background .15s, border-color .15s, color .15s; }
   .chip:hover { border-color:var(--sky); }
-  .chip[aria-pressed="true"] { background:var(--sky); border-color:var(--sky); color:#fff; }
+  .chip[aria-pressed="true"] { background:var(--skill); border-color:var(--skill); color:#fff; }
+  .chip:hover { border-color:var(--skill-bright); }
   .fbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:18px 2px 12px; font-size:14px; color:var(--muted); }
   .progress { display:flex; align-items:center; gap:10px; }
   .meter { width:120px; height:8px; border-radius:99px; background:#e3ebf5; overflow:hidden; }
-  .meter i { display:block; height:100%; background:linear-gradient(90deg,var(--sky),var(--navy)); border-radius:inherit; transition:width .5s var(--ease); }
+  .meter i { display:block; height:100%; background:var(--skill-bright); border-radius:inherit; transition:width .5s var(--ease); }
   .clear { border:0; background:none; color:var(--red); font-weight:600; font-size:14px; min-height:36px; }
 
   /* Thẻ bài */
@@ -108,9 +115,11 @@
   .lesson { position:relative; display:flex; flex-direction:column; background:var(--card); border:1.5px solid var(--line); border-radius:var(--r-md); padding:18px; box-shadow:var(--shadow); transition:transform .25s var(--ease), border-color .2s; }
   .lesson:hover { transform:translateY(-3px); border-color:#bfd9ee; }
   .lesson.done { background:linear-gradient(180deg,var(--ok-soft),#fff 60%); border-color:#b9e3cb; }
-  .meta { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted); }
-  .part { display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 8px; border-radius:10px; font-family:"Baloo 2",sans-serif; font-size:15px; color:#fff; }
-  .p1 { background:var(--sky); } .p2 { background:var(--navy); } .p3 { background:#e0901a; } .p4 { background:var(--red); }
+  .meta { display:flex; align-items:center; gap:10px; }
+  .part { display:inline-flex; align-items:center; height:30px; padding:0 12px; border-radius:10px; font-weight:700; font-size:14px; color:#fff; white-space:nowrap; }
+  /* Mỗi Part / Passage một màu */
+  .p1 { background:#1a7fb5; } .p2 { background:#1f9d61; } .p3 { background:#c46a00; } .p4 { background:#c8202a; }
+  .code { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:22px; line-height:1; color:var(--navy-deep); letter-spacing:.3px; }
   .lesson h3 { font-size:21px; font-weight:700; color:var(--navy-deep); margin:12px 0 10px; }
   .tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
   .tags span { font-size:12.5px; padding:2px 10px; border-radius:8px; background:#f0f4fa; color:#43536e; }
@@ -365,9 +374,9 @@ let done = {};
 try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 
 const SKILLS = {
-  listening: { name: "Listening", unit: "Part", intro: "Nghe bài, làm câu hỏi rồi xem lại từng câu sai.",
+  listening: { name: "Listening", icon: "i-headphones", unit: "Part", intro: "Nghe bài, làm câu hỏi rồi xem lại từng câu sai.",
     tabs: [["exam", "Luyện đề CAM", "i-headphones", "Luyện đề"], ["strategy", "Hướng dẫn dạng bài", "i-bulb", "Strategy"], ["practice", "Luyện tập", "i-target", "Luyện tập"]] },
-  reading:   { name: "Reading", unit: "Passage", intro: "Đọc hiểu từng Passage, có bản dịch để học sâu hơn.",
+  reading:   { name: "Reading", icon: "i-book", unit: "Passage", intro: "Đọc hiểu từng Passage, có bản dịch để học sâu hơn.",
     tabs: [["exam", "Luyện đề CAM", "i-book"]] },
   speaking:  { name: "Speaking", soon: true },
   writing:   { name: "Writing", soon: true },
@@ -402,10 +411,11 @@ document.querySelectorAll(".skill").forEach(b => b.onclick = () => {
 
 function render() {
   document.querySelectorAll(".skill").forEach(b => b.setAttribute("aria-current", b.dataset.skill === state.skill));
+  document.body.dataset.skill = state.skill;
   const S = SKILLS[state.skill];
   if (S.soon) { panel.innerHTML = emptyHTML(S.name + " đang được chuẩn bị", "Thầy đang soạn bài cho phần này. Trong lúc chờ, em luyện Listening và Reading nhé.", true); return; }
 
-  let html = `<div class="panel-head"><div><h2>${S.name}</h2><p>${S.intro}</p></div>`;
+  let html = `<div class="panel-head"><div><h2><span class="ico">${icon(S.icon)}</span>${S.name}</h2><p>${S.intro}</p></div>`;
   if (S.tabs.length > 1) {
     html += `<div class="seg" role="tablist" aria-label="Mục ${S.name}">` +
       S.tabs.map(([id, label, ic, short]) => `<button role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${icon(ic)}<span class="long">${label}</span><span class="short">${short || label}</span></button>`).join("") + `</div>`;
@@ -427,7 +437,7 @@ function filtered() {
     if (state.cam && l.cam !== state.cam) return false;
     if (state.part && l.part !== state.part) return false;
     if (state.types.length && !state.types.some(t => typesOf(l).includes(t))) return false;
-    const text = ` cambridge cam ${l.cam} test ${l.test} ${unit} ${l.part} ${l.topic} ${l.type} `.toLowerCase();
+    const text = ` cambridge cam ${l.cam} c${l.cam} c${l.cam}t${l.test} test ${l.test} ${unit} ${l.part} ${l.topic} ${l.type} `.toLowerCase();
     return words.every(w => text.includes(/^\d+$/.test(w) ? ` ${w} ` : w));
   }).sort((a, b) => a.cam - b.cam || a.test - b.test || a.part - b.part);
 }
@@ -451,8 +461,8 @@ function examHTML(S) {
     <div><b>3</b><strong>Sau khi làm</strong><span>${S.name === "Listening" ? "Xem lại câu sai, nghe lại để hiểu." : "Xem lại câu sai, đọc bản dịch để hiểu sâu."}</span></div>
   </div>
   <div class="filters">
-    <label class="search"><span class="sr">Tìm bài</span>${icon("i-search")}<input id="q" type="search" value="${esc(state.q)}" placeholder="Tìm tên bài, ví dụ: cam 17 test 1"></label>
-    <div class="frow"><span>Cuốn</span>${chips("cam", cams, v => state.cam === v, v => "Cam " + v)}</div>
+    <label class="search"><span class="sr">Tìm bài</span>${icon("i-search")}<input id="q" type="search" value="${esc(state.q)}" placeholder="Tìm tên bài, ví dụ: C17T1 hoặc Tasmania"></label>
+    <div class="frow"><span>Cuốn</span>${chips("cam", cams, v => state.cam === v, v => "C" + v)}</div>
     <div class="frow"><span>${S.unit}</span>${chips("part", parts, v => state.part === v, v => S.unit + " " + v)}</div>
     <div class="frow"><span>Dạng bài</span>${chips("type", types, v => state.types.includes(v))}</div>
   </div>
@@ -465,7 +475,7 @@ function examHTML(S) {
 
   h += `<div class="grid">` + list.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(l => `
     <article class="lesson${done[l.file] ? " done" : ""}">
-      <div class="meta"><span class="part p${Math.min(l.part, 4)}" title="${S.unit} ${l.part}">${l.part}</span>Cambridge ${l.cam}, Test ${l.test}, ${S.unit} ${l.part}</div>
+      <div class="meta"><span class="part p${Math.min(l.part, 4)}">${S.unit} ${l.part}</span><span class="code" title="Cambridge ${l.cam}, Test ${l.test}">C${l.cam}T${l.test}</span></div>
       <h3>${esc(l.topic)}</h3>
       <div class="tags">${typesOf(l).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       <div class="foot">
