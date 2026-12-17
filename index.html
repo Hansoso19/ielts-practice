@@ -144,6 +144,12 @@
   .ghost:hover { border-color:var(--navy); }
   button.go { border:0; }
 
+  .group { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:26px 2px 14px; }
+  .group h3 { display:flex; align-items:center; gap:10px; font-size:22px; color:var(--navy-deep); }
+  .group .ico { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:var(--sky-soft); color:var(--sky); }
+  .group .progress { font-size:14px; color:var(--muted); }
+  .ghost { cursor:pointer; }
+
   /* Trạng thái trống */
   .empty { display:grid; justify-items:center; text-align:center; gap:6px; padding:44px 20px; margin-top:20px; background:#fff; border:2px dashed var(--line); border-radius:var(--r-lg); }
   .empty svg.art { width:150px; height:auto; margin-bottom:6px; }
@@ -338,8 +344,19 @@ const strategies = {
 };
 
 /* ===== LUYỆN TẬP THEO DẠNG (bài thầy tự soạn) =====
-   Ví dụ: { skill: "Listening", title: "Điền số và ngày tháng", type: "Note completion", file: "practice/numbers-dates.html" } */
+   type : dạng bài (trùng tên dạng ở Hướng dẫn để nút "Bài luyện bổ trợ" tìm thấy)
+   level: nhóm trình độ, các bài cùng dạng và cùng level được xếp chung một nhóm */
 const practice = [
+  { skill: "Listening", title: "Map Labelling - Test 1", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 1 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 2", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 2 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 3", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 3 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 4", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 4 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 5", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 5 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 6", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 6 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 7", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 7 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 8", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 8 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 9", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 9 v1.2.html" },
+  { skill: "Listening", title: "Map Labelling - Test 10", type: "Map labelling", level: "Level A, band 4.0–5.0", file: "practice/map-labelling/Listening Map 4.0-5.0 - Test 10 v1.2.html" },
 ];
 /* ===== HẾT PHẦN CẦN SỬA ===== */
 
@@ -477,6 +494,7 @@ function strategyHTML(S) {
       <ol>${s.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
       <div class="row">
         <button class="go" data-practice="${i}" ${n ? "" : "disabled"}>Luyện tập dạng này ${icon("i-arrow")}</button>
+        ${practice.some(p => p.skill === S.name && s.match.includes(p.type)) ? `<button class="ghost" data-tab="practice">Bài luyện bổ trợ (${practice.filter(p => p.skill === S.name && s.match.includes(p.type)).length})</button>` : ""}
         ${s.guide ? `<a class="ghost" href="${encodeURI(s.guide)}">Xem hướng dẫn đầy đủ</a>` : ""}
       </div>
     </article>`;
@@ -487,15 +505,27 @@ function strategyHTML(S) {
 function practiceHTML(S) {
   const list = practice.filter(p => p.skill === S.name);
   if (!list.length) return emptyHTML("Bài luyện tập đang được thầy soạn", "Đây là các bài luyện riêng từng dạng. Trong lúc chờ, em vào Hướng dẫn dạng bài và bấm Luyện tập dạng này nhé.");
-  return `<div class="grid" style="margin-top:20px">` + list.map(p => `
+  const groups = {};
+  list.forEach(p => { const k = p.type + (p.level ? ", " + p.level : ""); (groups[k] = groups[k] || []).push(p); });
+  return Object.entries(groups).map(([name, items]) => {
+    const nDone = items.filter(p => done[p.file]).length;
+    return `<div class="group">
+      <h3><span class="ico">${icon(stratIcon(items[0].type))}</span>${esc(name)}</h3>
+      <span class="progress"><span class="meter" aria-hidden="true"><i style="width:${nDone / items.length * 100}%"></i></span>Đã làm ${nDone}/${items.length} bài</span>
+    </div>
+    <div class="grid">` + items.map((p, i) => `
     <article class="lesson${done[p.file] ? " done" : ""}">
-      <div class="meta"><span class="part p1">${icon("i-target")}</span>${esc(p.type || "")}</div>
-      <h3>${esc(p.title)}</h3>
+      <h3 style="margin-top:0">${esc(p.title)}</h3>
       <div class="foot">
         <label class="check"><input type="checkbox" data-done="${esc(p.file)}" ${done[p.file] ? "checked" : ""}> Đã làm</label>
         <a class="go" href="${encodeURI(p.file)}">Luyện tập ${icon("i-arrow")}</a>
       </div>
     </article>`).join("") + `</div>`;
+  }).join("");
+}
+function stratIcon(type) {
+  const s = Object.values(strategies).flat().find(x => x.match.includes(type));
+  return s ? s.icon : "i-target";
 }
 
 function emptyHTML(title, text, big) {
