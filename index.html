@@ -3,95 +3,271 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IELTS Practice | Made by Minh Hậu</title>
+<title>IELTS Practice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#0f2f5f; --red:#d71f30; --ink:#172238; --muted:#66738a; --line:#e5e9f0; --orange:#f5a623; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:#f7f8fb; color:var(--ink); font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif; line-height:1.6; }
-  .wrap { max-width:960px; margin:auto; padding:0 20px; }
-  nav { background:#fff; border-bottom:1px solid var(--line); }
-  nav .wrap { display:flex; justify-content:space-between; align-items:center; height:60px; }
-  .brand { font-weight:800; color:var(--navy); font-size:18px; }
-  .brand span { color:var(--red); }
-  .by { font-size:13px; color:var(--muted); }
-  header { background:linear-gradient(135deg,#0f2f5f,#1b5599); color:#fff; padding:44px 0 76px; }
-  header h1 { margin:0 0 8px; font-size:clamp(26px,4.5vw,40px); line-height:1.25; font-weight:800; }
-  header h1 em { font-style:normal; color:var(--orange); }
-  header p { margin:0; opacity:.88; }
-  .guide { display:grid; grid-template-columns:repeat(3,1fr); background:#fff; border-radius:16px; margin-top:-44px; box-shadow:0 10px 30px rgba(15,47,95,.10); }
-  .step { padding:20px; border-left:1px solid var(--line); }
-  .step:first-child { border:0; }
-  .num { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#eaf1fb; color:var(--navy); font-weight:700; font-size:13px; }
-  .step h2 { margin:10px 0 4px; font-size:15px; }
-  .step p { margin:0; font-size:13.5px; color:var(--muted); }
-  .toolbar { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin-top:36px; }
-  .tabs { display:flex; background:#e9edf4; padding:4px; border-radius:12px; }
-  .tabs button { border:0; background:none; font:inherit; font-weight:600; font-size:14px; color:var(--muted); padding:8px 26px; border-radius:9px; cursor:pointer; }
-  .tabs button.active { background:#fff; color:var(--navy); box-shadow:0 1px 4px rgba(15,47,95,.16); }
-  #search { width:300px; font:inherit; font-size:14px; padding:10px 14px; border:1px solid #d5dbe6; border-radius:12px; background:#fff; }
-  #search:focus { outline:2px solid #1b5599; border-color:transparent; }
-  #count { margin:18px 0 10px; font-size:13px; color:var(--muted); }
-  #list { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; min-height:200px; }
-  .card { display:flex; flex-direction:column; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; transition:.2s; }
-  .card:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(15,47,95,.12); }
-  .card.done { border-color:#9fd3ae; background:#f6fcf8; }
-  .code { font-size:12px; font-weight:600; color:var(--red); }
-  .topic { font-size:17px; font-weight:700; color:var(--navy); line-height:1.4; margin:6px 0 10px; }
-  .type { font-size:12px; color:var(--muted); background:#f0f2f7; padding:3px 10px; border-radius:6px; }
-  .actions { display:flex; width:100%; justify-content:space-between; align-items:center; border-top:1px solid var(--line); margin-top:auto; padding-top:14px; }
-  .type + .actions { margin-top:18px; }
-  label { font-size:13px; color:var(--muted); cursor:pointer; }
-  .go { background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:14px; padding:8px 18px; border-radius:9px; }
-  .go:hover { background:var(--red); }
-  footer { margin-top:56px; padding:22px; text-align:center; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
-  @media (max-width:640px) {
-    header { padding:32px 0 68px; }
-    .guide { grid-template-columns:1fr; }
-    .step { display:grid; grid-template-columns:28px 1fr; column-gap:12px; padding:14px 16px; border-left:0; border-top:1px solid var(--line); }
-    .step .num { grid-row:span 2; }
-    .step h2 { margin:2px 0; }
-    .tabs, #search { width:100%; }
-    .tabs button { flex:1; }
-  }
-  #pager { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:28px; }
-  #pager button { min-width:40px; height:40px; padding:0 12px; font:inherit; font-weight:600; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--navy); cursor:pointer; }
-  #pager button.active { background:var(--navy); border-color:var(--navy); color:#fff; }
-  #pager button:disabled { opacity:.4; cursor:default; }
+/* ===== HỆ MÀU: đổi ở đây là cả trang đổi theo ===== */
+:root{
+  --brand:#0f2f5f;        /* xanh đậm chủ đạo */
+  --brand-2:#2f7de1;      /* xanh sáng */
+  --sky:#e6f1ff;          /* nền xanh nhạt */
+  --sky-2:#cfe3ff;
+  --red:#d71f30;          /* điểm nhấn đỏ */
+  --sun:#f5a623;          /* điểm nhấn cam */
+  --mint:#1f9d6b;         /* đã làm / thành công */
+  --ink:#14213d; --muted:#5b6880; --line:#e3e9f3; --bg:#f6f9ff; --card:#fff;
+  --r-lg:24px; --r-md:16px; --r-sm:12px;
+  --shadow:0 2px 0 rgba(15,47,95,.06),0 10px 28px rgba(15,47,95,.08);
+  --shadow-up:0 4px 0 rgba(15,47,95,.08),0 18px 40px rgba(15,47,95,.14);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.15;margin:0;color:var(--brand)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,249,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.home-btn{display:flex;align-items:center;gap:10px;border:0;background:none;padding:6px;color:var(--brand);font-family:"Baloo 2";font-weight:800;font-size:20px}
+.home-btn .dot{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand-2),var(--brand));display:grid;place-items:center;color:#fff;box-shadow:0 3px 0 rgba(15,47,95,.25)}
+.home-btn .dot svg{width:20px;height:20px}
+.skills-nav{display:flex;gap:6px;margin-left:auto;background:#fff;border:1px solid var(--line);padding:5px;border-radius:999px}
+.skills-nav a{display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted);padding:8px 16px;border-radius:999px;transition:background .2s,color .2s}
+.skills-nav a svg.i{width:18px;height:18px}
+.skills-nav a:hover{color:var(--brand);background:var(--sky)}
+.skills-nav a.on{background:var(--brand);color:#fff}
+.skills-nav a .soon{font-size:10.5px;font-weight:700;background:#fff3dc;color:#8a5a00;border-radius:999px;padding:1px 7px}
+.skills-nav a.on .soon{background:rgba(255,255,255,.2);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 0%,var(--sky) 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.hero h1 .hl{color:var(--brand-2);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--sun);opacity:.35;border-radius:8px;z-index:-1}
+.hero p.lead{font-size:17px;color:var(--muted);margin:14px 0 22px;max-width:520px}
+.hero-art{justify-self:center;width:100%;max-width:400px}
+.hero-art svg{width:100%;height:auto;display:block}
+.float{animation:float 6s var(--ease) infinite}
+.float.d2{animation-delay:-2s}.float.d3{animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.steps{display:flex;flex-wrap:wrap;gap:10px}
+.steps span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;font-weight:500}
+.steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sky);color:var(--brand);font-size:12.5px}
+
+/* ---------- skill cards (home) ---------- */
+.section{padding:40px 0 8px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.section-head h2{font-size:28px}
+.section-head p{margin:4px 0 0;color:var(--muted)}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skill-card{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease);overflow:hidden;min-height:200px}
+.skill-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-up)}
+.skill-card .ico{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:8px;transition:transform .35s var(--ease)}
+.skill-card:hover .ico{transform:rotate(-8deg) scale(1.06)}
+.skill-card .ico svg.i{width:28px;height:28px}
+.skill-card h3{font-size:24px}
+.skill-card p{margin:0;color:var(--muted);font-size:14.5px}
+.skill-card .meta{margin-top:auto;padding-top:12px;font-weight:600;font-size:14px;color:var(--brand-2);display:flex;align-items:center;gap:6px}
+.skill-card .blob{position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;opacity:.5}
+.skill-card.locked{background:#fbfcff}
+.skill-card.locked .meta{color:#8a5a00}
+.c-blue .ico{background:var(--sky);color:var(--brand-2)} .c-blue .blob{background:var(--sky)}
+.c-navy .ico{background:#e4ebf6;color:var(--brand)} .c-navy .blob{background:#e9eef7}
+.c-sun .ico{background:#fff1d9;color:#b46d00} .c-sun .blob{background:#fff5e3}
+.c-red .ico{background:#fde5e8;color:var(--red)} .c-red .blob{background:#fdeef0}
+
+/* ---------- skill page header ---------- */
+.page-head{background:linear-gradient(160deg,#fff 0%,var(--sky) 100%);border-bottom:1px solid var(--line)}
+.page-head .wrap{display:flex;align-items:center;gap:18px;padding-top:28px;padding-bottom:0;flex-wrap:wrap}
+.page-head .big-ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:#fff;color:var(--brand-2);box-shadow:var(--shadow)}
+.page-head .big-ico svg.i{width:32px;height:32px}
+.page-head h1{font-size:clamp(30px,4vw,40px)}
+.page-head p{margin:2px 0 0;color:var(--muted)}
+.progress{margin-left:auto;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px}
+.progress .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);font-weight:500}
+.progress .row b{color:var(--brand)}
+.bar{height:10px;background:var(--sky);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-2),var(--mint));border-radius:99px;transition:width .6s var(--ease)}
+.subtabs{flex-basis:100%;display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.subtabs button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:12px 18px;font-weight:600;color:var(--muted);border-radius:14px 14px 0 0;white-space:nowrap;position:relative;transition:color .2s,background .2s}
+.subtabs button svg.i{width:19px;height:19px}
+.subtabs button:hover{color:var(--brand);background:rgba(255,255,255,.6)}
+.subtabs button.on{color:var(--brand);background:var(--bg)}
+.subtabs button.on::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:3px;background:var(--brand-2)}
+
+/* ---------- filters ---------- */
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);margin-top:26px;display:grid;gap:14px}
+.search{position:relative}
+.search svg.i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);width:20px;height:20px}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 14px 12px 44px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--bg);transition:border-color .2s,background .2s}
+.search input:focus{outline:none;border-color:var(--brand-2);background:#fff}
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.frow .lbl{font-size:13px;font-weight:600;color:var(--muted);min-width:74px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;min-height:36px;transition:all .18s var(--ease)}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.on{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.chip:active{transform:scale(.96)}
+.fsel{font:inherit;font-size:14px;padding:7px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;min-height:36px}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 2px 12px;font-size:14px;color:var(--muted)}
+.linkbtn{border:0;background:none;color:var(--brand-2);font-weight:600;padding:6px}
+.linkbtn:hover{text-decoration:underline}
+
+/* ---------- lesson cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;animation:pop .35s var(--ease) both}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-up)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card .head{display:flex;align-items:center;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sky);color:var(--brand)}
+.badge.p{background:#fff1d9;color:#8a5a00}
+.card .tick{margin-left:auto;display:none;align-items:center;gap:4px;color:var(--mint);font-size:13px;font-weight:600}
+.card.done{border-color:#bfe6d3;background:linear-gradient(180deg,#f3fbf7,#fff 60%)}
+.card.done .tick{display:flex}
+.card h3{font-family:"Be Vietnam Pro";font-size:17.5px;font-weight:700;margin:12px 0 10px;line-height:1.4}
+.types{display:flex;flex-wrap:wrap;gap:6px}
+.types span{font-size:12.5px;color:var(--muted);background:#f1f4fa;padding:3px 9px;border-radius:8px}
+.card .act{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px}
+.card .types + .act{margin-top:18px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer;min-height:44px}
+.check input{width:18px;height:18px;accent-color:var(--mint)}
+.go{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 18px;border-radius:14px;box-shadow:0 3px 0 rgba(15,47,95,.25);transition:background .2s,transform .15s}
+.go:hover{background:var(--brand-2)}
+.go:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(15,47,95,.25)}
+.go svg.i{width:18px;height:18px}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.pager button{min-width:44px;height:44px;padding:0 12px;font-weight:600;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--brand)}
+.pager button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pager button:disabled{opacity:.4;cursor:default}
+
+/* ---------- strategy ---------- */
+.strat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:26px}
+.strat{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;animation:pop .35s var(--ease) both}
+.strat .top-s{display:flex;gap:14px;align-items:center;padding:20px 20px 0}
+.strat .ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none}
+.strat h3{font-size:21px}
+.strat .parts{font-size:13px;color:var(--muted);font-weight:500}
+.strat .desc{margin:12px 20px 0;color:var(--muted);font-size:14.5px}
+.strat ol{margin:14px 20px 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:9px}
+.strat ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14.5px}
+.strat ol li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--sky);color:var(--brand);font-weight:700;font-size:13px}
+.trap{margin:14px 20px 0;background:#fff7e8;border:1px dashed #f3c879;border-radius:var(--r-sm);padding:10px 12px;font-size:14px;display:flex;gap:10px}
+.trap svg.i{color:#b46d00;width:20px;height:20px;margin-top:2px}
+.strat .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:18px 20px;border-top:1px solid var(--line);margin-top:18px}
+.strat .foot small{color:var(--muted);font-size:13.5px}
+
+/* ---------- practice / empty ---------- */
+.empty{text-align:center;background:#fff;border:2px dashed var(--sky-2);border-radius:var(--r-lg);padding:40px 20px;margin-top:26px}
+.empty svg.art{width:150px;height:auto;margin-bottom:6px}
+.empty h3{font-size:24px}
+.empty p{color:var(--muted);margin:6px auto 0;max-width:460px}
+.prac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:22px}
+.prac{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;opacity:.9}
+.prac .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.prac h3{font-family:"Be Vietnam Pro";font-size:16px;font-weight:700}
+.prac small{color:var(--muted)}
+
+/* ---------- coming soon ---------- */
+.soon-page{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:34px;margin-top:30px}
+.soon-page svg.art{width:100%;max-width:320px;justify-self:center}
+.soon-page h2{font-size:32px}
+.soon-page p{color:var(--muted)}
+
+footer{margin-top:60px;padding:26px;text-align:center;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* tone helpers for icons */
+.t-blue{background:var(--sky);color:var(--brand-2)}
+.t-sun{background:#fff1d9;color:#b46d00}
+.t-red{background:#fde5e8;color:var(--red)}
+.t-mint{background:#dcf5ea;color:var(--mint)}
+.t-navy{background:#e4ebf6;color:var(--brand)}
+.t-lilac{background:#ece8ff;color:#5b49c9}
+
+.view{animation:fadein .35s var(--ease)}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{max-width:300px;order:-1}
+}
+@media (max-width:720px){
+  .top .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:8px}
+  .skills-nav{margin-left:0;width:100%;overflow-x:auto}
+  .skills-nav a{padding:8px 12px;flex:1;justify-content:center}
+  .skills-nav a .soon{display:none}
+  .progress{margin-left:0;width:100%}
+  .soon-page{grid-template-columns:1fr;padding:24px}
+  .frow .lbl{min-width:100%}
+}
+@media (max-width:520px){
+  .skill-grid{grid-template-columns:1fr}
+  .skills-nav a .txt{font-size:13.5px}
+  .skills-nav a svg.i{display:none}
+  .subtabs button{padding:12px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><div class="brand"><span>IELTS</span> Practice</div><div class="by">Made by Minh Hậu</div></div></nav>
-<header><div class="wrap">
-  <h1>Luyện <em>Listening</em> và <em>Reading</em></h1>
-  <p>Chào các em! Chọn kỹ năng và bắt đầu luyện nhé.</p>
-</div></header>
-<main class="wrap">
-  <section class="guide">
-    <div class="step"><span class="num">1</span><h2>Trước khi làm</h2><p>Học từ vựng thật kỹ và ôn lại bằng trò chơi.</p></div>
-    <div class="step"><span class="num">2</span><h2>Khi làm bài</h2><p>Làm một mạch rồi nộp bài. Với Listening, em nhớ đeo tai nghe.</p></div>
-    <div class="step"><span class="num">3</span><h2>Sau khi làm</h2><p>Xem lại câu sai. Listening: nghe lại để hiểu. Reading: đọc dịch để hiểu sâu và học thêm.</p></div>
-  </section>
-  <div class="toolbar">
-    <div class="tabs">
-      <button data-skill="Listening" class="active">Listening</button>
-      <button data-skill="Reading">Reading</button>
-    </div>
-    <input id="search" type="search" placeholder="Tìm bài, ví dụ: cam 17 test 1">
+
+<header class="top">
+  <div class="wrap">
+    <button class="home-btn" data-go="#home" aria-label="Về trang chủ">
+      <span class="dot"><svg class="i"><use href="#i-spark"/></svg></span>IELTS Practice
+    </button>
+    <nav class="skills-nav" id="skillsNav" aria-label="Kỹ năng"></nav>
   </div>
-  <p id="count"></p>
-  <div id="list"></div>
-  <div id="pager"></div>
-</main>
+</header>
+
+<main id="app"></main>
 <footer>Made by Minh Hậu</footer>
 
+<!-- ===== ICON SPRITE (nét kiểu Lucide) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="18" r="1.5"/><path d="M10 6h10M10 12h10M10 18h10"/></symbol>
+  <symbol id="i-two" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><path d="M5 7.5l1.5 1.5L9 6M16 7.5l1.5 1.5L20 6"/><path d="M3 16h18M3 20h12"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></symbol>
+</svg>
+
 <script>
-/* ===== THÊM BÀI MỚI Ở ĐÂY =====
-   Copy một khối { ... }, rồi dán ngay bên dưới và sửa thông tin.
+/* =====================================================================
+   1) BÀI LUYỆN ĐỀ (CAM) – THÊM BÀI MỚI Ở ĐÂY
+   Copy một khối { ... }, dán ngay bên dưới và sửa thông tin.
    skill: "Listening" hoặc "Reading"
    part : số Part (Listening) hoặc số Passage (Reading)
-   file : đúng y tên file đã tải lên (kèm tên thư mục nếu có)          */
+   type : các dạng bài, cách nhau bằng " · " (dùng để lọc và nút Practice)
+   file : đúng y tên file đã tải lên (kèm tên thư mục nếu có)
+   ===================================================================== */
 const lessons = [
   {"skill": "Listening", "cam": 15, "test": 2, "part": 2, "topic": "Minster Park", "type": "Multiple choice · Map labelling", "file": "Cam 15 - Test 2 - Listening Part 2 v1.2.html"},
   {"skill": "Listening", "cam": 16, "test": 1, "part": 1, "topic": "Children’s Engineering Workshops", "type": "Note completion · Table completion", "file": "Cam 16 - Test_1 - Listening_Part _1.html"},
@@ -131,89 +307,297 @@ const lessons = [
   {"skill": "Reading", "cam": 17, "test": 3, "part": 2, "topic": "Palm oil", "type": "Matching information · Choose TWO · Sentence completion", "file": "Reading - Cambridge 17 - Test 3 - Passage 2_v1.1.html"},
   {"skill": "Reading", "cam": 17, "test": 4, "part": 1, "topic": "Bats to the rescue", "type": "True/False/Not Given · Table completion", "file": "Reading - Cambridge 17 - Test 4 - Passage 1_v1.1.html"},
 ];
+
+/* =====================================================================
+   2) LUYỆN TẬP THEO DẠNG – bài thầy tự thiết kế
+   Mỗi bài: { skill, title, type, note, file }
+   type nên trùng tên một dạng trong STRATEGY bên dưới để hiện đúng icon.
+   Ví dụ:
+   {"skill":"Listening","title":"Bắt số và chính tả tên riêng","type":"Note completion","note":"10 câu · 8 phút","file":"practice/note-1.html"},
+   ===================================================================== */
+const practices = [
+];
+
+/* =====================================================================
+   3) HƯỚNG DẪN LÀM BÀI (STRATEGY) – sửa nội dung tuỳ ý
+   match: các chữ dùng để tìm bài tương ứng khi bấm Practice
+   ===================================================================== */
+const strategies = {
+  Listening: [
+    {name:"Note / Form completion", match:["Note completion","Form completion"], icon:"notes", tone:"t-blue", parts:"Thường gặp ở Part 1 và Part 4",
+     desc:"Điền từ vào ghi chú hoặc biểu mẫu. Đáp án xuất hiện theo đúng thứ tự câu hỏi.",
+     steps:["Đọc kỹ giới hạn từ (ONE WORD AND/OR A NUMBER…).","Gạch chân từ khoá, đoán loại từ cần điền: số, tên, danh từ số nhiều…","Nghe từ đồng nghĩa (paraphrase) chứ không chờ đúng từ trong đề.","Kiểm tra chính tả và đuôi -s sau khi nghe."],
+     trap:"Người nói hay đưa một thông tin rồi sửa lại (actually, sorry, no…). Thông tin sau mới là đáp án."},
+    {name:"Table completion", match:["Table completion"], icon:"table", tone:"t-mint", parts:"Part 1, đôi khi Part 4",
+     desc:"Điền thông tin vào bảng. Bảng đọc theo hàng, từ trái sang phải.",
+     steps:["Xem tiêu đề cột để biết mỗi ô cần loại thông tin gì.","Dùng các ô đã cho sẵn làm mốc để biết mình đang nghe tới đâu.","Chú ý số, giá tiền, ngày tháng.","Đối chiếu lại định dạng với các ô mẫu trong bảng."],
+     trap:"Đừng lạc hàng: nếu lỡ một câu, nhìn ngay sang câu kế tiếp để bám lại."},
+    {name:"Multiple choice", match:["Multiple choice"], icon:"list", tone:"t-sun", parts:"Part 2 và Part 3",
+     desc:"Chọn một đáp án A, B hoặc C. Cả ba lựa chọn thường đều được nhắc tới.",
+     steps:["Đọc câu hỏi trước, gạch chân ý chính của từng lựa chọn.","Nghe cả đoạn rồi mới quyết định, đừng chọn ngay khi nghe thấy từ quen.","Loại trừ lựa chọn bị phủ định hoặc chỉ là ý cũ, ý dự định.","Đánh dấu tạm, quay lại kiểm tra khi có thời gian."],
+     trap:"Từ trong đề xuất hiện nguyên văn trong bài nghe thường là bẫy."},
+    {name:"Choose TWO", match:["Choose TWO"], icon:"two", tone:"t-lilac", parts:"Part 2 và Part 3",
+     desc:"Chọn hai đáp án đúng trong 5 lựa chọn. Thứ tự hai đáp án không quan trọng.",
+     steps:["Đọc kỹ câu hỏi: hỏi điều đúng, điều sai, lợi ích hay khó khăn.","Paraphrase nhanh 5 lựa chọn trước khi nghe.","Gạch dần những lựa chọn được nói tới nhưng bị bác bỏ.","Chắc một đáp án thì vẫn phải nghe tiếp để tìm đáp án còn lại."],
+     trap:"Người nói hay khen một ý rồi kết luận ngược lại (but, however)."},
+    {name:"Matching", match:["Matching"], icon:"link", tone:"t-red", parts:"Part 2 và Part 3",
+     desc:"Nối các mục với lựa chọn trong một danh sách. Một lựa chọn có thể không được dùng.",
+     steps:["Đọc danh sách lựa chọn trước vì nó ít thay đổi.","Các câu hỏi đi theo thứ tự, còn lựa chọn thì không.","Nghe từ nối chuyển ý để biết đã sang mục tiếp theo.","Viết tạm ghi chú ngắn cạnh mỗi câu rồi chọn sau."],
+     trap:"Danh sách lựa chọn được nhắc nhiều lần cho nhiều mục khác nhau, đừng vội gạch bỏ."},
+    {name:"Map / Plan labelling", match:["Map labelling","Plan labelling","Diagram labelling"], icon:"map", tone:"t-navy", parts:"Thường gặp ở Part 2",
+     desc:"Ghi nhãn các vị trí trên bản đồ hoặc sơ đồ theo lời mô tả hướng đi.",
+     steps:["Tìm điểm bắt đầu (You are here, entrance) và hướng Bắc.","Ôn trước từ chỉ hướng: opposite, next to, in the corner, beyond…","Lấy tay hoặc bút đi theo lời người nói trên bản đồ.","Các câu theo thứ tự nên vị trí thường kế tiếp nhau."],
+     trap:"Nhầm trái phải khi người nói xoay hướng. Luôn hình dung đứng ở vị trí người nói."}
+  ],
+  Reading: []
+};
 /* ===== HẾT PHẦN CẦN SỬA ===== */
 
+const SKILLS = [
+  {id:"listening", name:"Listening", icon:"headphones", tone:"c-blue", desc:"Luyện đề Cambridge, mẹo theo dạng bài và bài tập riêng."},
+  {id:"reading",   name:"Reading",   icon:"book",       tone:"c-navy", desc:"Đọc hiểu theo Passage, kèm dịch và từ vựng."},
+  {id:"speaking",  name:"Speaking",  icon:"mic",        tone:"c-sun",  desc:"Ý tưởng, từ vựng và nói thử theo chủ đề.", soon:true},
+  {id:"writing",   name:"Writing",   icon:"pen",        tone:"c-red",  desc:"Dàn ý, bài mẫu và cách nâng band.", soon:true}
+];
 const KEY = "ielts-done";
+const PER_PAGE = 9;
 let done = {};
 try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-let skill = "Listening";
-let page = 1;
-const PER_PAGE = 9;   // số bài trên mỗi trang
-const pager = document.getElementById("pager");
+const state = {q:"", cam:"", part:"", type:"", page:1};
 
-const list = document.getElementById("list");
-const search = document.getElementById("search");
-const count = document.getElementById("count");
+const $app = document.getElementById("app");
+const ic = (n, cls) => `<svg class="i ${cls||""}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const typesOf = l => l.type.split("·").map(s => s.trim()).filter(Boolean);
+const unitName = skill => skill === "Reading" ? "Passage" : "Part";
+const sortL = (a,b) => a.cam-b.cam || a.test-b.test || a.part-b.part;
 
-function el(tag, cls, text) {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text) node.textContent = text;
-  return node;
+/* ---------- illustrations ---------- */
+const ART = {
+  hero: `<svg viewBox="0 0 400 320" role="img" aria-label="Minh hoạ học IELTS">
+    <circle cx="210" cy="165" r="135" fill="var(--sky-2)" opacity=".55"/>
+    <circle cx="210" cy="165" r="95" fill="#fff"/>
+    <g class="float"><rect x="150" y="120" width="120" height="92" rx="18" fill="var(--brand)"/>
+      <rect x="164" y="134" width="92" height="10" rx="5" fill="#fff" opacity=".9"/>
+      <rect x="164" y="152" width="64" height="10" rx="5" fill="#fff" opacity=".55"/>
+      <rect x="164" y="170" width="78" height="10" rx="5" fill="#fff" opacity=".55"/>
+      <circle cx="246" cy="190" r="12" fill="var(--sun)"/><path d="M241 190l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="float d2"><circle cx="86" cy="96" r="34" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+      <path d="M70 104v-6a16 16 0 0 1 32 0v6" stroke="var(--brand-2)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="64" y="100" width="10" height="14" rx="4" fill="var(--brand-2)"/><rect x="98" y="100" width="10" height="14" rx="4" fill="var(--brand-2)"/></g>
+    <g class="float d3"><circle cx="330" cy="88" r="30" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+      <path d="M316 80h12a5 5 0 0 1 5 5v14a4 4 0 0 0-4-4h-13zM346 80h-12a5 5 0 0 0-5 5v14a4 4 0 0 1 4-4h13z" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/></g>
+    <g class="float d2"><circle cx="336" cy="236" r="28" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+      <rect x="329" y="220" width="14" height="22" rx="7" fill="none" stroke="#b46d00" stroke-width="3"/><path d="M324 236a12 12 0 0 0 24 0M336 248v5" stroke="#b46d00" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g class="float"><circle cx="80" cy="232" r="26" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+      <path d="M70 242l14-14 4 4-14 14h-4z" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linejoin="round"/></g>
+    <path d="M40 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="var(--sun)"/>
+    <path d="M368 160l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="var(--brand-2)"/>
+    <circle cx="140" cy="280" r="6" fill="var(--red)" opacity=".7"/><circle cx="290" cy="42" r="5" fill="var(--brand-2)" opacity=".6"/>
+  </svg>`,
+  build: `<svg class="art" viewBox="0 0 220 180" aria-hidden="true">
+    <circle cx="110" cy="96" r="78" fill="var(--sky)"/>
+    <g class="float"><rect x="58" y="58" width="104" height="78" rx="16" fill="#fff" stroke="var(--sky-2)" stroke-width="3"/>
+    <rect x="72" y="74" width="58" height="9" rx="4.5" fill="var(--brand-2)"/><rect x="72" y="90" width="76" height="9" rx="4.5" fill="var(--sky-2)"/><rect x="72" y="106" width="44" height="9" rx="4.5" fill="var(--sky-2)"/></g>
+    <g class="float d2"><circle cx="164" cy="56" r="20" fill="var(--sun)"/><path d="M156 56h16M164 48v16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+    <path d="M40 42l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="var(--red)" opacity=".75"/>
+  </svg>`
+};
+
+/* ---------- top nav ---------- */
+function renderNav(active){
+  document.getElementById("skillsNav").innerHTML = SKILLS.map(s =>
+    `<a href="#${s.id}" class="${active===s.id?"on":""}" ${active===s.id?'aria-current="page"':""}>${ic(s.icon)}<span class="txt">${s.name}</span>${s.soon?'<span class="soon">Sắp có</span>':""}</a>`).join("");
 }
 
-function render() {
-  const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-  const all = lessons.filter(l => l.skill === skill);
+/* ---------- home ---------- */
+function viewHome(){
+  const nL = lessons.filter(l=>l.skill==="Listening").length, nR = lessons.filter(l=>l.skill==="Reading").length;
+  const count = {listening:`${nL} bài nghe`, reading:`${nR} bài đọc`};
+  $app.innerHTML = `<div class="view">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>Học IELTS <span class="hl">nhẹ nhàng</span>,<br>tiến bộ mỗi ngày</h1>
+      <p class="lead">Chào các em! Chọn một kỹ năng bên dưới, làm bài đều đặn và xem lại câu sai để nhớ lâu hơn.</p>
+      <div class="steps">
+        <span><b>1</b>Học từ vựng trước</span>
+        <span><b>2</b>Làm một mạch rồi nộp</span>
+        <span><b>3</b>Xem lại câu sai</span>
+      </div>
+    </div>
+    <div class="hero-art">${ART.hero}</div>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div><h2>Chọn kỹ năng</h2><p>Bốn kỹ năng, một lộ trình.</p></div></div>
+    <div class="skill-grid">${SKILLS.map(s=>`
+      <a class="skill-card ${s.tone} ${s.soon?"locked":""}" href="#${s.id}">
+        <span class="blob"></span>
+        <span class="ico">${ic(s.icon)}</span>
+        <h3>${s.name}</h3><p>${s.desc}</p>
+        <span class="meta">${s.soon? ic("lock")+" Sắp ra mắt" : count[s.id]+" "+ic("arrow")}</span>
+      </a>`).join("")}
+    </div>
+  </div></section></div>`;
+}
+
+/* ---------- skill page ---------- */
+function viewSkill(id, tab){
+  const S = SKILLS.find(s=>s.id===id);
+  if (S.soon) return viewSoon(S);
+  const skill = S.name;
+  const all = lessons.filter(l=>l.skill===skill);
+  const nDone = all.filter(l=>done[l.file]).length;
+  const tabs = [["exams","Luyện đề", "file"]];
+  if (strategies[skill] && strategies[skill].length) tabs.push(["strategy","Strategy","compass"]);
+  if (skill === "Listening" || practices.some(p=>p.skill===skill)) tabs.push(["practice","Luyện tập","dumbbell"]);
+  if (!tabs.some(t=>t[0]===tab)) tab = "exams";
+  $app.innerHTML = `<div class="view">
+  <section class="page-head"><div class="wrap">
+    <span class="big-ico">${ic(S.icon)}</span>
+    <div><h1>${skill}</h1><p>${S.desc}</p></div>
+    <div class="progress"><div class="row"><span>Tiến độ luyện đề</span><b>${nDone}/${all.length}</b></div><div class="bar"><i style="width:${all.length?nDone/all.length*100:0}%"></i></div></div>
+    <div class="subtabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t[0]===tab}" class="${t[0]===tab?"on":""}" data-go="#${id}/${t[0]}">${ic(t[2])}${t[1]}</button>`).join("")}</div>
+  </div></section>
+  <div class="wrap" id="body"></div></div>`;
+  const body = document.getElementById("body");
+  if (tab === "exams") renderExams(body, skill, all);
+  else if (tab === "strategy") renderStrategy(body, skill, id);
+  else renderPractice(body, skill);
+}
+
+function renderExams(body, skill, all){
+  const U = unitName(skill);
+  const cams = [...new Set(all.map(l=>l.cam))].sort((a,b)=>a-b);
+  const parts = [...new Set(all.map(l=>l.part))].sort((a,b)=>a-b);
+  const types = [...new Set(all.flatMap(typesOf))].sort();
+  const chip = (key,val,label) => `<button class="chip ${String(state[key])===String(val)?"on":""}" data-f="${key}" data-v="${esc(val)}" aria-pressed="${String(state[key])===String(val)}">${esc(label)}</button>`;
+  body.innerHTML = `
+  <div class="filters">
+    <label class="search"><span class="sr">Tìm bài</span>${ic("search")}<input id="q" type="search" value="${esc(state.q)}" placeholder="Tìm theo tên bài hoặc mã, ví dụ: cam 17 test 1, labyrinths"></label>
+    <div class="frow"><span class="lbl">Cuốn Cam</span><div class="chips">${chip("cam","","Tất cả")}${cams.map(c=>chip("cam",c,"Cam "+c)).join("")}</div></div>
+    <div class="frow"><span class="lbl">${U}</span><div class="chips">${chip("part","","Tất cả")}${parts.map(p=>chip("part",p,U+" "+p)).join("")}</div></div>
+    <div class="frow"><span class="lbl">Dạng bài</span><div class="chips">${chip("type","","Tất cả")}${state.type.includes("|") ? chip("type",state.type,(strategies[skill].find(s=>s.match.join("|").includes(state.type.split("|")[0]))||{name:"Theo Strategy"}).name) : ""}${types.map(t=>chip("type",t,t)).join("")}</div></div>
+  </div>
+  <div class="fbar"><span id="count"></span><button class="linkbtn" id="reset">Xoá bộ lọc</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="pager" id="pager"></div>`;
+  const q = body.querySelector("#q");
+  q.oninput = () => { state.q = q.value; state.page = 1; drawList(skill, all); };
+  body.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    state[b.dataset.f] = b.dataset.v; state.page = 1;
+    body.querySelectorAll(`[data-f="${b.dataset.f}"]`).forEach(x => { const on = x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); });
+    drawList(skill, all);
+  });
+  body.querySelector("#reset").onclick = () => { Object.assign(state,{q:"",cam:"",part:"",type:"",page:1}); renderExams(body, skill, all); };
+  drawList(skill, all);
+}
+
+function drawList(skill, all){
+  const U = unitName(skill);
+  const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const typeMatch = state.type ? state.type.split("|") : null;
   const shown = all.filter(l => {
-    const name = skill === "Reading" ? "passage" : "part";
-    const text = ` cambridge cam ${l.cam} test ${l.test} ${name} ${l.part} ${l.topic} ${l.type} `.toLowerCase();
+    if (state.cam && String(l.cam)!==String(state.cam)) return false;
+    if (state.part && String(l.part)!==String(state.part)) return false;
+    if (typeMatch && !typesOf(l).some(t => typeMatch.includes(t))) return false;
+    const text = ` cambridge cam ${l.cam} c${l.cam} test ${l.test} t${l.test} ${U.toLowerCase()} ${l.part} ${l.topic} ${l.type} `.toLowerCase();
     return words.every(w => text.includes(/^\d+$/.test(w) ? ` ${w} ` : w));
-  }).sort((a, b) => a.cam - b.cam || a.test - b.test || a.part - b.part);
-
-  list.textContent = "";
-  count.textContent = `Đã làm ${all.filter(l => done[l.file]).length}/${all.length} bài`;
-  if (!shown.length) list.appendChild(el("p", "", all.length ? "Không tìm thấy bài nào." : "Bài đang được cập nhật."));
-
-  const pages = Math.ceil(shown.length / PER_PAGE);
-  page = Math.min(page, pages || 1);
-  pager.textContent = "";
-  const addButton = (text, target, disabled) => {
-    const b = el("button", target === page && /^\d+$/.test(text) ? "active" : "", text);
-    b.disabled = disabled;
-    b.onclick = () => { page = target; render(); document.querySelector(".toolbar").scrollIntoView(); };
-    pager.appendChild(b);
-  };
-  if (pages > 1) {
-    addButton("‹", page - 1, page === 1);
-    for (let i = 1; i <= pages; i++) addButton(String(i), i, false);
-    addButton("›", page + 1, page === pages);
-  }
-
-  shown.slice((page - 1) * PER_PAGE, page * PER_PAGE).forEach(l => {
-    const card = el("div", "card" + (done[l.file] ? " done" : ""));
-    const part = skill === "Reading" ? "Passage" : "Part";
-    card.appendChild(el("div", "code", `Cambridge ${l.cam} · Test ${l.test} · ${part} ${l.part}`));
-    card.appendChild(el("div", "topic", l.topic));
-    card.appendChild(el("span", "type", l.type));
-
-    const actions = el("div", "actions");
-    const label = el("label");
-    const box = el("input");
-    box.type = "checkbox";
-    box.checked = !!done[l.file];
-    box.onchange = () => {
-      done[l.file] = box.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
-      render();
+  }).sort(sortL);
+  const grid = document.getElementById("grid"), pager = document.getElementById("pager");
+  document.getElementById("count").textContent = `${shown.length} bài phù hợp`;
+  const pages = Math.ceil(shown.length / PER_PAGE) || 1;
+  state.page = Math.min(state.page, pages);
+  grid.innerHTML = shown.length ? "" : `<div class="empty" style="grid-column:1/-1;margin:0">${ART.build}<h3>Chưa có bài phù hợp</h3><p>${all.length?"Thử bỏ bớt bộ lọc hoặc tìm bằng từ khác nhé.":"Bài đang được cập nhật."}</p></div>`;
+  shown.slice((state.page-1)*PER_PAGE, state.page*PER_PAGE).forEach((l,i) => {
+    const card = document.createElement("article");
+    card.className = "card" + (done[l.file] ? " done" : "");
+    card.style.animationDelay = (i*35)+"ms";
+    card.innerHTML = `
+      <div class="head"><span class="badge">Cam ${l.cam} · Test ${l.test}</span><span class="badge p">${U} ${l.part}</span><span class="tick">${ic("check")}Đã làm</span></div>
+      <h3>${esc(l.topic)}</h3>
+      <div class="types">${typesOf(l).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+      <div class="act"><label class="check"><input type="checkbox" ${done[l.file]?"checked":""}> Đã làm</label>
+      <a class="go" href="${encodeURI(l.file)}">Làm bài ${ic("arrow")}</a></div>`;
+    card.querySelector("input").onchange = e => {
+      done[l.file] = e.target.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (err) {}
+      card.classList.toggle("done", e.target.checked);
+      const n = all.filter(x=>done[x.file]).length;
+      document.querySelector(".progress b").textContent = `${n}/${all.length}`;
+      document.querySelector(".bar i").style.width = (n/all.length*100)+"%";
     };
-    label.append(box, " Đã làm");
-    const link = el("a", "go", "Làm bài");
-    link.href = encodeURI(l.file);
-    actions.append(label, link);
-    card.appendChild(actions);
-    list.appendChild(card);
+    grid.appendChild(card);
+  });
+  pager.innerHTML = "";
+  if (pages > 1) {
+    const add = (txt, p, dis, label) => { const b = document.createElement("button"); b.textContent = txt; b.disabled = dis; if (label) b.setAttribute("aria-label", label);
+      if (/^\d+$/.test(txt) && p===state.page) { b.className = "on"; b.setAttribute("aria-current","page"); }
+      b.onclick = () => { state.page = p; drawList(skill, all); document.querySelector(".fbar").scrollIntoView({behavior:"smooth", block:"start"}); }; pager.appendChild(b); };
+    add("‹", state.page-1, state.page===1, "Trang trước");
+    for (let i=1;i<=pages;i++) add(String(i), i, false);
+    add("›", state.page+1, state.page===pages, "Trang sau");
+  }
+}
+
+function renderStrategy(body, skill, id){
+  const all = lessons.filter(l=>l.skill===skill);
+  body.innerHTML = `<div class="strat-grid">${strategies[skill].map((s,i) => {
+    const n = all.filter(l => typesOf(l).some(t => s.match.includes(t))).length;
+    return `<article class="strat" style="animation-delay:${i*50}ms">
+      <div class="top-s"><span class="ico ${s.tone}">${ic(s.icon)}</span><div><h3>${esc(s.name)}</h3><div class="parts">${esc(s.parts)}</div></div></div>
+      <p class="desc">${esc(s.desc)}</p>
+      <ol>${s.steps.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol>
+      <div class="trap">${ic("alert")}<span><b>Bẫy thường gặp:</b> ${esc(s.trap)}</span></div>
+      <div class="foot"><small>${n} bài thuộc dạng này</small>
+        <button class="go" data-practice="${i}" ${n?"":"disabled style='opacity:.5'"}>Practice ${ic("target")}</button></div>
+    </article>`; }).join("")}</div>`;
+  body.querySelectorAll("[data-practice]").forEach(b => b.onclick = () => {
+    const s = strategies[skill][b.dataset.practice];
+    Object.assign(state, {q:"", cam:"", part:"", type:s.match.filter(m => all.some(l=>typesOf(l).includes(m))).join("|"), page:1});
+    location.hash = `#${id}/exams`;
   });
 }
 
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
-  skill = b.dataset.skill;
-  page = 1;
-  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("active", x === b));
-  render();
+function renderPractice(body, skill){
+  const list = practices.filter(p=>p.skill===skill);
+  const strat = strategies[skill] || [];
+  const find = t => strat.find(s => s.match.includes(t) || s.name===t) || {icon:"dumbbell", tone:"t-blue"};
+  if (!list.length) {
+    body.innerHTML = `<div class="empty">${ART.build}<h3>Bài luyện tập đang được thiết kế</h3>
+      <p>Đây là nơi thầy đặt các bài luyện riêng theo từng dạng. Trong lúc chờ, các em vào mục Strategy và bấm Practice để luyện với đề Cam nhé.</p></div>
+      <div class="prac-grid">${strat.map(s=>`<div class="prac"><span class="ico ${s.tone}">${ic(s.icon)}</span><div><h3>${esc(s.name)}</h3><small>Sắp có bài luyện</small></div></div>`).join("")}</div>`;
+    return;
+  }
+  body.innerHTML = `<div class="prac-grid">${list.map(p => { const s = find(p.type); return `
+    <a class="prac" style="text-decoration:none;opacity:1" href="${encodeURI(p.file)}"><span class="ico ${s.tone}">${ic(s.icon)}</span>
+    <div><h3>${esc(p.title)}</h3><small>${esc(p.type)}${p.note?" · "+esc(p.note):""}</small></div></a>`; }).join("")}</div>`;
+}
+
+function viewSoon(S){
+  $app.innerHTML = `<div class="view"><div class="wrap"><div class="soon-page">
+    ${ART.build}
+    <div><span class="badge p">${ic("lock")} Sắp ra mắt</span>
+    <h2 style="margin-top:10px">${S.name} đang được chuẩn bị</h2>
+    <p>${S.desc} Phần này sẽ có sớm, các em luyện Listening và Reading trước nhé.</p>
+    <a class="go" href="#listening">Luyện Listening ${ic("arrow")}</a></div>
+  </div></div></div>`;
+}
+
+/* ---------- router ---------- */
+function route(){
+  const [id, tab] = (location.hash.slice(1) || "home").split("/");
+  const known = SKILLS.some(s=>s.id===id);
+  if (window._lastSkill !== id) Object.assign(state,{q:"",cam:"",part:"",type:"",page:1});
+  window._lastSkill = id;
+  if (!known) { renderNav(""); viewHome(); }
+  else { renderNav(id); viewSkill(id, tab); }
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]");
+  if (g) { location.hash = g.dataset.go; }
 });
-search.oninput = () => { page = 1; render(); };
-render();
+window.addEventListener("hashchange", () => { route(); window.scrollTo({top:0, behavior:"smooth"}); });
+route();
 </script>
 </body>
 </html>
