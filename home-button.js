@@ -6,6 +6,7 @@
   var home = new URL("index.html", me ? me.src : location.href);
   var path = decodeURIComponent(location.pathname).toLowerCase();
   if (path.indexOf("/practice/") > -1) home.hash = "listening/practice";
+  else if (path.indexOf("/writing/") > -1) home.hash = "writing2";
   else if (path.indexOf("reading") > -1) home.hash = "reading";
   else home.hash = "listening";
 

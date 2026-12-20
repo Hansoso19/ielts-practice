@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: <title>, các <meta name="ielts:*"> và #page-meta bên dưới phải khớp W.meta -->
+<title>Writing Task 2 - Agree and Disagree - Topic 01 | Made by Minh Hậu</title>
+<meta name="ielts:skill" content="Writing">
+<meta name="ielts:task" content="Task 2">
+<meta name="ielts:type" content="Agree and Disagree">
+<meta name="ielts:topic" content="Topic 01 - Modern forms of communication">
+<script type="application/json" id="page-meta">{"skill":"Writing","task":"Task 2","type":"Agree and Disagree","topicNo":"01","topic":"Modern forms of communication","kind":"Sample Answer Workbook","exercises":["Rearrange","Translate","Analyse","Trace & Rewrite"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F8FD; --card:#fff; --line:#DCE8F4; --navy:#14325C; --ink:#243653; --muted:#5E6E86;
+  --blue:#1B7BB5; --blue-d:#13608F; --blue-soft:#E5F2FB;
+  --amber:#F5A623; --amber-soft:#FDF0D5; --amber-ink:#8A5200;
+  --ok:#16845B; --ok-bg:#E3F5EC; --bad:#C8402F; --bad-bg:#FCE9E6;
+  /* function colours – dùng thống nhất ở mọi bài */
+  --ts:#B83266; --ts-bg:#FBE8EF;
+  --mi:#1B7BB5; --mi-bg:#E3F1FA;
+  --ex:#0B7A6A; --ex-bg:#DFF4F0;
+  --exa:#7A45B8; --exa-bg:#EEE6F8;
+  --res:#B85A0B; --res-bg:#FDEBDA;
+  --n:#5E6E86; --n-bg:#EAF0F6;
+  --r:18px; --shadow:0 1px 2px rgba(20,50,92,.05),0 6px 20px rgba(20,50,92,.05);
+  --disp:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;
+  --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{font-family:var(--disp);color:var(--navy);margin:0;line-height:1.15}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:#F3F8FD;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--disp);font-weight:800;font-size:20px;white-space:nowrap}
+.brand b{color:#D6303B}.brand span{color:var(--navy)}
+.pills{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;flex:1;min-width:0}
+.pills::-webkit-scrollbar{display:none}
+.pills a{position:relative;flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px;min-height:36px;display:flex;align-items:center;gap:6px;}
+.pills a:hover{color:var(--navy)}
+.pills a.on{background:var(--blue);color:#fff}
+.pills a.done::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.pills a.on.done::after{background:#fff}
+.credit{font-size:13.5px;color:var(--muted);white-space:nowrap}
+@media(max-width:720px){.credit{display:none}.brand span{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(34px,6.4vw,54px);font-weight:800;letter-spacing:-.01em}
+.hero h1 .ht{display:block;color:#D6303B;font-size:.64em;white-space:nowrap;margin-top:6px;letter-spacing:0}
+.hero p.lead{margin:12px 0 0;color:var(--muted);font-size:17px;max-width:46ch}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .chips a{display:flex;align-items:center;gap:8px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600;font-size:13.5px;color:var(--navy)}
+.hero .chips i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.hero svg{width:100%;height:auto;max-height:230px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero svg{display:none}.hero h1{font-size:30px}.hero p.lead{font-size:15px;margin-top:6px}.hero .chips{display:none}}
+
+/* ---------- steps + progress ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:22px;box-shadow:var(--shadow)}
+.steps div{display:flex;gap:12px;padding:16px 18px;border-left:1px dashed var(--line)}
+.steps div:first-child{border-left:0}
+.steps em{flex:none;width:28px;height:28px;border-radius:50%;background:var(--amber-soft);color:var(--amber-ink);font-style:normal;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block;color:var(--navy);font-size:15px}
+.steps span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block}
+@media(max-width:720px){.steps{grid-template-columns:1fr}.steps div{border-left:0;border-top:1px dashed var(--line)}.steps div:first-child{border-top:0}}
+.prog{display:flex;align-items:center;gap:12px;margin:16px 2px 0;font-size:13.5px;color:var(--muted)}
+.prog .bar{flex:1;height:8px;border-radius:99px;background:#E3ECF5;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .4s}
+
+/* ---------- section scaffolding ---------- */
+section.sec{margin-top:36px}
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.badge{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:var(--disp);font-weight:800;font-size:21px}
+.shead h2{font-size:clamp(24px,4.4vw,30px);font-weight:700}
+.shead small{display:block;font-family:var(--body);font-size:13.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.goal{color:var(--muted);font-size:14.5px;margin:6px 0 12px}
+.inst{background:#fff;border:1px dashed #BCD2E8;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:10px 0 14px}
+.inst b{color:var(--blue-d)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);margin:12px 0}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.sub{font-family:var(--disp);font-size:18px;font-weight:700;color:var(--navy);margin:22px 0 6px}
+.note{background:var(--amber-soft);border-radius:14px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:#5B3A00}
+.note b{display:block;margin-bottom:2px;color:var(--amber-ink)}
+.note.blue{background:var(--blue-soft);color:var(--ink)}.note.blue b{color:var(--blue-d)}
+.btn{font-size:14.5px;font-weight:600;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;background:var(--blue);color:#fff;transition:background .2s,transform .1s}
+.btn:hover{background:var(--blue-d)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--blue-d);border:1.5px solid #BCD2E8}
+.btn.ghost:hover{background:var(--blue-soft)}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:13.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.msg{font-size:14.5px;min-height:1.4em;margin:8px 2px}
+.msg.ok{color:var(--ok);font-weight:600}.msg.bad{color:var(--bad);font-weight:600}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{resize:vertical;line-height:1.55}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,123,181,.15)}
+.wc{font-size:12.5px;color:var(--muted);text-align:right;margin-top:3px}
+.reveal{display:none;margin-top:8px;background:var(--ok-bg);border-left:4px solid var(--ok);border-radius:10px;padding:9px 13px;font-size:15px}
+.reveal.show{display:block}
+.reveal small{display:block;font-weight:700;color:var(--ok);font-size:12px;margin-bottom:2px}
+
+/* ---------- function tags (consistent everywhere) ---------- */
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:1px 10px;line-height:1.7;white-space:nowrap;vertical-align:1px}
+.tag.ts{background:var(--ts)}.tag.mi{background:var(--mi)}.tag.ex{background:var(--ex)}.tag.exa{background:var(--exa)}.tag.res{background:var(--res)}.tag.n{background:var(--n)}
+
+/* ---------- Part 1 ---------- */
+.qbox{border-left:5px solid var(--blue);padding:4px 0 4px 16px}
+.qbox p{margin:0 0 6px;font-size:16.5px}.qbox p:last-child{margin:0;font-weight:700;color:var(--navy)}
+.qtype{display:grid;gap:12px}
+.qtype dl{margin:0;display:grid;gap:10px}
+.qtype dt{font-weight:700;color:var(--navy);font-size:14.5px}
+.qtype dd{margin:2px 0 0;font-size:15px}
+.layout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.layout div{background:var(--blue-soft);border-radius:12px;padding:8px 10px;font-size:13.5px}
+.layout b{display:block;color:var(--navy);font-size:13px}
+@media(max-width:620px){.layout{grid-template-columns:1fr 1fr}}
+details.fold{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:12px}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--navy);font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:22px;color:var(--blue);line-height:1}
+details.fold[open]>summary::after{content:"–"}
+details.fold>div{padding:0 16px 14px}
+.tmpl h5{margin:16px 0 6px;color:var(--blue-d);font-size:14.5px;font-family:var(--body);font-weight:700}
+.tmpl h5:first-child{margin-top:4px}
+.tmpl ul{margin:0 0 6px;padding-left:20px;font-size:14.5px}.tmpl li{margin:4px 0}
+.tmpl p.th{margin:8px 0 2px;font-size:14.5px}
+.tmpl .exp{display:block;color:var(--muted);font-size:13.5px;margin-top:1px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.vc .vh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.vc .vh b{font-family:var(--disp);font-size:18px;color:var(--navy)}
+.vc .pos{font-size:11.5px;font-weight:700;color:var(--blue-d);background:var(--blue-soft);border-radius:99px;padding:0 8px}
+.vc .ph{font-size:13.5px;color:var(--muted)}
+.vc .vm{font-weight:600;margin-top:2px;font-size:15px}
+.vc .ve{font-size:14px;color:var(--muted);margin-top:3px}
+.vc .no{margin-left:auto;font-size:12px;color:#9AA9BC;font-weight:600}
+.paras{display:grid;gap:10px}
+.sx{cursor:pointer;border-radius:6px}
+.sx:hover{background:#EAF1F8}
+.sx .sv{display:none;color:var(--blue-d);font-size:14.5px;line-height:1.5;margin:2px 0 8px}
+.paras.tr-on .sx,.sx.open{display:block;margin:5px 0}
+.paras.tr-on .sx .sv,.sx.open .sv{display:block}
+.para{background:#fff;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:14px;padding:12px 16px}
+.para h4{font-family:var(--body);font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:3px}
+.para p{margin:0;font-size:16px}
+
+/* ---------- Ex1 drag & drop ---------- */
+.given{background:var(--blue-soft);border-radius:14px;padding:11px 14px;font-size:15.5px;display:flex;gap:10px;align-items:flex-start}
+.given .tag{flex:none;margin-top:2px}
+.slots{display:grid;gap:8px;margin:10px 0}
+.slot{display:grid;grid-template-columns:34px 1fr;gap:8px}
+.slot .n{display:grid;place-items:center;font-weight:700;color:var(--navy);background:#E3ECF5;border-radius:10px;font-family:var(--disp);font-size:17px}
+.box{min-height:54px;border:2px dashed #BCD2E8;border-radius:12px;padding:6px;background:#fff;display:flex;align-items:center;transition:border-color .15s,background .15s}
+.box .ph2{color:#9AA9BC;font-size:14px;padding:0 8px}
+.box.over{border-color:var(--blue);background:var(--blue-soft)}
+.box.filled{border-color:transparent;background:transparent;padding:0}
+.pool{display:grid;gap:8px;margin:10px 0;min-height:60px;padding:10px;border-radius:14px;background:#E9F1F9}
+.pool .empty{color:var(--muted);font-size:14px;padding:12px;text-align:center}
+.dcard{display:flex;gap:8px;align-items:flex-start;width:100%;min-height:50px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px 8px 4px;font-size:14.5px;line-height:1.5;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 1px 2px rgba(20,50,92,.06)}
+.dcard:hover{border-color:var(--blue)}
+.dcard.dragging{opacity:.3}
+.dcard.ghost{position:fixed;z-index:999;pointer-events:none;cursor:grabbing;box-shadow:0 12px 28px rgba(20,50,92,.28);transform-origin:center;border-color:var(--blue);opacity:.96}
+.box.good .dcard{border-color:var(--ok);background:var(--ok-bg)}
+.box.bad .dcard{border-color:var(--bad);background:var(--bad-bg)}
+.grip{flex:none;width:26px;align-self:stretch;display:grid;place-items:center;color:#9AA9BC;touch-action:none;cursor:grab}
+.lt{flex:none;background:var(--navy);color:#fff;border-radius:7px;width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+.keyp p{margin:0 0 8px;font-size:15.5px}
+
+/* ---------- Ex2 ---------- */
+.tr{padding:14px 0;border-bottom:1px solid #E6EEF6}
+.tr:first-child{padding-top:2px}.tr:last-child{border:0;padding-bottom:2px}
+.tr .vi{font-weight:500;margin-bottom:8px;display:flex;gap:10px}
+.tr .vi i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--teal,#0B7A6A);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+.tr textarea{min-height:0;height:64px}
+.tr .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hint{font-size:13.5px;color:var(--muted)}
+.crit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.crit div{background:var(--blue-soft);border-radius:12px;padding:10px 12px;font-size:14px}
+.crit b{display:block;color:var(--navy)}
+@media(max-width:620px){.crit{grid-template-columns:1fr}}
+
+/* ---------- Ex3 ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend div{display:flex;align-items:center;gap:8px;border-radius:999px;padding:4px 14px 4px 4px;font-size:14px;background:#fff;border:1px solid var(--line)}
+.legend b{color:var(--navy);font-weight:600;font-size:13.5px}
+.more p{margin:6px 0;font-size:14.5px}
+.p3{font-size:16.5px;line-height:2;margin:0}
+.sn{cursor:pointer;border-radius:8px;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .15s}
+.sn sup{font-size:11px;font-weight:700;color:var(--muted);margin-right:3px}
+.sn:hover{background:#EAF1F8}
+.sn.sel{font-weight:700;color:var(--navy);text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:5px}
+.sn.f-ts{background:var(--ts-bg)}.sn.f-mi{background:var(--mi-bg)}.sn.f-ex{background:var(--ex-bg)}.sn.f-exa{background:var(--exa-bg)}.sn.f-res{background:var(--res-bg)}
+.sn.f-ts sup{color:var(--ts)}.sn.f-mi sup{color:var(--mi)}.sn.f-ex sup{color:var(--ex)}.sn.f-exa sup{color:var(--exa)}.sn.f-res sup{color:var(--res)}
+.sn.bad{text-decoration:underline wavy var(--bad);text-underline-offset:4px}
+.panel{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.panel .pt{font-size:14.5px;margin-bottom:10px}
+.panel .pt b{color:var(--navy)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;cursor:pointer;text-align:left;min-height:52px;transition:background .15s,border-color .15s}
+.opt b{display:block;font-size:14px}.opt span{font-size:12.5px;color:var(--muted)}
+.opt.ts{--c:var(--ts);--cb:var(--ts-bg)}.opt.mi{--c:var(--mi);--cb:var(--mi-bg)}.opt.ex{--c:var(--ex);--cb:var(--ex-bg)}.opt.exa{--c:var(--exa);--cb:var(--exa-bg)}.opt.res{--c:var(--res);--cb:var(--res-bg)}
+.opt b{color:var(--c)}
+.opt:hover{background:var(--cb);border-color:var(--c)}
+.opt.on{background:var(--c);border-color:var(--c)}.opt.on b,.opt.on span{color:#fff}
+.fb{margin-top:12px;display:grid;gap:8px}
+.fb div{border-radius:12px;padding:9px 12px;font-size:14.5px;background:#fff;border:1px solid var(--line)}
+.fb div.ok{border-color:var(--ok);background:var(--ok-bg)}.fb div.bad{border-color:var(--bad);background:var(--bad-bg)}.fb div.na{color:var(--muted)}
+
+/* ---------- Ex4 ---------- */
+.lv{display:flex;align-items:center;gap:10px;margin:28px 0 4px}
+.lv i{font-style:normal;background:var(--res);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px}
+.lv h3{font-size:21px}
+.trace{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:text}
+.trace.done{border-color:var(--ok);background:var(--ok-bg)}
+.ghost-t{white-space:pre-wrap;word-break:break-word;font-size:16.5px;line-height:1.75;color:#B3BFCE;min-height:28px}
+.ghost-t span.ok{color:var(--navy)}
+.ghost-t span.bad{color:var(--bad);background:#F9D3CD;border-radius:3px}
+.ghost-t span.cur{box-shadow:-2px 0 0 var(--blue);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{box-shadow:-2px 0 0 transparent}}
+.trace textarea{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;min-height:0;padding:0;border:0}
+.tmeta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin:0 2px 10px}
+.gaps .g{padding:10px 0;border-bottom:1px solid #E6EEF6;font-size:16.5px;line-height:2}
+.gaps .g:last-child{border:0}
+.gaps b.n{color:var(--blue-d);margin-right:6px;font-family:var(--disp)}
+.gaps input.gap[type=text]{width:auto;font:inherit;font-weight:600;color:var(--blue-d);background:transparent;border:0;border-bottom:2px solid var(--navy);border-radius:0;padding:0 4px;text-align:center;min-width:5ch;box-shadow:none}
+.gaps input.gap[type=text]:focus{outline:none;border-bottom-color:var(--blue);box-shadow:0 2px 0 var(--blue)}
+.gaps input.gap.good[type=text]{color:var(--ok);border-bottom-color:var(--ok)}
+.gaps input.gap.wrong[type=text]{color:var(--bad);border-bottom-color:var(--bad)}
+.corr{color:var(--ok);font-size:13.5px;font-weight:700;margin:0 4px}
+.outline{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:5px}
+.outline li{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:baseline;font-size:14.5px}
+.outline li>span.k{font-weight:600}
+.outline .arrow{color:var(--blue);font-weight:700;margin:0 3px}
+@media(max-width:560px){.outline li{grid-template-columns:1fr;gap:1px;margin-bottom:4px}}
+.l3b{border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:14px;background:#fff;padding:14px 16px;margin:12px 0}
+.l3b h4{font-family:var(--body);font-size:13px;font-weight:700;margin-bottom:6px}
+.l3b textarea{min-height:0;height:104px}
+.nota{font-size:13px;color:var(--muted);margin:4px 0 8px}
+.nota b{color:var(--blue)}
+.foot{margin:50px 0 30px;font-size:13.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://hansoso19.github.io/ielts-practice/" aria-label="IELTS Practice">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M30 8v34H12z" fill="#14325C"/><path d="M34 16v26h18z" fill="#2AA1DC"/><path d="M10 44h44l-6 7H16z" fill="#14325C"/><path d="M4 53q28 8 56 0l-4 6q-24 7-48 0z" fill="#1B4F8F"/></svg>
+    <b>IELTS</b><span>Practice</span>
+  </a>
+  <nav class="pills" id="nav" aria-label="Các phần của bài">
+    <a href="#part1" data-k="part1">Đề bài</a>
+    <a href="#sample" data-k="sample">Sample Answer</a>
+    <a href="#ex1" data-k="ex1">Exercise 1</a>
+    <a href="#ex2" data-k="ex2">Exercise 2</a>
+    <a href="#ex3" data-k="ex3">Exercise 3</a>
+    <a href="#ex4" data-k="ex4">Exercise 4</a>
+
+  </nav>
+  <span class="credit">Made by Minh Hậu</span>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Writing Task 2<span class="ht" id="htype">Agree and Disagree</span></h1>
+    <p class="lead" id="heroLead"></p>
+    <div class="chips">
+      <a href="#ex1"><i style="background:var(--blue)">1</i>Rearrange</a>
+      <a href="#ex2"><i style="background:var(--ex)">2</i>Translate</a>
+      <a href="#ex3"><i style="background:var(--exa)">3</i>Analyse</a>
+      <a href="#ex4"><i style="background:var(--res)">4</i>Trace &amp; Rewrite</a>
+    </div>
+  </div>
+  <svg viewBox="0 0 320 230" aria-hidden="true">
+    <defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5A623"/><stop offset="1" stop-color="#FCE3A8"/></linearGradient></defs>
+    <ellipse cx="170" cy="190" rx="140" ry="26" fill="#DDEEFA"/>
+    <circle cx="120" cy="96" r="66" fill="url(#sun)"/>
+    <path d="M168 24v128h-66z" fill="#14325C"/><path d="M178 56v96h54z" fill="#2AA1DC"/>
+    <path d="M92 152h160l-18 20H112z" fill="#14325C"/>
+    <path d="M44 178q126 28 252 0l-14 14q-112 24-224 0z" fill="#1B4F8F"/>
+    <path d="M60 192q110 22 220 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+    <path d="M246 62l40-16-14 34z" fill="#E8727A"/>
+    <circle cx="40" cy="40" r="5" fill="#9BD1F0"/><circle cx="290" cy="130" r="6" fill="#F5A623" opacity=".7"/>
+  </svg>
+</div></div>
+
+<main class="wrap">
+
+  <div class="prog"><span id="progTxt">Đã hoàn thành 0/5 phần</span><div class="bar"><i id="progBar"></i></div></div>
+  <details class="fold"><summary>Cách học với bộ bài tập này</summary><div>Đừng chỉ đọc rồi học thuộc bài mẫu. Em đọc bài mẫu, rồi làm lần lượt 4 Exercise: sắp xếp, dịch, phân tích chức năng câu và viết lại có hỗ trợ. Cuối cùng tự viết một đề mới.</div></details>
+
+  <!-- ================= PART 1 ================= -->
+  <section class="sec" id="part1">
+    <div class="shead"><h2>Đề bài</h2></div>
+    <div class="card" style="margin-top:10px">
+      <div class="qbox" id="question"></div>
+    </div>
+    <!-- EDIT theo dạng bài: tiêu đề + nội dung "Đề hỏi gì / Keywords / Bố cục" -->
+    <details class="fold"><summary>Dạng bài: Agree &amp; Disagree</summary><div class="qtype">
+      <dl>
+        <div><dt>Đề hỏi gì?</dt><dd>Đề hỏi mức độ đồng ý (To what extent…?). Em chọn một quan điểm rõ ràng và giữ nó xuyên suốt cả bài.</dd></div>
+        <div><dt>Bố cục bài mẫu</dt>
+          <dd><div class="layout">
+            <div><b>Introduction</b>Paraphrase đề + nêu rõ agree / disagree</div>
+            <div><b>Body 1</b>Lý do của phía đối lập (nhượng bộ)</div>
+            <div><b>Body 2</b>Lý do của em (quan điểm chính)</div>
+            <div><b>Conclusion</b>Tóm tắt + khẳng định lại quan điểm</div>
+          </div><p style="font-size:13.5px;color:var(--muted);margin:8px 0 0">Quan điểm của em luôn nằm ở Body 2. Bài mẫu này là Disagree, nên Body 1 nêu lý do của người đồng ý.</p></dd></div>
+      </dl></div></details>
+    <details class="fold"><summary>Template</summary><div class="tmpl" id="tmpl"></div></details>
+    <details class="fold"><summary>Từ vựng cần biết (14)</summary><div><div class="vgrid" id="vocab"></div></div></details>
+    <details class="fold"><summary>Keywords &amp; paraphrase</summary><div><p class="goal" style="margin:0 0 6px">Từ khóa trong đề và cách bài mẫu diễn đạt lại.</p><p id="kw" style="margin:0;font-size:15px"></p></div></details>
+  </section>
+
+  <section class="sec" id="sample">
+    <div class="shead"><div class="badge" style="background:var(--navy)">S</div><h2>Sample Answer<small>Original sample answer</small></h2></div>
+    <p class="goal">Đọc cả bài để nắm quan điểm và cách triển khai. Chưa cần phân tích từng từ.</p>
+    <details class="fold" open style="margin-top:0"><summary>Bài mẫu — bấm để thu gọn / mở ra</summary><div style="padding-top:4px">
+      <div class="btns" style="margin:0 0 10px;align-items:center"><button class="btn ghost sm" id="viToggle" aria-pressed="false">Hiện dịch nghĩa</button><span class="goal" style="margin:0">Hoặc bấm vào một câu để xem nghĩa của câu đó.</span></div>
+      <div class="paras" id="paras"></div>
+      <div class="sub">Overall understanding</div>
+      <p class="goal" style="margin:0 0 6px">Bài mẫu trả lời câu hỏi như thế nào? (1–2 câu)</p>
+      <textarea id="overall" data-save="overall" rows="2"></textarea>
+    </div></details>
+  </section>
+
+  <!-- ================= EX 1 ================= -->
+  <section class="sec" id="ex1">
+    <div class="shead"><div class="badge" style="background:var(--blue)">1</div><h2>Exercise 1<small>Rearrange the sentences · Body 1</small></h2></div>
+    <p class="goal">Hiểu trình tự triển khai và mối liên kết giữa các câu.</p>
+    <div class="inst"><b>Instruction:</b> Put the following sentences in the correct order to form a coherent paragraph.</div>
+    <p class="goal" style="margin:-4px 2px 8px">Kéo thả câu vào ô số, hoặc bấm vào câu để xếp vào ô trống tiếp theo.</p>
+    <div class="card">
+      <div class="sub" style="margin-top:2px">Your order</div>
+      <div class="slots" id="ex1slots"></div>
+      <div class="sub" style="margin-top:14px">Sentence cards</div>
+      <div class="pool" id="ex1pool"></div>
+      <div class="btns">
+        <button class="btn" id="ex1check">Check</button>
+        <button class="btn ghost" id="ex1reset">Làm lại</button>
+        <button class="btn ghost" id="ex1show">Xem đáp án</button>
+      </div>
+      <div class="msg" id="ex1msg" role="status"></div>
+    </div>
+    <div class="card keyp" id="ex1key" style="display:none">
+      <h3>Check your answer</h3>
+            <div id="ex1keytext"></div>
+    </div>
+  </section>
+
+  <!-- ================= EX 2 ================= -->
+  <section class="sec" id="ex2">
+    <div class="shead"><div class="badge" style="background:var(--ex)">2</div><h2>Exercise 2<small>Translate into English · Body 2</small></h2></div>
+    <p class="goal">Diễn đạt ý tiếng Việt thành câu tiếng Anh tự nhiên, học thuật.</p>
+    <div class="inst"><b>Instruction:</b> Translate the following Vietnamese sentences into English, then compare with the Sample Answer. The wording does not need to be identical.</div>
+    <div class="card" id="ex2list"></div>
+    <div class="btns"><button class="btn ghost" id="ex2all">Check tất cả</button></div>
+    <details class="fold"><summary>Tự kiểm tra: Meaning · Vocabulary · Grammar</summary><div><div class="crit">
+        <div><b>Meaning</b>Ý nghĩa có chính xác và đầy đủ không?</div>
+        <div><b>Vocabulary</b>Collocations và từ vựng có tự nhiên, phù hợp không?</div>
+        <div><b>Grammar</b>Cấu trúc câu, thì, mạo từ, giới từ có chính xác không?</div>
+      </div></div></details>
+  </section>
+
+  <!-- ================= EX 3 ================= -->
+  <section class="sec" id="ex3">
+    <div class="shead"><div class="badge" style="background:var(--exa)">3</div><h2>Exercise 3<small>Analyse the Sample Answer · Body 2</small></h2></div>
+    <p class="goal">Nhận diện chức năng của từng câu trong đoạn.</p>
+    <div class="legend" id="legend"></div>
+    <details class="fold"><summary>Giải thích chức năng &amp; lưu ý</summary><div class="more" id="legendMore"></div></details>
+
+    <div class="card">
+      <h3>Match each sentence with its function</h3>
+      <p class="goal" style="margin-top:0">Bấm vào một câu, rồi chọn chức năng của câu đó.</p>
+      <p class="p3" id="p3"></p>
+      <div class="panel" id="panel"></div>
+      <div class="btns">
+        <button class="btn" id="ex3check">Check</button>
+        <button class="btn ghost" id="ex3reset">Làm lại</button>
+      </div>
+      <div class="msg" id="ex3msg" role="status"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </section>
+
+  <!-- ================= EX 4 ================= -->
+  <section class="sec" id="ex4">
+    <div class="shead"><div class="badge" style="background:var(--res)">4</div><h2>Exercise 4<small>Trace and Rewrite</small></h2></div>
+    <p class="goal">Ba mức: chép lại cả bài → điền từ → viết lại từ dàn ý.</p>
+
+    <div class="lv"><i>Level 1</i><h3>Trace the Sample Answer</h3></div>
+    <p class="goal" style="margin-top:0">Chép lại cả bài mẫu: gõ đè lên chữ mờ, ký tự sai hiện đỏ (sửa bằng Backspace).</p>
+    <div id="traces"></div>
+
+    <div class="lv"><i>Level 2</i><h3>Complete the Sample Answer</h3></div>
+    <p class="goal" style="margin-top:0">Điền từ còn thiếu vào đường kẻ.</p>
+    <div class="card gaps" id="gaps"></div>
+    <div class="btns"><button class="btn" id="l2check">Check</button><button class="btn ghost" id="l2reset">Làm lại</button></div>
+    <div class="msg" id="l2msg" role="status"></div>
+
+    <div class="lv"><i>Level 3</i><h3>Rewrite from Memory</h3></div>
+    <p class="goal" style="margin-top:0">Chỉ có dàn ý. Viết lại cả bài, từng đoạn, không nhìn Sample Answer.</p>
+    <p class="nota"><b>→</b> nghĩa là "dẫn đến / kéo theo"; dấu <b>/</b> là các lựa chọn; mỗi gạch đầu dòng là một câu.</p>
+    <div id="l3blocks"></div>
+    <div class="btns"><button class="btn ghost" id="l3copy">Copy cả bài</button></div>
+  </section>
+
+  <div class="foot">Made by Minh Hậu</div>
+</main>
+
+<script>
+/* ================= DATA (đổi nội dung bài khác chỉ cần sửa phần này) ================= */
+const W = {
+  /* --- nhãn dùng cho trang chủ lọc bài: sửa cho mỗi bài --- */
+  meta: {skill:"Writing", task:"Task 2", type:"Agree and Disagree", no:"01"},
+  topic: "Modern forms of communication",
+  qtype: "Agree & Disagree (To what extent do you agree or disagree?)",
+  question: [
+    "Modern forms of communication such as email and messaging have reduced the amount of time people spend seeing their friends. This has had a negative effect on their social lives.",
+    "To what extent do you agree or disagree?"
+  ],
+  keywords: "modern forms of communication ⇒ digital communication · online communication · messaging platforms  |  social lives ⇒ interaction among people · social relationships",
+  sample: {
+    intro: [
+      "One school of thought holds that modern forms of communication negatively affect social lives as people spend less time meeting others in person.",
+      "I disagree with this thinking, despite acknowledging the reasons behind it."
+    ],
+    body1: [
+      "On the one hand, it is understandable why some people agree that modern forms of communication negatively impact people's interaction.",
+      "The primary reason is the reduction in the quality of conversation.",
+      "Online communication lacks non-verbal cues such as eye contact, facial expressions, and body language, which makes it more difficult to express emotions and fully understand one another.",
+      "In addition to this, people might become less willing to socialize in person.",
+      "This is because sending a message is quicker and more convenient than arranging a meeting.",
+      "As a result, people can have fewer opportunities to share experiences and strengthen friendships."
+    ],
+    body2: [
+      "Despite the aforementioned drawbacks, I am convinced that using digital communication enhances interaction among people.",
+      "The main benefit is the ability to stay connected across long distances.",
+      "Platforms such as Messenger and Zalo allow for real-time conversations regardless of geographic location or time zone.",
+      "Therefore, families and friends are able to maintain close relationships even when they live in different continents.",
+      "Furthermore, it is easier for people to develop new relationships via modern forms of communication.",
+      "Through social media and online communities, individuals can connect with others who share the same hobbies or interests.",
+      "This helps expand their social networks and enjoy a more active social life."
+    ],
+    concl: [
+      "To summarize, while there are justifications for supporting the view that modern forms of communication negatively affect people's social lives, I would contend that they actually enhance people's interactions and should therefore be regarded as a positive trend."
+    ]
+  },
+  template: [
+    ["Introduction", [
+      {h:"Paraphrasing the topic (varied):", items:["One school of thought holds that ….","It is often argued that … = Many people argue that …"]},
+      {h:"Thesis statement:", items:["While acknowledging the reasons for this proposal, I would argue … (DISAGREE)","I disagree with this thinking, despite acknowledging the reasons behind it. (DISAGREE)","Despite some potential drawbacks, I agree with this view. (AGREE)","While I acknowledge that some people oppose this proposal due to several practical concerns, I agree with this thinking. (AGREE)"]}]],
+    ["Body 1 – phía đối lập (nếu em đồng ý với đề thì Body 1 nêu lý do phản đối)", [
+      {b:"Topic sentence:", t:["The argument that S + V is reasonable to some extent. (AGREE)","On the one hand, it is understandable why some people agree/disagree that + S + V. (AGREE/DISAGREE)","On the one hand, it is understandable why some people advocate/oppose the idea of N/V-ing. (AGREE/DISAGREE)","There are several reasons why some people are opposed to + N/V-ing. (DISAGREE)"]},
+      {b:"Point 1:", t:"The primary reason is that … / Firstly, … / The main drawback is (that) …", exp:1},
+      {b:"Point 2:", t:"Moreover, … / In addition to this, … / It is also noteworthy that …", exp:1}]],
+    ["Body 2 – quan điểm của em", [
+      {b:"Topic sentence:", t:["Despite the aforementioned benefits/drawbacks, I am convinced that …","However, I am convinced that …","On the other hand, there are a variety of reasons why I also believe …"]},
+      {b:"Point 1:", t:"The main one is … / The first reason is that … / Firstly, … / The main benefit is (that) …", exp:1},
+      {b:"Point 2:", t:"Furthermore, … / Secondly, … / Another reason is …", exp:1}]],
+    ["Conclusion", [
+      {t:"To summarize, while there are justifications for supporting …, I would contend that … (DISAGREE)"},
+      {t:"In conclusion, while there are justifications for advocating …, I would contend that … (DISAGREE)"},
+      {t:"In conclusion, while there are valid arguments against …, I would contend that … (AGREE)"},
+      {t:"In conclusion, although there are sound reasons to oppose …, I believe that … (AGREE)"}]]
+  ],
+  /* Dịch nghĩa bài mẫu (theo từng câu, cùng thứ tự với sample) */
+  vi: {
+    intro: ["Có quan điểm cho rằng các hình thức giao tiếp hiện đại ảnh hưởng tiêu cực đến đời sống xã hội vì mọi người dành ít thời gian gặp gỡ trực tiếp hơn.","Tôi không đồng ý với quan điểm này, dù hiểu những lý do đằng sau nó."],
+    body1: ["Một mặt, có thể hiểu vì sao một số người đồng ý rằng các hình thức giao tiếp hiện đại ảnh hưởng tiêu cực đến sự tương tác giữa mọi người.","Lý do chính là chất lượng cuộc trò chuyện bị giảm sút.","Giao tiếp trực tuyến thiếu các tín hiệu phi ngôn ngữ như giao tiếp bằng mắt, nét mặt và ngôn ngữ cơ thể, khiến việc bày tỏ cảm xúc và thấu hiểu nhau trọn vẹn trở nên khó khăn hơn.","Ngoài ra, mọi người có thể trở nên ít sẵn sàng gặp gỡ trực tiếp hơn.","Điều này là do nhắn tin nhanh và tiện hơn việc sắp xếp một buổi gặp mặt.","Do đó, mọi người có thể có ít cơ hội hơn để chia sẻ trải nghiệm và củng cố tình bạn."],
+    body2: ["Bất chấp những hạn chế nêu trên, tôi tin rằng việc sử dụng giao tiếp kỹ thuật số giúp tăng cường tương tác giữa mọi người.","Lợi ích chính là khả năng giữ liên lạc dù cách xa nhau.","Các nền tảng như Messenger và Zalo cho phép trò chuyện theo thời gian thực bất kể vị trí địa lý hay múi giờ.","Vì vậy, gia đình và bạn bè có thể duy trì mối quan hệ thân thiết ngay cả khi sống ở các châu lục khác nhau.","Hơn nữa, việc xây dựng các mối quan hệ mới cũng dễ dàng hơn thông qua các hình thức giao tiếp hiện đại.","Thông qua mạng xã hội và các cộng đồng trực tuyến, mỗi người có thể kết nối với những người cùng sở thích hoặc mối quan tâm.","Điều này giúp họ mở rộng các mối quan hệ xã hội và có đời sống xã hội năng động hơn."],
+    concl: ["Tóm lại, mặc dù có những lý do để ủng hộ quan điểm rằng các hình thức giao tiếp hiện đại ảnh hưởng tiêu cực đến đời sống xã hội, tôi cho rằng chúng thực sự tăng cường sự tương tác của mọi người và vì thế nên được xem là một xu hướng tích cực."]
+  },
+  vocab: [
+    ["affect","/əˈfekt/","v.","ảnh hưởng đến","Modern forms of communication can affect the quality of people's relationships."],
+    ["impact / have an impact on","/ˈɪmpækt/ · /hæv ən ˈɪmpækt ɒn/","v. / v. phr","tác động / có tác động đến","Spending too much time online can have a negative impact on people's social lives."],
+    ["facial expression","/ˈfeɪʃl ɪkˈspreʃn/","n.","nét mặt","Text messages do not show facial expressions, making communication less effective."],
+    ["express emotions","/ɪkˈspres ɪˈməʊʃnz/","v. phr","bày tỏ cảm xúc","Face-to-face conversations allow people to express their emotions more naturally."],
+    ["be willing to","/bi ˈwɪlɪŋ tuː/","v. phr","sẵn sàng làm gì","Many young people are no longer willing to meet their friends in person regularly."],
+    ["socialize","/ˈsəʊʃəlaɪz/","v.","giao lưu, gặp gỡ","People should spend more time socializing with friends instead of chatting online all day."],
+    ["arrange a meeting","/əˈreɪndʒ ə ˈmiːtɪŋ/","v. phr","sắp xếp một buổi gặp mặt","Instead of arranging a meeting, many people simply send a message."],
+    ["stay connected (with)","/steɪ kəˈnektɪd wɪð/","v. phr","giữ liên lạc (với)","Messaging apps help people stay connected with their loved ones despite the distance."],
+    ["platform","/ˈplætfɔːm/","n.","nền tảng","Messenger and Zalo are popular communication platforms."],
+    ["real-time conversation","/ˌrɪəl ˈtaɪm ˌkɒnvəˈseɪʃn/","n.","cuộc trò chuyện theo thời gian thực","Video calls allow users to have real-time conversations with family members overseas."],
+    ["geographic location","/ˌdʒiːəˈɡræfɪk ləʊˈkeɪʃn/","n.","vị trí địa lý","People can communicate regardless of their geographic location."],
+    ["online community","/ˌɒnlaɪn kəˈmjuːnəti/","n.","cộng đồng trực tuyến","Joining an online community allows people to make friends who share similar interests."],
+    ["expand one's social network","/ɪkˈspænd wʌnz ˈsəʊʃl ˈnetwɜːk/","v. phr","mở rộng các mối quan hệ xã hội","Social media enables users to expand their social networks by connecting with people worldwide."],
+    ["regardless of","/rɪˈɡɑːdləs əv/","prep.","bất kể","People can communicate regardless of distance or time zone."]
+  ],
+  /* Chức năng câu — dùng chung cho cả bài (màu nhất quán) */
+  fn: {
+    TS:{n:"Topic sentence",vi:"Câu chủ đề",d:"Câu mở đoạn, nêu ý bao quát hoặc lập trường của cả đoạn."},
+    MI:{n:"Main idea",vi:"Luận điểm",d:"Ý chính cụ thể hỗ trợ cho câu chủ đề. Hỏi: What is the main point?"},
+    EX:{n:"Explanation",vi:"Giải thích",d:"Giải thích luận điểm. Hỏi: Why? / How?"},
+    EXA:{n:"Example",vi:"Ví dụ",d:"Ví dụ minh họa cụ thể. Hỏi: Can the writer give a specific example?"},
+    RES:{n:"Result",vi:"Kết quả",d:"Hệ quả phát sinh. Hỏi: What happens as a consequence? / So what?"},
+    BG:{n:"Background",vi:"",d:""}, TH:{n:"Thesis statement",vi:"",d:""}, SUM:{n:"Summary",vi:"",d:""}, OP:{n:"Opinion",vi:"",d:""}
+  },
+  b1fn: ["TS","MI","EX","MI","EX","RES"],
+  ex1cards: [4,1,5,0,3,2],   /* thứ tự hiển thị thẻ = chỉ số câu trong body1 (đã xáo; Topic sentence cũng được xáo) */
+  ex2: [
+    ["Bất chấp những hạn chế nêu trên, tôi tin rằng việc sử dụng giao tiếp kỹ thuật số giúp tăng cường tương tác giữa mọi người. Lợi ích chính là khả năng giữ liên lạc dù cách xa nhau.", [0,1], "stay connected"],
+    ["Các nền tảng như Messenger và Zalo cho phép trò chuyện theo thời gian thực bất kể vị trí địa lý hay múi giờ.", [2], "platform · real-time conversation · geographic location · regardless of"],
+    ["Vì vậy, gia đình và bạn bè có thể duy trì mối quan hệ thân thiết ngay cả khi sống ở các châu lục khác nhau.", [3], ""],
+    ["Hơn nữa, việc xây dựng các mối quan hệ mới cũng dễ dàng hơn thông qua các hình thức giao tiếp hiện đại.", [4], ""],
+    ["Thông qua mạng xã hội và các cộng đồng trực tuyến, mỗi người có thể kết nối với những người cùng sở thích hoặc mối quan tâm.", [5], "online community"],
+    ["Điều này giúp họ mở rộng các mối quan hệ xã hội và có đời sống xã hội năng động hơn.", [6], "expand one's social network"]
+  ],
+  ex3: [
+    ["TS","Câu chủ đề: mở đoạn bằng \"Despite the aforementioned drawbacks\", chuyển sang quan điểm của người viết, đối lập với Body 1."],
+    ["MI","Luận điểm thứ nhất (Point 1): lợi ích chính là giữ liên lạc dù ở xa."],
+    ["EX","Giải thích bằng ví dụ về nền tảng (Messenger, Zalo): trò chuyện thời gian thực bất kể vị trí, múi giờ."],
+    ["RES","Hệ quả (\"Therefore\"): gia đình, bạn bè giữ được quan hệ thân thiết dù ở xa."],
+    ["MI","Luận điểm thứ hai (Point 2), mở bằng \"Furthermore\": dễ kết nối các mối quan hệ mới."],
+    ["EX","Giải thích bằng cách nào: mạng xã hội, cộng đồng trực tuyến giúp gặp người cùng sở thích."],
+    ["RES","Kết quả (\"This helps\"): mở rộng mạng lưới quan hệ, đời sống xã hội năng động hơn."]
+  ],
+  trace: [
+    ["intro",null,"Introduction"],
+    ["body1",null,"Body paragraph 1"],
+    ["body2",null,"Body paragraph 2"],
+    ["concl",null,"Conclusion"]
+  ],
+  gaps: [
+    "Online communication lacks non-verbal cues such as eye contact, {{facial}} expressions, and body language, which makes it more difficult to {{express}} emotions and fully understand one another.",
+    "In addition to this, people might become less {{willing}} to {{socialize}} in person.",
+    "This is because sending a message is quicker and more convenient than {{arranging}} a meeting.",
+    "The main benefit is the ability to {{stay}} connected across long distances.",
+    "Platforms such as Messenger and Zalo allow for {{real-time}} conversations {{regardless}} of geographic location or time zone.",
+    "This helps {{expand}} their social networks and enjoy a more active social life."
+  ],
+  /* Level 3 – dàn ý cả bài. "→" = dẫn đến; "/" = lựa chọn */
+  outline: [
+    {key:"intro", label:"INTRODUCTION", color:"#14325C", items:[
+      ["BG","one school of thought: modern communication → negatively affects social lives → less time meeting in person"],
+      ["TH","I disagree → although I understand the reasons behind it"]]},
+    {key:"body1", label:"BODY PARAGRAPH 1", color:"#1B7BB5", items:[
+      ["TS","understandable why some people agree → modern communication negatively impacts interaction"],
+      ["MI","reduction in quality of conversation"],
+      ["EX","online: lacks non-verbal cues (eye contact, facial expressions, body language) → harder to express emotions / understand each other"],
+      ["MI","people less willing to socialize in person"],
+      ["EX","sending a message quicker, more convenient than arranging a meeting"],
+      ["RES","fewer opportunities to share experiences → strengthen friendships"]]},
+    {key:"body2", label:"BODY PARAGRAPH 2", color:"#0B7A6A", items:[
+      ["TS","despite drawbacks → digital communication enhances interaction"],
+      ["MI","stay connected across long distances"],
+      ["EX","platforms (Messenger, Zalo) → real-time conversations regardless of location / time zone"],
+      ["RES","families & friends → maintain close relationships (different continents)"],
+      ["MI","easier to develop new relationships"],
+      ["EX","social media, online communities → connect with people sharing hobbies / interests"],
+      ["RES","expand social networks → more active social life"]]},
+    {key:"concl", label:"CONCLUSION", color:"#B85A0B", items:[
+      ["SUM","justifications for the view that modern communication harms social lives"],
+      ["OP","actually enhance interactions → a positive trend"]]}
+  ]
+};
+
+/* ================= helpers ================= */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S = W.sample;
+const CLS = {TS:'ts',MI:'mi',EX:'ex',EXA:'exa',RES:'res',BG:'n',TH:'n',SUM:'n',OP:'n'};
+const tag = f=>`<span class="tag ${CLS[f]}">${W.fn[f].n}</span>`;
+const PAGE_ID=('writing-'+W.meta.task+'-'+W.meta.type+'-topic'+W.meta.no).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const store = {get(k){try{return localStorage.getItem(PAGE_ID+':'+k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(PAGE_ID+':'+k,v)}catch(e){}}};
+const done = new Set(); const TOTAL = 5;
+function markDone(k){
+  done.add(k); $$(`#nav a[data-k="${k}"]`).forEach(a=>a.classList.add('done'));
+  $('#progTxt').textContent=`Đã hoàn thành ${done.size}/${TOTAL} phần`; $('#progBar').style.width=(done.size/TOTAL*100)+'%';
+}
+const words = t=>(t.trim().match(/\S+/g)||[]).length;
+
+/* ================= header / part 1 ================= */
+$('.hero h1').innerHTML = 'Writing '+esc(W.meta.task)+'<span class="ht">'+esc(W.meta.type)+'</span>';
+$('#heroLead').innerHTML = `<b style="color:var(--navy)">Topic ${esc(W.meta.no)}</b> · ${esc(W.topic)}`;
+$('#question').innerHTML = W.question.map(p=>`<p>${esc(p)}</p>`).join('');
+$('#kw').textContent = W.keywords;
+$('#tmpl').innerHTML = W.template.map(([h,l])=>`<h5>${esc(h)}</h5>`+l.map(x=>{
+  if(x.h) return `<p class="th"><b>${esc(x.h)}</b></p><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+  return `<ul><li>${x.b?`<b>${esc(x.b)}</b> `:''}${esc(x.t)}${x.exp?'<span class="exp">→ Expanding: reasons / effects / examples / comparisons.</span>':''}</li></ul>`;
+}).join('')).join('');
+$('#vocab').innerHTML = W.vocab.map((v,i)=>`<div class="vc"><div class="vh"><b>${esc(v[0])}</b><span class="pos">${esc(v[2])}</span><span class="no">${i+1}</span></div><div class="ph">${esc(v[1])}</div><div class="vm">${esc(v[3])}</div><div class="ve">${esc(v[4])}</div></div>`).join('');
+const parasDef=[["INTRODUCTION",S.intro,"#14325C","intro"],["BODY PARAGRAPH 1",S.body1,"#1B7BB5","body1"],["BODY PARAGRAPH 2",S.body2,"#0B7A6A","body2"],["CONCLUSION",S.concl,"#B85A0B","concl"]];
+$('#paras').innerHTML = parasDef.map(([h,a,c,k])=>`<div class="para" style="border-left-color:${c}"><h4 style="color:${c}">${h}</h4><p>${a.map((x,i)=>`<span class="sx" tabindex="0" role="button">${esc(x)}<span class="sv">${esc(W.vi[k][i])}</span></span>`).join(' ')}</p></div>`).join('');
+$('#paras').addEventListener('click',e=>{const x=e.target.closest('.sx'); if(x) x.classList.toggle('open');});
+$('#paras').addEventListener('keydown',e=>{const x=e.target.closest('.sx'); if(x&&(e.key==='Enter'||e.key===' ')){e.preventDefault();x.classList.toggle('open');}});
+$('#viToggle').onclick=function(){const on=$('#paras').classList.toggle('tr-on'); this.textContent=on?'Ẩn dịch nghĩa':'Hiện dịch nghĩa'; this.setAttribute('aria-pressed',on);};
+$('#overall').addEventListener('input',()=>{ if($('#overall').value.trim().length>15) markDone('sample'); });
+
+/* ================= Exercise 1 — drag & drop ================= */
+(function(){
+  const B=S.body1, cards=W.ex1cards, L='ABCDE';
+  const N=cards.length; let slots=Array(N).fill(null), checked=false, drag=null, suppress=false;
+  const grip='<span class="grip" aria-hidden="true"><svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></span>';
+  const cardHTML=(c,from)=>`<div class="dcard" tabindex="0" role="button" data-c="${c}" data-from="${from}" aria-label="Câu ${c+1}">${grip}<span>${esc(B[cards[c]])}</span></div>`;
+  function render(){
+    $('#ex1slots').innerHTML = slots.map((c,i)=>{
+      let cls='box'; if(c!==null){cls+=' filled'; if(checked) cls+= cards[c]===i?' good':' bad';}
+      return `<div class="slot"><div class="n">${i+1}</div><div class="${cls}" data-slot="${i}">${c===null?'<span class="ph2">Thả câu vào đây</span>':cardHTML(c,'s'+i)}</div></div>`;
+    }).join('');
+    const rest=cards.map((_,c)=>c).filter(c=>!slots.includes(c));
+    $('#ex1pool').innerHTML = rest.length? rest.map(c=>cardHTML(c,'p')).join('') : '<div class="empty">Đã xếp hết các câu. Bấm Check để kiểm tra.</div>';
+  }
+  function changed(){checked=false;$('#ex1msg').textContent='';$('#ex1msg').className='msg';}
+  function place(c,from,to){ // to: slot index or null (pool)
+    if(to===null){ if(from.startsWith('s')) slots[+from.slice(1)]=null; }
+    else{
+      if(from==='p'){ slots[to]=c; }
+      else{ const j=+from.slice(1); if(j!==to){ slots[j]=slots[to]; slots[to]=c; } }
+    }
+    changed(); render();
+  }
+  /* pointer drag */
+  document.addEventListener('pointerdown',e=>{
+    const el=e.target.closest('#ex1 .dcard'); if(!el) return;
+    if(e.pointerType==='touch' && !e.target.closest('.grip')) return; // chạm vào thân thẻ = cuộn trang / bấm
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    const r=el.getBoundingClientRect();
+    drag={el,c:+el.dataset.c,from:el.dataset.from,sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,w:r.width,started:false,ghost:null,id:e.pointerId};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    if(!drag.started){
+      if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<7) return;
+      drag.started=true; const g=drag.el.cloneNode(true); g.classList.add('ghost'); g.style.width=drag.w+'px'; document.body.appendChild(g); drag.ghost=g; drag.el.classList.add('dragging');
+    }
+    e.preventDefault();
+    drag.ghost.style.left=(e.clientX-drag.ox)+'px'; drag.ghost.style.top=(e.clientY-drag.oy)+'px';
+    const t=document.elementFromPoint(e.clientX,e.clientY); const b=t&&t.closest('#ex1 .box');
+    $$('#ex1 .box.over').forEach(x=>x.classList.remove('over')); if(b) b.classList.add('over');
+    if(e.clientY<90) window.scrollBy(0,-12); else if(e.clientY>innerHeight-90) window.scrollBy(0,12);
+  },{passive:false});
+  function end(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    const d=drag; drag=null;
+    if(!d.started) return;
+    d.ghost.remove(); $$('#ex1 .box.over').forEach(x=>x.classList.remove('over'));
+    suppress=true; setTimeout(()=>suppress=false,60);
+    const t=document.elementFromPoint(e.clientX,e.clientY); const b=t&&t.closest('#ex1 .box');
+    place(d.c,d.from,b?+b.dataset.slot:null);
+  }
+  document.addEventListener('pointerup',end); document.addEventListener('pointercancel',e=>{ if(drag&&drag.started){drag.ghost.remove();drag.el.classList.remove('dragging');} drag=null; });
+  /* tap / keyboard */
+  $('#ex1').addEventListener('click',e=>{
+    const el=e.target.closest('.dcard'); if(!el||suppress) return;
+    const c=+el.dataset.c, from=el.dataset.from;
+    if(from==='p'){ const i=slots.indexOf(null); if(i>=0) place(c,'p',i); } else place(c,from,null);
+  });
+  $('#ex1').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('dcard')){e.preventDefault();e.target.click();} });
+  function showKey(){
+    $('#ex1key').style.display='block';
+    $('#ex1keytext').innerHTML=B.map((s,i)=>`<p>${tag(W.b1fn[i])} ${esc(s)}</p>`).join('');
+  }
+  $('#ex1check').onclick=()=>{
+    const m=$('#ex1msg'); const placed=slots.filter(c=>c!==null).length;
+    if(placed===0){m.className='msg bad';m.textContent='Em chưa xếp câu nào. Kéo một câu vào ô số 1 để bắt đầu.';return;}
+    checked=true; render();
+    const n=slots.filter((c,i)=>c!==null&&cards[c]===i).length;
+    if(n===N){m.className='msg ok';m.textContent=`Chính xác! ${N}/${N} — đoạn văn mạch lạc.`;markDone('ex1');}
+    else{m.className='msg bad';m.textContent=`Đúng ${n}/${placed} câu đã xếp`+(placed<N?` (còn ${N-placed} câu chưa xếp)`:'')+'. Gợi ý: để ý từ nối (This is because / As a result / Furthermore / Consequently) câu nào bao quát cả đoạn (topic sentence) và câu nào mở một luận điểm mới.';}
+    if(placed===N) showKey();
+  };
+  $('#ex1reset').onclick=()=>{slots=Array(N).fill(null);changed();render();};
+  $('#ex1show').onclick=()=>{
+    slots=cards.map((_,c)=>c).sort((a,b)=>cards[a]-cards[b]); checked=true; render(); showKey();
+    const m=$('#ex1msg'); m.className='msg'; m.textContent='Đây là thứ tự của bài mẫu.';
+  };
+  render();
+})();
+
+/* ================= Exercise 2 ================= */
+(function(){
+  const B=S.body2, box=$('#ex2list'), seen=new Set();
+  box.innerHTML=W.ex2.map((it,i)=>`
+    <div class="tr">
+      <div class="vi"><i>${i+1}</i><span>${esc(it[0])}</span></div>
+      <textarea rows="2" data-save="ex2_${i}" placeholder="Your translation…" aria-label="Translation ${i+1}"></textarea>
+      <div class="acts">
+        <button class="btn sm" data-chk="${i}">Check</button>
+        ${it[2]?`<button class="btn sm ghost" data-h="${i}">Gợi ý từ vựng</button><span class="hint" id="h${i}" style="display:none">${esc(it[2])}</span>`:''}
+      </div>
+      <div class="reveal" id="sm${i}"><small>SAMPLE ANSWER</small>${esc(it[1].map(k=>B[k]).join(' '))}</div>
+    </div>`).join('');
+  function toggle(i,force){
+    const s=$('#sm'+i), b=$(`[data-chk="${i}"]`);
+    const open = force===undefined ? !s.classList.contains('show') : force;
+    s.classList.toggle('show',open); b.textContent=open?'Ẩn đáp án':'Check';
+    if(open){seen.add(i); if(seen.size===W.ex2.length) markDone('ex2');}
+  }
+  box.addEventListener('click',e=>{
+    const c=e.target.closest('[data-chk]'); if(c) return toggle(+c.dataset.chk);
+    const h=e.target.closest('[data-h]'); if(h){const s=$('#h'+h.dataset.h); s.style.display=s.style.display==='none'?'inline':'none';}
+  });
+  $('#ex2all').onclick=()=>W.ex2.forEach((_,i)=>toggle(i,true));
+})();
+
+/* ================= Exercise 3 ================= */
+(function(){
+  const B=S.body2, order=['TS','MI','EX','EXA','RES'];
+  let ans=W.ex3.map(()=>null), sel=null, checked=false;
+  $('#legend').innerHTML=order.map(f=>`<div>${tag(f)}<b>${W.fn[f].vi}</b></div>`).join('');
+  $('#legendMore').innerHTML=order.map(f=>`<p>${tag(f)} ${esc(W.fn[f].d)}</p>`).join('')+
+    '<div class="note"><b>Ghi nhớ</b>Một đoạn không bắt buộc có đủ mọi chức năng. Có thể có nhiều câu giải thích hoặc không có câu ví dụ riêng. Hãy phân loại theo chức năng thực tế của câu trong ngữ cảnh.</div>'+
+    '<div class="note blue"><b>Phân biệt Explanation và Result</b>Explanation trả lời "Why?" / "How?" — vì sao hoặc bằng cách nào luận điểm đúng. Result trả lời "What happens as a consequence?" — hệ quả phát sinh.</div>';
+  function render(){
+    $('#p3').innerHTML=B.map((s,i)=>{
+      let c='sn'; if(ans[i]) c+=' f-'+CLS[ans[i]]; if(i===sel) c+=' sel'; if(checked&&ans[i]&&ans[i]!==W.ex3[i][0]) c+=' bad';
+      return `<span class="${c}" data-i="${i}" tabindex="0" role="button"><sup>${i+1}</sup>${esc(s)}</span> `;
+    }).join('');
+    const p=$('#panel');
+    if(sel===null){ p.innerHTML='<div class="pt" style="color:var(--muted)">Bấm vào một câu để chọn chức năng.</div>'; }
+    else{
+      p.innerHTML=`<div class="pt"><b>Câu ${sel+1}</b> — chọn chức năng của câu này:</div><div class="opts">${order.map(f=>`<button class="opt ${CLS[f]}${ans[sel]===f?' on':''}" data-f="${f}"><b>${W.fn[f].n}</b><span>${W.fn[f].vi}</span></button>`).join('')}</div>`;
+    }
+  }
+  function invalidate(){checked=false;$('#ex3msg').textContent='';$('#fb').innerHTML='';}
+  $('#p3').addEventListener('click',e=>{const s=e.target.closest('.sn'); if(!s) return; sel=+s.dataset.i; render();});
+  $('#p3').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){const s=e.target.closest('.sn'); if(s){e.preventDefault(); sel=+s.dataset.i; render();}}});
+  $('#panel').addEventListener('click',e=>{const o=e.target.closest('.opt'); if(!o) return; ans[sel]=o.dataset.f; invalidate(); render();});
+  $('#ex3check').onclick=()=>{
+    const m=$('#ex3msg'); const got=ans.filter(a=>a).length;
+    if(!got){m.className='msg bad';m.textContent='Em chưa chọn chức năng cho câu nào.';return;}
+    checked=true; render();
+    const n=ans.filter((a,i)=>a===W.ex3[i][0]).length;
+    if(n===ans.length){m.className='msg ok';m.textContent=`Chính xác ${n}/${ans.length}!`;markDone('ex3');}
+    else{m.className='msg bad';m.textContent=`Đúng ${n}/${got} câu đã chọn`+(got<ans.length?` (còn ${ans.length-got} câu chưa chọn)`:'')+'. Xem giải thích bên dưới.';}
+    $('#fb').innerHTML=W.ex3.map((k,i)=>{
+      if(!ans[i]) return `<div class="na"><b>Câu ${i+1}:</b> chưa chọn.</div>`;
+      const ok=ans[i]===k[0];
+      return `<div class="${ok?'ok':'bad'}"><b>Câu ${i+1}:</b> ${ok?'✓ ':'✗ Đáp án '}${tag(k[0])} — ${esc(k[1])}</div>`;
+    }).join('');
+  };
+  $('#ex3reset').onclick=()=>{ans=W.ex3.map(()=>null);sel=null;invalidate();render();};
+  render();
+})();
+
+/* ================= Exercise 4 ================= */
+const ex4 = {l1:false,l2:false,l3:false}; function ex4check(){ if(ex4.l1&&ex4.l2&&ex4.l3) markDone('ex4'); }
+/* Level 1 — trace */
+(function(){
+  const host=$('#traces'); let finished=0;
+  W.trace.forEach(([para,idx,label],n)=>{
+    const text = idx===null ? S[para].join(' ') : S[para][idx];
+    const wrap=document.createElement('div');
+    wrap.innerHTML=`<div class="goal" style="margin:12px 0 0"><b>${esc(label)}</b></div>
+      <div class="trace"><div class="ghost-t"></div><textarea maxlength="${text.length}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Trace sentence ${n+1}"></textarea></div>
+      <div class="tmeta"><span class="st"></span><button class="btn ghost sm">Làm lại</button></div>`;
+    host.appendChild(wrap);
+    const box=$('.trace',wrap), ghost=$('.ghost-t',wrap), ta=$('textarea',wrap), st=$('.st',wrap); let ok=false;
+    function render(){
+      let v=ta.value.replace(/[\u2018\u2019]/g,"'").replace(/\n/g,''); if(v!==ta.value) ta.value=v;
+      let html='',bad=0;
+      for(let i=0;i<text.length;i++){
+        const c=text[i]; let cls='';
+        if(i<v.length){ if(v[i]===c) cls='ok'; else {cls='bad';bad++;} } else if(i===v.length) cls='cur';
+        html+=`<span class="${cls}">${esc(c)}</span>`;
+      }
+      if(v.length>=text.length) html+='<span class="cur"> </span>';
+      ghost.innerHTML=html;
+      const full=v===text; box.classList.toggle('done',full);
+      st.textContent=full?'✓ Hoàn thành':`${v.length} / ${text.length} ký tự`+(bad?` · ${bad} lỗi`:'');
+      if(full&&!ok){ok=true;finished++; if(finished===W.trace.length){ex4.l1=true;ex4check();}}
+    }
+    ta.addEventListener('input',render);
+    $('button',wrap).onclick=()=>{ta.value='';if(ok){ok=false;finished--;ex4.l1=false;}render();ta.focus();};
+    render();
+  });
+})();
+/* Level 2 — underline gaps */
+(function(){
+  const host=$('#gaps'); const keys=[];
+  host.innerHTML=W.gaps.map((s,i)=>{
+    const html=esc(s).replace(/\{\{([^}]+)\}\}/g,(m,a)=>{
+      const k=keys.length; keys.push(a.split('|').map(x=>x.trim().toLowerCase()));
+      const w=Math.max(...a.split('|').map(x=>x.length))+3;
+      return `<input type="text" class="gap" data-k="${k}" data-save="gap_${k}" style="width:${w}ch" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="gap ${k+1}">`;
+    });
+    return `<div class="g"><b class="n">${i+1}.</b>${html}</div>`;
+  }).join('');
+  function clearMarks(){ $$('.gap',host).forEach(g=>{g.classList.remove('good','wrong'); const n=g.nextElementSibling; if(n&&n.classList.contains('corr')) n.remove();}); }
+  host.addEventListener('input',e=>{ if(e.target.classList.contains('gap')) e.target.classList.remove('good','wrong'); });
+  $('#l2check').onclick=()=>{
+    clearMarks(); let n=0,empty=0;
+    $$('.gap',host).forEach(g=>{
+      const v=g.value.trim().toLowerCase(), k=keys[+g.dataset.k]; if(!v) empty++;
+      if(k.includes(v)){g.classList.add('good');n++;}
+      else if(v){g.classList.add('wrong'); const s=document.createElement('span'); s.className='corr'; s.textContent='→ '+k[0]; g.after(s);}
+    });
+    const m=$('#l2msg');
+    if(n===keys.length){m.className='msg ok';m.textContent=`Chính xác ${n}/${keys.length}!`;ex4.l2=true;ex4check();}
+    else{m.className='msg bad';m.textContent=`Đúng ${n}/${keys.length}`+(empty?` (còn ${empty} ô trống)`:'')+'. Sửa các chỗ màu đỏ rồi Check lại.';}
+  };
+  $('#l2reset').onclick=()=>{clearMarks();$$('.gap',host).forEach(g=>{g.value='';store.set('gap_'+g.dataset.k,'');});$('#l2msg').textContent='';};
+})();
+/* Level 3 — whole essay */
+(function(){
+  const host=$('#l3blocks');
+  host.innerHTML=W.outline.map((p,i)=>`
+    <div class="l3b" style="border-left-color:${p.color}">
+      <h4 style="color:${p.color}">${p.label}</h4>
+      <ul class="outline">${p.items.map(([f,t])=>`<li><span class="k">${tag(f)}</span><span>${esc(t).replace(/→/g,'<span class="arrow">→</span>')}</span></li>`).join('')}</ul>
+      <textarea id="l3_${p.key}" data-save="l3_${p.key}" rows="4" placeholder="Write the ${p.label.toLowerCase()} here…" aria-label="${p.label}"></textarea>
+      <div class="wc" id="wc_${p.key}">0 words</div>
+      <div class="btns" style="margin-top:6px"><button class="btn sm ghost" data-show="${p.key}">Xem đoạn mẫu</button></div>
+      <div class="reveal" id="rv_${p.key}"><small>SAMPLE</small>${esc(S[p.key].join(' '))}</div>
+    </div>`).join('');
+  const upd=()=>{
+    let all=true;
+    W.outline.forEach(p=>{const n=words($('#l3_'+p.key).value); $('#wc_'+p.key).textContent=n+' words'; if(n<12) all=false;});
+    if(all){ex4.l3=true;ex4check();}
+  };
+  host.addEventListener('input',upd);
+  host.addEventListener('click',e=>{
+    const b=e.target.closest('[data-show]'); if(!b) return;
+    const r=$('#rv_'+b.dataset.show); const open=r.classList.toggle('show'); b.textContent=open?'Ẩn đoạn mẫu':'Xem đoạn mẫu';
+  });
+  $('#l3copy').onclick=async function(){
+    const t=W.outline.map(p=>$('#l3_'+p.key).value.trim()).filter(Boolean).join('\n\n'); const old=this.textContent;
+    try{await navigator.clipboard.writeText(t);}catch(e){}
+    this.textContent='Đã copy ✓'; setTimeout(()=>this.textContent=old,1500);
+  };
+  window._l3upd=upd; upd();
+})();
+
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=$('#'+b.dataset.copy), old=b.textContent;
+  try{await navigator.clipboard.writeText(t.value);}catch(e){t.select();document.execCommand('copy');}
+  b.textContent='Đã copy ✓'; setTimeout(()=>b.textContent=old,1500);
+}));
+
+/* ================= autosave ================= */
+$$('[data-save]').forEach(el=>{
+  const v=store.get(el.dataset.save); if(v!==null&&v!=='') el.value=v;
+  el.addEventListener('input',()=>store.set(el.dataset.save,el.value));
+});
+window._l3upd(); $('#overall').dispatchEvent(new Event('input'));
+
+/* ================= nav highlight (không dùng scrollIntoView để tránh giật) ================= */
+(function(){
+  const nav=$('#nav'), links=$$('#nav a'), secs=links.map(a=>$(a.getAttribute('href')));
+  let cur=null, tick=false;
+  function update(){
+    tick=false; let k=links[0].dataset.k;
+    secs.forEach((sec,i)=>{ if(sec && sec.getBoundingClientRect().top<=140) k=links[i].dataset.k; });
+    if(k===cur) return; cur=k;
+    links.forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+    const a=links.find(x=>x.dataset.k===k);
+    nav.scrollLeft = a.offsetLeft - (nav.clientWidth-a.offsetWidth)/2;
+  }
+  addEventListener('scroll',()=>{ if(!tick){tick=true;requestAnimationFrame(update);} },{passive:true});
+  addEventListener('resize',update); update();
+})();
+</script>
+<script src="../../home-button.js"></script>
+</body>
+</html>
