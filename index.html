@@ -176,6 +176,16 @@
   .group .progress { font-size:14px; color:var(--muted); }
   .ghost { cursor:pointer; }
 
+  /* Level: cột sóng 1-3 vạch */
+  .lv { display:inline-flex; align-items:center; gap:6px; margin-left:auto; font-size:13px; font-weight:600; color:var(--navy); white-space:nowrap; }
+  .bars { display:inline-flex; align-items:flex-end; gap:2px; height:14px; }
+  .bars i { width:4px; border-radius:2px; background:#cfdcec; }
+  .bars i:nth-child(1) { height:6px; } .bars i:nth-child(2) { height:10px; } .bars i:nth-child(3) { height:14px; }
+  .bars i.on { background:var(--skill-bright); }
+  .lvhead { grid-column:1 / -1; margin:14px 2px 0; }
+  .lvhead:first-child { margin-top:4px; }
+  .lvhead .bars { zoom:1.5; }
+
   /* Trạng thái trống */
   .empty { display:grid; justify-items:center; text-align:center; gap:6px; padding:44px 20px; margin-top:20px; background:#fff; border:2px dashed var(--line); border-radius:var(--r-lg); }
   .empty svg.art { width:150px; height:auto; margin-bottom:6px; }
@@ -306,7 +316,9 @@
    skill: "Listening" hoặc "Reading"
    part : số Part (Listening) hoặc số Passage (Reading)
    type : các dạng bài, cách nhau bằng " · " (dùng cho bộ lọc Dạng bài)
-   file : đúng y tên file đã tải lên (kèm tên thư mục nếu có)          */
+   file : đúng y tên file đã tải lên (kèm tên thư mục nếu có)
+   Level tự tính theo quy tắc levelOf ngay dưới danh sách này. Muốn xếp riêng một bài
+   sang level khác thì thêm vào bài đó, ví dụ: "level": 2                */
 const lessons = [
   {"skill": "Listening", "cam": 12, "test": 1, "part": 1, "topic": "Family excursions", "type": "Note completion", "file": "Cam 12 - Test 1 - Listening Part 1 v1.3.html"},
   {"skill": "Listening", "cam": 12, "test": 1, "part": 2, "topic": "Talk to new kitchen assistants", "type": "Multiple choice · Choose TWO · Matching", "file": "Cam 12 - Test 1 - Listening Part 2 v1.3.html"},
@@ -376,6 +388,19 @@ const lessons = [
   {"skill": "Reading", "cam": 17, "test": 3, "part": 2, "topic": "Palm oil", "type": "Matching information · Choose TWO · Sentence completion", "file": "Reading - Cambridge 17 - Test 3 - Passage 2_v1.1.html"},
   {"skill": "Reading", "cam": 17, "test": 4, "part": 1, "topic": "Bats to the rescue", "type": "True/False/Not Given · Table completion", "file": "Reading - Cambridge 17 - Test 4 - Passage 1_v1.1.html"},
 ];
+
+/* ===== CHIA LEVEL =====
+   Level 1: Cam 12-14 (Listening Part 1-2, Reading Passage 1)
+   Level 2: Cam 15-16 (tất cả)
+   Level 3: Cam 17-18 (tất cả)
+   Bài ngoài quy tắc (ví dụ Cam 12-14 Part 3-4) thì chưa có level, trừ khi ghi "level" riêng. */
+function levelOf(l) {
+  if (l.level) return l.level;
+  if (l.cam >= 12 && l.cam <= 14) return l.part <= (l.skill === "Listening" ? 2 : 1) ? 1 : null;
+  if (l.cam === 15 || l.cam === 16) return 2;
+  if (l.cam === 17 || l.cam === 18) return 3;
+  return null;
+}
 
 /* ===== HƯỚNG DẪN LÀM BÀI (Strategy) =====
    match: các dạng bài trong "type" ở trên mà nút "Luyện tập dạng này" sẽ lọc ra.
@@ -455,7 +480,7 @@ const SKILLS = {
   writing2:  { name: "Writing Task 2", icon: "i-pen", task: 2, intro: "Đọc bài mẫu, làm 4 bài tập rồi tự viết lại.", tabs: [] },
 };
 const PER_PAGE = 12;
-let state = { skill: "listening", tab: "exam", q: "", cam: null, part: null, types: [], page: 1 };
+let state = { skill: "listening", tab: "exam", q: "", level: null, cam: null, part: null, types: [], page: 1 };
 
 const panel = document.getElementById("panel");
 const icon = id => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -483,13 +508,13 @@ function setMenu(open) { wdd.classList.toggle("open", open); wbtn.setAttribute("
 wbtn.onclick = e => { e.stopPropagation(); setMenu(!wdd.classList.contains("open")); };
 wdd.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
   setMenu(false);
-  if (b.dataset.go !== state.skill) go(b.dataset.go, "exam", { q: "", cam: null, part: null, types: [] });
+  if (b.dataset.go !== state.skill) go(b.dataset.go, "exam", { q: "", level: null, cam: null, part: null, types: [] });
   document.getElementById("panel").scrollIntoView({ block: "start" });
 });
 document.addEventListener("click", e => { if (!wdd.contains(e.target)) setMenu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 document.querySelectorAll(".skill:not([data-menu])").forEach(b => b.onclick = () => {
-  if (b.dataset.skill !== state.skill) go(b.dataset.skill, "exam", { q: "", cam: null, part: null, types: [] });
+  if (b.dataset.skill !== state.skill) go(b.dataset.skill, "exam", { q: "", level: null, cam: null, part: null, types: [] });
   document.getElementById("panel").scrollIntoView({ block: "start" });
 });
 
@@ -518,28 +543,36 @@ function render() {
 function pool() { return lessons.filter(l => l.skill === SKILLS[state.skill].name); }
 function filtered() {
   const unit = SKILLS[state.skill].unit.toLowerCase();
-  const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = state.q.toLowerCase().replace(/level\s+(?=\d)/g, "level").split(/\s+/).filter(Boolean);
   return pool().filter(l => {
+    if (state.level && levelOf(l) !== state.level) return false;
     if (state.cam && l.cam !== state.cam) return false;
     if (state.part && l.part !== state.part) return false;
     if (state.types.length && !state.types.some(t => typesOf(l).includes(t))) return false;
-    const text = ` cambridge cam ${l.cam} c${l.cam} c${l.cam}t${l.test} test ${l.test} ${unit} ${l.part} ${l.topic} ${l.type} `.toLowerCase();
+    const text = ` cambridge cam ${l.cam} c${l.cam} c${l.cam}t${l.test} test ${l.test} ${unit} ${l.part} ${l.topic} ${l.type} level${levelOf(l) || ""} `.toLowerCase();
     return words.every(w => text.includes(/^\d+$/.test(w) ? ` ${w} ` : w));
-  }).sort((a, b) => a.cam - b.cam || a.test - b.test || a.part - b.part);
+  }).sort((a, b) => (levelOf(a) || 99) - (levelOf(b) || 99) || a.cam - b.cam || a.test - b.test || a.part - b.part);
 }
 function chips(name, values, isOn, label) {
   return values.map(v => `<button class="chip" data-f="${name}" data-v="${esc(v)}" aria-pressed="${isOn(v)}">${esc(label ? label(v) : v)}</button>`).join("");
 }
+const lvBars = n => `<span class="bars" aria-hidden="true">${[1, 2, 3].map(i => `<i${i <= n ? ' class="on"' : ""}></i>`).join("")}</span>`;
+function levelHead(lv, all) {
+  const items = all.filter(l => levelOf(l) === lv);
+  const nDone = items.filter(l => done[l.file]).length;
+  return `<div class="group lvhead"><h3>${lv ? lvBars(lv) + "Level " + lv : "Chưa xếp level"}</h3><span class="progress">Đã làm ${nDone}/${items.length} bài</span></div>`;
+}
 function examHTML(S) {
   const all = pool();
-  const cams = [...new Set(all.map(l => l.cam))].sort((a, b) => a - b);
+  const levels = [...new Set(all.map(levelOf).filter(Boolean))].sort((a, b) => a - b);
+  const cams = [...new Set(all.filter(l => !state.level || levelOf(l) === state.level).map(l => l.cam))].sort((a, b) => a - b);
   const parts = [...new Set(all.map(l => l.part))].sort((a, b) => a - b);
   const types = [...new Set(all.flatMap(typesOf))].sort();
   const list = filtered();
   const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
   state.page = Math.min(state.page, pages);
   const nDone = all.filter(l => done[l.file]).length;
-  const any = state.q || state.cam || state.part || state.types.length;
+  const any = state.q || state.level || state.cam || state.part || state.types.length;
 
   let h = `<div class="steps">
     <div><b>1</b><strong>Trước khi làm</strong><span>Học từ vựng thật kỹ và ôn lại bằng trò chơi.</span></div>
@@ -548,6 +581,7 @@ function examHTML(S) {
   </div>
   <div class="filters">
     <label class="search"><span class="sr">Tìm bài</span>${icon("i-search")}<input id="q" type="search" value="${esc(state.q)}" placeholder="Tìm tên bài, ví dụ: C17T1 hoặc Tasmania"></label>
+    <div class="frow"><span>Level</span>${chips("level", levels, v => state.level === v, v => "Level " + v)}</div>
     <div class="frow"><span>Cuốn</span>${chips("cam", cams, v => state.cam === v, v => "C" + v)}</div>
     <div class="frow"><span>${S.unit}</span>${chips("part", parts, v => state.part === v, v => S.unit + " " + v)}</div>
     <div class="frow"><span>Dạng bài</span>${chips("type", types, v => state.types.includes(v))}</div>
@@ -559,16 +593,21 @@ function examHTML(S) {
 
   if (!list.length) return h + emptyHTML(all.length ? "Chưa có bài khớp bộ lọc" : "Bài đang được cập nhật", all.length ? "Thử bỏ bớt một bộ lọc hoặc tìm bằng từ khác." : "Thầy sẽ đưa bài lên sớm.");
 
-  h += `<div class="grid">` + list.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(l => `
+  let last;
+  h += `<div class="grid">` + list.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(l => {
+    const lv = levelOf(l), head = lv !== last ? levelHead(lv, all) : "";
+    last = lv;
+    return head + `
     <article class="lesson${done[l.file] ? " done" : ""}">
-      <div class="meta"><span class="part p${Math.min(l.part, 4)}">${S.unit} ${l.part}</span><span class="code" title="Cambridge ${l.cam}, Test ${l.test}">C${l.cam}T${l.test}</span></div>
+      <div class="meta"><span class="part p${Math.min(l.part, 4)}">${S.unit} ${l.part}</span><span class="code" title="Cambridge ${l.cam}, Test ${l.test}">C${l.cam}T${l.test}</span>${lv ? `<span class="lv">${lvBars(lv)}Level ${lv}</span>` : ""}</div>
       <h3>${esc(l.topic)}</h3>
       <div class="tags">${typesOf(l).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       <div class="foot">
         <label class="check"><input type="checkbox" data-done="${esc(l.file)}" ${done[l.file] ? "checked" : ""}> Đã làm</label>
         <a class="go" href="${encodeURI(l.file)}">Làm bài ${icon("i-arrow")}</a>
       </div>
-    </article>`).join("") + `</div>`;
+    </article>`;
+  }).join("") + `</div>`;
 
   if (pages > 1) {
     h += `<nav class="pager" aria-label="Trang">` +
@@ -688,13 +727,18 @@ function bind() {
   };
   panel.querySelectorAll(".chip").forEach(b => b.onclick = () => {
     const f = b.dataset.f, v = b.dataset.v;
+    if (f === "level") {
+      state.level = state.level === +v ? null : +v;
+      // Bỏ chọn cuốn nếu cuốn đó không thuộc level vừa chọn
+      if (state.level && state.cam && !pool().some(l => l.cam === state.cam && levelOf(l) === state.level)) state.cam = null;
+    }
     if (f === "cam") state.cam = state.cam === +v ? null : +v;
     if (f === "part") state.part = state.part === +v ? null : +v;
     if (f === "type") state.types = state.types.includes(v) ? state.types.filter(x => x !== v) : [...state.types, v];
     state.page = 1; render();
   });
   const c = panel.querySelector("[data-clear]");
-  if (c) c.onclick = () => { Object.assign(state, { q: "", cam: null, part: null, types: [], page: 1 }); render(); };
+  if (c) c.onclick = () => { Object.assign(state, { q: "", level: null, cam: null, part: null, types: [], page: 1 }); render(); };
   panel.querySelectorAll("[data-page]").forEach(b => b.onclick = () => { state.page = +b.dataset.page; render(); panel.scrollIntoView({ block: "start" }); });
   panel.querySelectorAll("[data-done]").forEach(box => box.onchange = () => {
     done[box.dataset.done] = box.checked;
@@ -704,7 +748,7 @@ function bind() {
   panel.querySelectorAll("[data-practice]").forEach(b => b.onclick = () => {
     const s = strategies[SKILLS[state.skill].name][+b.dataset.practice];
     const have = new Set(pool().flatMap(typesOf));
-    go(state.skill, "exam", { q: "", cam: null, part: null, types: s.match.filter(t => have.has(t)) });
+    go(state.skill, "exam", { q: "", level: null, cam: null, part: null, types: s.match.filter(t => have.has(t)) });
     panel.scrollIntoView({ block: "start" });
   });
 }
